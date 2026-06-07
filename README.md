@@ -21,6 +21,7 @@ It is implemented as a full-stack web application with React + Vite frontend, No
 biosafety/
 ├── package.json              # Root package descriptor & execution scripts
 ├── README.md                 # Setup, documentation, and API guides
+├── .gitignore                # Git exclusions (dependencies, environment files)
 ├── biosafe_academy.html       # Legacy single-file HTML version (preserved)
 ├── backend/                  # Node.js + Express API
 │   ├── package.json          # Backend package dependencies
