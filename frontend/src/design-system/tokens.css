@@ -1,0 +1,64 @@
+:root {
+  /* Brand palette — clinical dark (default) */
+  --color-bg-base: #0a0e14;
+  --color-bg-surface: #111820;
+  --color-bg-elevated: #182030;
+  --color-bg-overlay: #1e2a3a;
+  
+  --color-border: rgba(255,255,255,0.08);
+  --color-border-strong: rgba(255,255,255,0.16);
+  
+  /* Accents */
+  --color-teal: #00d4aa;
+  --color-teal-dim: rgba(0,212,170,0.12);
+  --color-teal-muted: #00a884;
+  --color-amber: #f5a623;
+  --color-amber-dim: rgba(245,166,35,0.12);
+  --color-red: #ff4757;
+  --color-red-dim: rgba(255,71,87,0.12);
+  --color-blue: #3d9be9;
+  
+  /* BSL level colors */
+  --color-bsl1: #22c55e;   /* green */
+  --color-bsl2: #f59e0b;   /* amber */
+  --color-bsl3: #f97316;   /* orange */
+  --color-bsl4: #ef4444;   /* red */
+  
+  /* Text */
+  --color-text-primary: #e8edf5;
+  --color-text-secondary: #8899aa;
+  --color-text-muted: #556070;
+  --color-text-inverse: #0a0e14;
+  
+  /* Typography */
+  --font-display: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-body: 'DM Sans', 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 9999px;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.5);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.6);
+  --shadow-glow-teal: 0 0 20px rgba(0,212,170,0.25);
+  --shadow-glow-amber: 0 0 20px rgba(245,166,35,0.25);
+}
+
+[data-theme="light"] {
+  --color-bg-base: #f0f4f8;
+  --color-bg-surface: #ffffff;
+  --color-bg-elevated: #f8fafc;
+  --color-bg-overlay: #edf2f7;
+  --color-border: rgba(0,0,0,0.08);
+  --color-border-strong: rgba(0,0,0,0.16);
+  --color-text-primary: #0d1117;
+  --color-text-secondary: #4a5568;
+  --color-text-muted: #9aa5b4;
+  --color-text-inverse: #ffffff;
+}

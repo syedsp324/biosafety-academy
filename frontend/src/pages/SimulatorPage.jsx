@@ -1,291 +1,573 @@
-import React, { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import React, { useState, useEffect, useRef } from 'react';
+import { clsx } from 'clsx';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../utils/api';
-import AIResponsePanel from '../components/AIResponsePanel';
-
-const scenarios = [
-  {
-    title: 'Culture spill',
-    bsl: 'BSL-2',
-    icon: '💧',
-    urgency: 'High Urgency',
-    text: 'You are working alone in a BSL-2 lab when you accidentally knock over a 500 ml flask containing E. coli K12 culture. The flask shatters on the bench, liquid is spreading toward the edge, and you are wearing a lab coat and gloves but no face shield. Describe exactly what you would do, step by step.',
-    hints: [
-      'I would immediately stop all work and alert nearby personnel...',
-      'I would put on additional PPE including face shield before approaching...',
-      'I would cover the spill with absorbent material soaked in disinfectant...',
-      'I would decontaminate the area and document the incident...'
-    ]
-  },
-  {
-    title: 'Needlestick injury',
-    bsl: 'BSL-2',
-    icon: '🩺',
-    urgency: 'Critical Hazard',
-    text: 'A colleague has just received a needlestick injury while recapping a syringe used on blood samples from a patient with unknown serology status. They are bleeding from their finger and appear panicked. You are the nearest person. What is the correct immediate response and what follow-up steps must occur?',
-    hints: [
-      'I would encourage them to immediately wash the wound under running water...',
-      'I would remove gloves safely and apply first aid...',
-      'I would report to the biosafety officer and occupational health...',
-      'I would initiate the post-exposure protocol and document everything...'
-    ]
-  },
-  {
-    title: 'Aerosol release',
-    bsl: 'BSL-3',
-    icon: '💨',
-    urgency: 'Critical Exposure',
-    text: 'While operating a high-speed centrifuge containing Mycobacterium tuberculosis samples in a BSL-3 lab, you hear a cracking sound and notice a change in the centrifuge\'s sound. You suspect a tube may have broken inside, potentially releasing aerosols. You are wearing full BSL-3 PPE including a respirator. What are your immediate and subsequent actions?',
-    hints: [
-      'I would immediately hold my breath and step back from the centrifuge...',
-      'I would alert all personnel to evacuate and post a warning sign...',
-      'I would wait 30 minutes before re-entering to allow aerosols to settle...',
-      'I would notify the biosafety officer and complete an incident report...'
-    ]
-  },
-  {
-    title: 'Lab fire',
-    bsl: 'BSL-2',
-    icon: '🔥',
-    urgency: 'High Urgency',
-    text: 'A small fire has broken out from an overheated heating block near open culture flasks containing Salmonella samples. The fire is small but growing. You are in full lab PPE. There are two other researchers in the lab. The fire alarm has not yet triggered. What do you do?',
-    hints: [
-      'I would immediately shout a warning and activate the manual fire alarm...',
-      'I would close any open culture containers to prevent biohazard release if safe to do so...',
-      'I would guide others to evacuate while ensuring no one re-enters...',
-      'I would contact biosafety and facilities from outside the lab...'
-    ]
-  }
-];
+import Card from '../design-system/components/Card';
+import Badge from '../design-system/components/Badge';
+import Button from '../design-system/components/Button';
+import Progress from '../design-system/components/Progress';
+import Tooltip from '../design-system/components/Tooltip';
+import {
+  Radar,
+  RadarChart,
+  PolarGrid,
+  PolarAngleAxis,
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell
+} from 'recharts';
+import {
+  Brain,
+  AlertTriangle,
+  Play,
+  Clock,
+  CheckCircle,
+  XCircle,
+  ArrowRight,
+  RotateCcw,
+  Sparkles,
+  FileText
+} from 'lucide-react';
+import { toast } from 'sonner';
 
 const SimulatorPage = () => {
   const { user, refreshUser } = useAuth();
-  const location = useLocation();
-
-  // Load selected scenario from router state, defaulting to 0
-  const initialIndex = location.state?.selectedScenarioIndex !== undefined
-    ? location.state.selectedScenarioIndex
-    : 0;
-
-  const [activeScIdx, setActiveScIdx] = useState(initialIndex);
-  const [response, setResponse] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [evaluation, setEvaluation] = useState(null);
   
-  // Custom API key settings (local client-side overrides)
-  const [apiKey, setApiKey] = useState(localStorage.getItem('biosafe_groq_key') || '');
-  const [apiKeyInputVisible, setApiKeyInputVisible] = useState(!localStorage.getItem('biosafe_groq_key'));
+  // List of scenarios from server
+  const [scenarios, setScenarios] = useState([]);
+  const [scenariosLoading, setScenariosLoading] = useState(true);
+  const [selectedScenarioId, setSelectedScenarioId] = useState(null);
+  
+  // Active simulation states
+  const [activeScenario, setActiveScenario] = useState(null);
+  const [simActive, setSimActive] = useState(false);
+  const [currentNodeId, setCurrentNodeId] = useState(null);
+  const [currentNode, setCurrentNode] = useState(null);
+  const [scoreTotal, setScoreTotal] = useState(0);
+  const [nodeCount, setNodeCount] = useState(0);
+  const [choicesHistory, setChoicesHistory] = useState([]); // [{ prompt, chosenText, correctText, score, feedback }]
+  
+  // Free text fallback mode
+  const [freeTextMode, setFreeTextMode] = useState(false);
+  const [freeTextResponse, setFreeTextResponse] = useState('');
+  const [freeTextEvaluating, setFreeTextEvaluating] = useState(false);
+  
+  // Timer settings
+  const [timerEnabled, setTimerEnabled] = useState(false);
+  const [timeLeft, setTimeLeft] = useState(300);
+  const timerRef = useRef(null);
+  
+  // Results states
+  const [simFinished, setSimFinished] = useState(false);
+  const [evaluation, setEvaluation] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
 
-  const activeScenario = scenarios[activeScIdx];
-  const progressPct = Math.min(100, Math.round((user.xp / 300) * 100));
+  useEffect(() => {
+    const fetchScenariosList = async () => {
+      try {
+        const data = await api.get('/api/simulator/scenarios');
+        setScenarios(data);
+        if (data.length > 0) {
+          setSelectedScenarioId(data[0].id);
+        }
+      } catch (err) {
+        console.error('Error fetching scenarios list:', err);
+      } finally {
+        setScenariosLoading(false);
+      }
+    };
+    fetchScenariosList();
+  }, []);
 
-  const handleScenarioChange = (idx) => {
-    setActiveScIdx(idx);
-    setResponse('');
-    setEvaluation(null);
+  const handleStartSim = async (id) => {
+    try {
+      const fullScenario = await api.get(`/api/simulator/scenarios/${id}`);
+      setActiveScenario(fullScenario);
+      setSimActive(true);
+      setSimFinished(false);
+      setFreeTextMode(false);
+      setFreeTextResponse('');
+      setScoreTotal(0);
+      setNodeCount(0);
+      setChoicesHistory([]);
+      
+      const firstNode = fullScenario.nodes[0];
+      setCurrentNodeId(firstNode.id);
+      setCurrentNode(firstNode);
+      
+      if (timerEnabled) {
+        setTimeLeft(fullScenario.time_pressure_seconds || 300);
+        if (timerRef.current) clearInterval(timerRef.current);
+        timerRef.current = setInterval(() => {
+          setTimeLeft((prev) => {
+            if (prev <= 1) {
+              clearInterval(timerRef.current);
+              handleTimeout();
+              return 0;
+            }
+            return prev - 1;
+          });
+        }, 1000);
+      }
+      toast.success(`Simulator started: ${fullScenario.title}`);
+    } catch (err) {
+      toast.error('Failed to load scenario details: ' + err.message);
+    }
   };
 
-  const handleAddChip = (text) => {
-    setResponse((prev) => (prev ? `${prev} ${text}` : text));
+  const handleTimeout = () => {
+    setSimActive(false);
+    setSimFinished(true);
+    setEvaluation({
+      score: Math.round(scoreTotal / Math.max(1, nodeCount)),
+      grade: 'Needs Improvement',
+      feedback_text: 'Scenario timed out. Make decisions quicker to ensure containment.',
+      missing_categories: ['evacuation'],
+      xp: 5
+    });
+    toast.error('Simulation timed out!');
   };
 
-  const handleEvaluate = async () => {
-    const trimmedResp = response.trim();
-    if (trimmedResp.length < 20) {
-      alert('Please provide a more detailed response (at least 20 characters).');
-      return;
+  const handleSelectOption = async (option) => {
+    const isCorrect = option.score >= 20;
+    const currentScoreIncrement = option.score;
+    const nextScoreTotal = scoreTotal + currentScoreIncrement;
+    const nextNodeCount = nodeCount + 1;
+    
+    setScoreTotal(nextScoreTotal);
+    setNodeCount(nextNodeCount);
+    
+    // Save history entry
+    const historyEntry = {
+      prompt: currentNode.prompt,
+      chosenText: option.text,
+      correctText: currentNode.options.reduce((prev, current) => (prev.score > current.score) ? prev : current).text,
+      score: option.score,
+      feedback: option.feedback
+    };
+    setChoicesHistory(prev => [...prev, historyEntry]);
+
+    if (isCorrect) {
+      toast.success('Safe decision!');
+    } else {
+      toast.error('Hazardous decision. Containment alert.');
     }
 
-    setLoading(true);
-    setEvaluation(null);
+    if (option.next_node === 'node-end' || !activeScenario.nodes.find(n => n.id === option.next_node)) {
+      // End simulation
+      if (timerRef.current) clearInterval(timerRef.current);
+      setSubmitting(true);
+      const finalScore = Math.round((nextScoreTotal / (nextNodeCount * 25)) * 100);
+      
+      try {
+        const res = await api.post('/api/simulator/evaluate', {
+          scenarioId: activeScenario.id,
+          scenarioTitle: activeScenario.title,
+          scoreOverride: finalScore
+        });
+        setEvaluation(res);
+        setSimActive(false);
+        setSimFinished(true);
+        await refreshUser();
+      } catch (err) {
+        toast.error('Evaluation submit failed: ' + err.message);
+      } finally {
+        setSubmitting(false);
+      }
+    } else {
+      const nextNode = activeScenario.nodes.find(n => n.id === option.next_node);
+      setCurrentNodeId(nextNode.id);
+      setCurrentNode(nextNode);
+    }
+  };
+
+  const handleFreeTextSubmit = async () => {
+    const trimmed = freeTextResponse.trim();
+    if (trimmed.length < 20) {
+      toast.error('Please provide a detailed protocol response (at least 20 chars).');
+      return;
+    }
+    
+    setFreeTextEvaluating(true);
+    if (timerRef.current) clearInterval(timerRef.current);
 
     try {
       const res = await api.post('/api/simulator/evaluate', {
-        scenarioIndex: activeScIdx,
-        response: trimmedResp,
-        apiKeyOverride: apiKey || undefined
+        scenarioId: activeScenario.id,
+        scenarioTitle: activeScenario.title,
+        response: trimmed
       });
       setEvaluation(res);
-      
-      // Refresh user profile to sync updated XP
+      setSimActive(false);
+      setSimFinished(true);
       await refreshUser();
-    } catch (error) {
-      alert('Evaluation failed: ' + error.message);
+      toast.success('Response evaluation completed!');
+    } catch (err) {
+      toast.error('ML Evaluation failed: ' + err.message);
     } finally {
-      setLoading(false);
+      setFreeTextEvaluating(false);
     }
   };
 
-  const saveLocalKey = () => {
-    if (apiKey.trim()) {
-      localStorage.setItem('biosafe_groq_key', apiKey.trim());
-      alert('Local key saved! (Please note: To secure the key, it is recommended to set GROQ_API_KEY in the backend .env instead).');
-      setApiKeyInputVisible(false);
-    }
+  // Pie chart results
+  const getPieData = () => {
+    if (!evaluation) return [];
+    return [
+      { name: 'Score', value: evaluation.score, color: 'var(--color-teal)' },
+      { name: 'Remaining', value: 100 - evaluation.score, color: 'var(--color-bg-elevated)' }
+    ];
   };
 
-  const clearLocalKey = () => {
-    localStorage.removeItem('biosafe_groq_key');
-    setApiKey('');
-    setApiKeyInputVisible(true);
-    alert('Local key cleared.');
+  // Cohort comparison radar chart
+  const getRadarData = () => {
+    if (!evaluation) return [];
+    return [
+      { subject: 'Completeness', You: evaluation.score, Cohort: 75 },
+      { subject: 'Accuracy', You: evaluation.score * 0.9, Cohort: 80 },
+      { subject: 'Mitigation', You: evaluation.score * 1.1 > 100 ? 100 : evaluation.score * 1.1, Cohort: 72 },
+      { subject: 'Communication', You: evaluation.score * 0.8, Cohort: 85 }
+    ];
   };
 
   return (
-    <div className="space-y-6 animate-fadeIn font-space">
+    <div className="space-y-6">
+      
+      {/* Title */}
       <div>
-        <h1 className="text-xl md:text-2xl font-bold text-biosafe-text leading-tight">AI Emergency Simulator</h1>
-        <p className="text-xs md:text-sm text-biosafe-muted mt-0.5">
-          Put your safety protocols to the test. Write your response, and the AI Biosafety Officer will score you.
+        <h1 className="text-2xl font-display font-bold text-[var(--color-text-primary)]">AI Emergency Simulator</h1>
+        <p className="text-sm text-[var(--color-text-secondary)] font-medium">
+          Real-time incident response branching scenarios. Contain contamination breaches.
         </p>
       </div>
 
-      {/* Groq Key Alert Settings */}
-      {apiKeyInputVisible ? (
-        <div className="bg-biosafe-amber-light border border-yellow-300 rounded-biosafe-lg p-4 text-xs">
-          <label className="block font-bold text-[#633806] mb-1.5 uppercase tracking-wide">
-            🔑 AI Evaluation Configuration (Optional)
-          </label>
-          <p className="text-[#BA7517] leading-relaxed mb-3">
-            By default, the server runs a smart local heuristic engine. To use real-time Groq evaluations, either configure <code className="font-mono bg-white px-1.5 py-0.5 rounded border">GROQ_API_KEY</code> in the backend's <code className="font-mono">.env</code> file, or enter a Groq key below.
-          </p>
-          <div className="flex gap-2">
-            <input
-              type="password"
-              value={apiKey}
-              onChange={(e) => setApiKey(e.target.value)}
-              placeholder="gsk-..."
-              className="flex-1 px-3 py-1.5 border border-yellow-300 rounded-biosafe-sm bg-white font-mono text-xs focus:outline-none focus:border-biosafe-green"
-            />
-            <button
-              onClick={saveLocalKey}
-              className="px-3 py-1.5 bg-biosafe-green-dark text-white font-bold rounded-biosafe-sm hover:opacity-90 transition-all text-xs cursor-pointer shadow-sm"
-            >
-              Save Key
-            </button>
+      {!simActive && !simFinished && (
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Settings / Scenario selection column */}
+          <div className="space-y-6">
+            <Card variant="elevated">
+              <h3 className="text-xs font-mono font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-4">
+                Configuration Settings
+              </h3>
+              
+              <label className="flex items-center justify-between cursor-pointer font-mono text-xs text-[var(--color-text-secondary)]">
+                <span>Enable Timer Pressure</span>
+                <input
+                  type="checkbox"
+                  checked={timerEnabled}
+                  onChange={(e) => setTimerEnabled(e.target.checked)}
+                  className="accent-[var(--color-teal)] w-4 h-4"
+                />
+              </label>
+            </Card>
+            
+            <Card variant="default">
+              <h3 className="text-xs font-mono font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-3">
+                Emergency Scenarios
+              </h3>
+              <div className="space-y-2">
+                {scenariosLoading ? (
+                  <p className="text-xs font-mono text-center py-4 text-[var(--color-text-muted)]">Loading list...</p>
+                ) : (
+                  scenarios.map((s) => (
+                    <button
+                      key={s.id}
+                      onClick={() => setSelectedScenarioId(s.id)}
+                      className={clsx(
+                        "w-full text-left p-3 rounded-[var(--radius-md)] border font-mono text-xs transition-colors flex items-center justify-between",
+                        selectedScenarioId === s.id
+                          ? "border-[var(--color-teal)] bg-[var(--color-teal-dim)] text-[var(--color-teal)] font-bold"
+                          : "border-[var(--color-border)] text-[var(--color-text-primary)] hover:border-[var(--color-border-strong)]"
+                      )}
+                    >
+                      <span>{s.title}</span>
+                      <Badge variant={`bsl${s.bsl}`} size="sm">BSL-{s.bsl}</Badge>
+                    </button>
+                  ))
+                )}
+              </div>
+            </Card>
           </div>
-        </div>
-      ) : (
-        <div className="bg-neutral-50 border border-biosafe-border rounded-biosafe-lg p-3 flex justify-between items-center text-xs">
-          <span className="text-biosafe-muted font-medium">🔑 Local API Key override active.</span>
-          <button onClick={clearLocalKey} className="text-biosafe-red font-bold hover:underline cursor-pointer">
-            Clear Key
-          </button>
+
+          {/* Details & Start column */}
+          <div className="lg:col-span-2">
+            {selectedScenarioId && (
+              <Card variant="elevated" className="h-full flex flex-col justify-between p-6">
+                <div>
+                  <div className="flex justify-between items-center mb-4 border-b border-[var(--color-border)]/50 pb-3">
+                    <h3 className="text-sm font-display font-bold text-[var(--color-text-primary)]">
+                      Syllabus Case Study details
+                    </h3>
+                    <Badge variant="ghost" size="sm">300s Limit</Badge>
+                  </div>
+                  
+                  {scenariosLoading ? (
+                    <p className="text-xs text-[var(--color-text-secondary)] font-mono">Loading data...</p>
+                  ) : (
+                    <div className="space-y-4 font-mono text-xs">
+                      <div>
+                        <strong className="text-[var(--color-text-primary)] uppercase text-[10px] tracking-wider block mb-1">Setting</strong>
+                        <p className="text-[var(--color-text-secondary)]">Teaching lab corridors</p>
+                      </div>
+                      <div>
+                        <strong className="text-[var(--color-text-primary)] uppercase text-[10px] tracking-wider block mb-1">Learning Objectives</strong>
+                        <ul className="list-disc list-inside space-y-1 text-[var(--color-text-secondary)]">
+                          <li>Prioritize coworker safety and alarms</li>
+                          <li>Execute bleach periphery contact sequence</li>
+                          <li>Log chemical exposure to biosafety boards</li>
+                        </ul>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                <Button
+                  variant="primary"
+                  onClick={() => handleStartSim(selectedScenarioId)}
+                  leftIcon={<Play size={14} />}
+                  className="mt-8 font-mono text-xs w-full justify-center"
+                >
+                  Launch Simulator Scenario
+                </Button>
+              </Card>
+            )}
+          </div>
         </div>
       )}
 
-      {/* Scenarios grid selection */}
-      <div>
-        <h3 className="text-xs font-bold text-biosafe-muted uppercase tracking-wider mb-3">Select Laboratory Scenario</h3>
-        
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {scenarios.map((sc, idx) => (
-            <div
-              key={idx}
-              onClick={() => handleScenarioChange(idx)}
-              className={`p-3 rounded-biosafe-lg border cursor-pointer hover:-translate-y-0.5 transition-all select-none bg-white ${
-                idx === activeScIdx 
-                  ? 'border-biosafe-green border-2 bg-biosafe-green-light/20' 
-                  : 'border-biosafe-border'
-              }`}
-            >
-              <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-neutral-100 text-lg mb-2">
-                {sc.icon}
+      {simActive && activeScenario && (
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Left: floor plan SVG and situation (60%) */}
+          <div className="lg:col-span-2 space-y-6">
+            <Card variant="elevated" className="space-y-4">
+              <div className="flex justify-between items-center border-b border-[var(--color-border)]/50 pb-3">
+                <span className="text-xs font-mono font-bold text-[var(--color-text-secondary)] uppercase">
+                  {activeScenario.title} — BSL-{activeScenario.bsl} Area
+                </span>
+                
+                {timerEnabled && (
+                  <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-[var(--color-text-primary)]">
+                    <Clock size={14} className="text-[var(--color-teal)]" />
+                    <span>{timeLeft}s</span>
+                  </div>
+                )}
               </div>
-              <h4 className="text-xs font-bold text-biosafe-text leading-snug">{sc.title}</h4>
-              <p className="text-[10px] text-biosafe-muted mt-1">{sc.bsl} · {sc.urgency}</p>
+
+              {/* Initial Situation Card */}
+              <div className="p-4 bg-[var(--color-red-dim)] border border-[rgba(255,71,87,0.2)] rounded-[var(--radius-md)] text-xs font-mono text-[var(--color-text-primary)] leading-relaxed">
+                <span className="text-[9px] font-bold text-[var(--color-red)] uppercase block mb-1">Current Situation:</span>
+                {activeScenario.initial_situation}
+              </div>
+
+              {/* Dynamic SVG Floor Plan */}
+              <div className="w-full h-48 bg-[var(--color-bg-base)] border border-[var(--color-border)] rounded-[var(--radius-md)] flex items-center justify-center p-4">
+                <div dangerouslySetInnerHTML={{ __html: activeScenario.floor_plan_svg }} className="w-full h-full max-w-[250px]" />
+              </div>
+            </Card>
+          </div>
+
+          {/* Right: Decision Tree panel / choices (40%) */}
+          <div className="space-y-6">
+            <Card variant="elevated" className="space-y-4 h-full flex flex-col justify-between">
+              <div>
+                <div className="flex justify-between items-center border-b border-[var(--color-border)]/50 pb-3 mb-4">
+                  <h3 className="text-xs font-mono font-bold text-[var(--color-text-secondary)] uppercase tracking-wider">
+                    Mitigation Panel
+                  </h3>
+                  <div className="text-[10px] font-mono text-[var(--color-teal)] font-bold">
+                    Score: {scoreTotal}
+                  </div>
+                </div>
+
+                {!freeTextMode ? (
+                  <div className="space-y-3">
+                    <h4 className="text-xs font-display font-bold text-[var(--color-text-primary)] leading-snug mb-2">
+                      {currentNode.prompt}
+                    </h4>
+
+                    <div className="space-y-2">
+                      {currentNode.options.map((opt, i) => (
+                        <button
+                          key={i}
+                          onClick={() => handleSelectOption(opt)}
+                          className="w-full text-left p-3 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-bg-elevated)] hover:bg-[var(--color-bg-overlay)] hover:border-[var(--color-teal)] text-[var(--color-text-primary)] font-mono text-xs transition-all"
+                        >
+                          {opt.text}
+                        </button>
+                      ))}
+                    </div>
+
+                    <button
+                      onClick={() => setFreeTextMode(true)}
+                      className="text-[10px] font-mono text-[var(--color-text-secondary)] hover:text-[var(--color-teal)] hover:underline mt-4 block"
+                    >
+                      Alternative: Write custom protocol essay
+                    </button>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    <h4 className="text-xs font-display font-bold text-[var(--color-text-primary)] leading-snug">
+                      Write Custom Response Actions:
+                    </h4>
+                    <textarea
+                      rows={6}
+                      value={freeTextResponse}
+                      onChange={(e) => setFreeTextResponse(e.target.value)}
+                      placeholder="Outline your detailed step-by-step containment protocol actions..."
+                      className="w-full p-3 bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-[var(--radius-md)] text-xs font-mono focus:outline-none focus:border-[var(--color-teal)] text-[var(--color-text-primary)] leading-relaxed"
+                    />
+
+                    <div className="flex justify-between items-center pt-2">
+                      <button
+                        onClick={() => setFreeTextMode(false)}
+                        className="text-[10px] font-mono text-[var(--color-text-secondary)] hover:underline"
+                      >
+                        Back to choices
+                      </button>
+                      <Button
+                        variant="primary"
+                        onClick={handleFreeTextSubmit}
+                        loading={freeTextEvaluating}
+                        className="font-mono text-xs font-bold"
+                      >
+                        Submit Response
+                      </Button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </Card>
+          </div>
+        </div>
+      )}
+
+      {simFinished && evaluation && (
+        <div className="max-w-4xl mx-auto space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            {/* Score Ring */}
+            <Card variant="elevated" className="flex flex-col items-center justify-center text-center p-6">
+              <span className="text-4xl mb-2">🏆</span>
+              <h3 className="text-sm font-mono font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-4">
+                Incident Grade: {evaluation.grade}
+              </h3>
+
+              <div className="relative w-32 h-32 flex items-center justify-center mb-4">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={getPieData()}
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={35}
+                      outerRadius={45}
+                      paddingAngle={5}
+                      dataKey="value"
+                    >
+                      {getPieData().map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={entry.color} />
+                      ))}
+                    </Pie>
+                  </PieChart>
+                </ResponsiveContainer>
+                <div className="absolute text-2xl font-display font-extrabold text-[var(--color-text-primary)]">
+                  {evaluation.score}%
+                </div>
+              </div>
+
+              <Badge variant={evaluation.grade === 'Excellent' ? 'teal' : 'amber'} size="md">
+                Earned +{evaluation.xp || 15} XP
+              </Badge>
+            </Card>
+
+            {/* Sub-metrics/Cohort Radar */}
+            <Card variant="elevated" className="md:col-span-2 flex flex-col items-center justify-center p-6">
+              <h3 className="text-xs font-mono font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-4 self-start">
+                Sub-Metric Calibration vs Cohort
+              </h3>
+              
+              <ResponsiveContainer width="100%" height={200}>
+                <RadarChart cx="50%" cy="50%" outerRadius="75%" data={getRadarData()}>
+                  <PolarGrid stroke="var(--color-border-strong)" />
+                  <PolarAngleAxis dataKey="subject" tick={{ fill: 'var(--color-text-secondary)', fontSize: 9, fontFamily: 'var(--font-mono)' }} />
+                  <Radar name="You" dataKey="You" stroke="var(--color-teal)" fill="var(--color-teal)" fillOpacity={0.2} />
+                  <Radar name="Cohort Avg" dataKey="Cohort" stroke="var(--color-blue)" fill="var(--color-blue)" fillOpacity={0.1} />
+                </RadarChart>
+              </ResponsiveContainer>
+            </Card>
+
+          </div>
+
+          {/* Feedback & Choices breakdown */}
+          <Card variant="default" className="space-y-4">
+            <h3 className="text-xs font-mono font-bold text-[var(--color-text-secondary)] uppercase tracking-wider border-b border-[var(--color-border)]/50 pb-2">
+              Biosafety Evaluation Summary
+            </h3>
+            
+            <p className="text-sm font-mono text-[var(--color-text-primary)] leading-relaxed italic bg-[var(--color-bg-elevated)] p-4 rounded-[var(--radius-md)] border border-[var(--color-border)]">
+              "{evaluation.feedback_text}"
+            </p>
+
+            {choicesHistory.length > 0 && (
+              <div className="space-y-4 pt-4">
+                <h4 className="text-xs font-mono font-bold text-[var(--color-text-secondary)] uppercase tracking-wider">
+                  Decision-by-Decision Review
+                </h4>
+                
+                <div className="space-y-3 font-mono text-xs">
+                  {choicesHistory.map((step, idx) => {
+                    const isGood = step.score >= 20;
+                    return (
+                      <div key={idx} className="p-3 border border-[var(--color-border)] rounded-[var(--radius-md)] space-y-1 bg-[var(--color-bg-elevated)]/30">
+                        <div className="flex justify-between font-bold text-[var(--color-text-primary)]">
+                          <span>Step {idx + 1}: {step.prompt}</span>
+                          <span className={clsx(isGood ? 'text-[var(--color-teal)]' : 'text-[var(--color-red)]')}>
+                            {step.score} / 25
+                          </span>
+                        </div>
+                        <div className="text-[var(--color-text-secondary)] pt-1">
+                          👤 <strong className="text-[var(--color-text-primary)]">Your action:</strong> {step.chosenText}
+                        </div>
+                        {!isGood && (
+                          <div className="text-[var(--color-text-secondary)]">
+                            💡 <strong className="text-[var(--color-text-primary)]">Optimal action:</strong> {step.correctText}
+                          </div>
+                        )}
+                        <div className="text-[var(--color-text-muted)] text-[11px] italic pt-1">
+                          {step.feedback}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {evaluation.missing_categories && evaluation.missing_categories.length > 0 && (
+              <div className="pt-2">
+                <h4 className="text-[10px] font-mono font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-2">
+                  Missed / Deficient Action Categories
+                </h4>
+                <div className="flex flex-wrap gap-2">
+                  {evaluation.missing_categories.map((c, i) => (
+                    <Badge key={i} variant="red" size="sm">⚠️ {c}</Badge>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="flex justify-center pt-4">
+              <Button
+                variant="secondary"
+                onClick={() => setSimFinished(false)}
+                className="font-mono text-xs font-bold"
+              >
+                🔄 Choose Another Incident
+              </Button>
             </div>
-          ))}
+          </Card>
         </div>
-      </div>
-
-      {/* Active Scenario Playground */}
-      <div className="bg-white border border-biosafe-border rounded-biosafe-lg p-5 sm:p-6 shadow-sm">
-        
-        {/* Scenario card */}
-        <div className="p-4 bg-biosafe-red-light/40 border border-red-200 rounded-biosafe-lg mb-4">
-          <div className="text-[10px] font-bold text-biosafe-red uppercase tracking-wider mb-1">
-            🚨 Lab Incident — {activeScenario.bsl} Containment Area
-          </div>
-          <p className="text-xs md:text-sm text-biosafe-text leading-relaxed font-semibold">
-            {activeScenario.text}
-          </p>
-        </div>
-
-        {/* User response text area */}
-        <div className="space-y-3">
-          <label className="block text-xs font-bold text-biosafe-muted uppercase tracking-wider">
-            Your Emergency Response Action Plan
-          </label>
-          <textarea
-            value={response}
-            onChange={(e) => setResponse(e.target.value)}
-            disabled={loading}
-            rows={5}
-            placeholder="Outline your step-by-step actions to mitigate this containment risk..."
-            className="w-full px-3 py-2 border border-biosafe-border rounded-biosafe-sm bg-white focus:outline-none focus:border-biosafe-green focus:ring-2 focus:ring-biosafe-green/10 text-xs md:text-sm text-biosafe-text leading-relaxed focus:bg-white"
-          />
-
-          {/* Hint Chips */}
-          <div>
-            <span className="text-[10px] font-bold text-biosafe-muted uppercase tracking-wider block mb-1.5">
-              Protocol Action Prompts (Click to append)
-            </span>
-            <div className="flex flex-wrap gap-1.5">
-              {activeScenario.hints.map((hint, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => handleAddChip(hint)}
-                  disabled={loading}
-                  className="px-2.5 py-1 border border-biosafe-border hover:border-biosafe-green hover:text-biosafe-green-dark rounded-full bg-neutral-50 text-[10px] text-biosafe-muted transition-all duration-150 cursor-pointer disabled:opacity-50"
-                >
-                  💡 {hint.split(' ').slice(0, 3).join(' ')}...
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Action trigger row */}
-          <div className="flex gap-3 pt-3">
-            <button
-              onClick={handleEvaluate}
-              disabled={loading}
-              className="px-5 py-2.5 bg-biosafe-green-dark text-white font-bold text-xs md:text-sm rounded-biosafe-sm hover:opacity-90 transition-all cursor-pointer shadow-sm disabled:opacity-50 flex items-center gap-1.5"
-            >
-              {loading ? 'Evaluating...' : '🧠 Evaluate response'}
-            </button>
-            <button
-              onClick={() => handleScenarioChange((activeScIdx + 1) % scenarios.length)}
-              disabled={loading}
-              className="px-5 py-2.5 bg-white border border-biosafe-border text-biosafe-muted hover:bg-neutral-50 hover:text-biosafe-text font-bold text-xs md:text-sm rounded-biosafe-sm transition-all cursor-pointer disabled:opacity-50"
-            >
-              Next Scenario ➡️
-            </button>
-          </div>
-        </div>
-
-        {/* AI response panel */}
-        {(loading || evaluation) && (
-          <AIResponsePanel evaluation={evaluation} loading={loading} />
-        )}
-      </div>
-
-      {/* Pathway Progress bar footer */}
-      <div className="bg-white border border-biosafe-border rounded-biosafe-lg px-4 py-3 flex items-center gap-4">
-        <span className="text-[10px] font-bold text-biosafe-muted uppercase tracking-wider min-w-[70px]">
-          Pathway Progress
-        </span>
-        <div className="flex-1 bg-neutral-100 h-1.5 rounded-full overflow-hidden">
-          <div 
-            className="bg-biosafe-green h-full rounded-full transition-all duration-500" 
-            style={{ width: `${progressPct}%` }}
-          ></div>
-        </div>
-        <span className="text-xs font-bold text-biosafe-green-dark">
-          {user.xp} / 300 XP
-        </span>
-      </div>
+      )}
 
     </div>
   );

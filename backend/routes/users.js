@@ -80,4 +80,39 @@ router.get('/leaderboard', async (req, res) => {
   }
 });
 
+// Add XP to user profile (e.g. for peer reviews)
+router.post('/add-xp', requireAuth, async (req, res) => {
+  const uid = req.user.uid;
+  const { amount, reason } = req.body;
+
+  if (!amount || amount <= 0) {
+    return res.status(400).json({ error: 'Invalid XP amount.' });
+  }
+
+  try {
+    const userRef = db.collection('users').doc(uid);
+    const userDoc = await userRef.get();
+    
+    if (!userDoc.exists) {
+      return res.status(404).json({ error: 'User profile not found.' });
+    }
+
+    const userData = userDoc.data();
+    const updatedXp = (userData.xp || 0) + amount;
+
+    await userRef.update({ xp: updatedXp });
+
+    console.log(`✨ Awarded +${amount} XP to ${userData.name} for: ${reason || 'Activity'}`);
+    
+    res.json({ 
+      success: true, 
+      xp: updatedXp,
+      message: `Successfully awarded +${amount} XP.` 
+    });
+  } catch (error) {
+    console.error('Error adding XP:', error);
+    res.status(500).json({ error: 'Server error updating XP.' });
+  }
+});
+
 export default router;

@@ -1,0 +1,1727 @@
+[
+  {
+    "id": "scenario-001",
+    "title": "BSL-2 Culture Spill",
+    "bsl": 2,
+    "pathogen": "Salmonella enteritidis",
+    "setting": "Microbiology Teaching Lab, Room B-214",
+    "initial_situation": "You are performing serial dilutions of a Salmonella culture when a tube slips and shatters on the bench. Approximately 5 mL of culture is visible on the bench surface, and you detect a minor aerosol plume...",
+    "floor_plan_svg": "<svg viewBox='0 0 100 100' className='w-full h-full'><rect x='10' y='10' width='80' height='80' fill='var(--color-bg-elevated)' stroke='var(--color-border-strong)' /><circle cx='50' cy='50' r='10' fill='var(--color-red)' opacity='0.3' /><text x='50' y='53' font-size='4' fill='var(--color-red)' text-anchor='middle'>SPILL ZONE</text></svg>",
+    "nodes": [
+      {
+        "id": "node-1",
+        "prompt": "What is your IMMEDIATE first action?",
+        "options": [
+          {
+            "text": "Alert nearby personnel and back away from the spill",
+            "score": 25,
+            "feedback": "Correct \u2014 alerting others and creating distance prevents additional exposure.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Immediately start cleaning the spill with available wipes",
+            "score": 5,
+            "feedback": "Without PPE, direct contact risks contamination. Alert first.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Leave the lab immediately and call security",
+            "score": 10,
+            "feedback": "Leaving without containing the hazard risks spreading contamination.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Don PPE first, then alert personnel",
+            "score": 18,
+            "feedback": "PPE is essential, but alerting others simultaneously is preferred.",
+            "next_node": "node-2"
+          }
+        ]
+      },
+      {
+        "id": "node-2",
+        "prompt": "What PPE is required before approaching the spill?",
+        "options": [
+          {
+            "text": "Gloves only",
+            "score": 8,
+            "feedback": "Gloves are insufficient to protect eyes and clothing.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Double gloves, lab coat, safety glasses, and N95 mask",
+            "score": 25,
+            "feedback": "Correct \u2014 full protection is mandatory for aerosol-generating spills.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Chemical hazmat suit",
+            "score": 15,
+            "feedback": "Over-protection. A hazmat suit is not required for BSL-2.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "No PPE is needed if using a long grabber",
+            "score": 2,
+            "feedback": "Extremely unsafe.",
+            "next_node": "node-3"
+          }
+        ]
+      },
+      {
+        "id": "node-3",
+        "prompt": "How do you apply the disinfectant (10% Bleach)?",
+        "options": [
+          {
+            "text": "Pour directly onto the spill",
+            "score": 5,
+            "feedback": "Pouring directly creates additional aerosols. Cover with paper towels first.",
+            "next_node": "node-4"
+          },
+          {
+            "text": "Cover with paper towels, then apply bleach from periphery to center",
+            "score": 25,
+            "feedback": "Correct \u2014 towels suppress aerosols, and peripheral application contains flow.",
+            "next_node": "node-4"
+          },
+          {
+            "text": "Spray with alcohol mist",
+            "score": 10,
+            "feedback": "Alcohol mist can ignite and is less effective on organic spills.",
+            "next_node": "node-4"
+          },
+          {
+            "text": "Wipe with soap and water",
+            "score": 3,
+            "feedback": "Soap is not a disinfectant.",
+            "next_node": "node-4"
+          }
+        ]
+      },
+      {
+        "id": "node-4",
+        "prompt": "How long must the disinfectant contact the spill?",
+        "options": [
+          {
+            "text": "Wipe it off immediately",
+            "score": 5,
+            "feedback": "Wiping immediately does not kill pathogens.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Wait 5 minutes",
+            "score": 12,
+            "feedback": "Insufficient contact time for complete inactivation.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Wait 20 minutes",
+            "score": 25,
+            "feedback": "Correct \u2014 20 minutes is the standard contact time for bleach in BSL-2.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Wait 2 hours",
+            "score": 18,
+            "feedback": "Unnecessarily long, but effective.",
+            "next_node": "node-end"
+          }
+        ]
+      }
+    ],
+    "max_score": 100,
+    "time_pressure_seconds": 300,
+    "key_protocol_refs": [
+      "sop-001",
+      "sop-005"
+    ],
+    "learning_objectives": [
+      "Prioritize alerting",
+      "Correct PPE sequence",
+      "Containment before cleanup",
+      "Notification chain"
+    ]
+  },
+  {
+    "id": "scenario-002",
+    "title": "BSL-2 Needlestick Exposure",
+    "bsl": 2,
+    "pathogen": "HIV-1",
+    "setting": "Research Lab Room 120",
+    "initial_situation": "An emergency incident involving HIV-1 has occurred. Perform immediate containment and response steps.",
+    "floor_plan_svg": "<svg viewBox='0 0 100 100' className='w-full h-full'><rect x='10' y='10' width='80' height='80' fill='var(--color-bg-elevated)' stroke='var(--color-border-strong)' /><circle cx='50' cy='50' r='12' fill='var(--color-amber)' opacity='0.3' /><text x='50' y='53' font-size='4' fill='var(--color-amber)' text-anchor='middle'>ZONE</text></svg>",
+    "nodes": [
+      {
+        "id": "node-1",
+        "prompt": "What is the primary response action?",
+        "options": [
+          {
+            "text": "Notify the supervisor immediately",
+            "score": 25,
+            "feedback": "Good first step.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Proceed to decontaminate the area",
+            "score": 20,
+            "feedback": "Safety first.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Evacuate if there is an immediate threat",
+            "score": 25,
+            "feedback": "Prioritize life safety.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Ignore and wait",
+            "score": 0,
+            "feedback": "Highly dangerous.",
+            "next_node": "node-2"
+          }
+        ]
+      },
+      {
+        "id": "node-2",
+        "prompt": "What is the secondary mitigation step?",
+        "options": [
+          {
+            "text": "Apply localized disinfectants",
+            "score": 25,
+            "feedback": "Correct protocol.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Seek medical evaluation",
+            "score": 25,
+            "feedback": "Necessary for exposures.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Seal waste containers",
+            "score": 20,
+            "feedback": "Contains spread.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Throw waste in standard trash",
+            "score": 0,
+            "feedback": "Violation of compliance.",
+            "next_node": "node-3"
+          }
+        ]
+      },
+      {
+        "id": "node-3",
+        "prompt": "How do you complete the incident cycle?",
+        "options": [
+          {
+            "text": "File a detailed incident log to BSO within 24 hours",
+            "score": 25,
+            "feedback": "Correct compliance reporting.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Wash hands and leave",
+            "score": 10,
+            "feedback": "Missed reporting.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Alert security",
+            "score": 15,
+            "feedback": "Security is secondary to BSO.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Do nothing further",
+            "score": 5,
+            "feedback": "Incomplete protocol.",
+            "next_node": "node-end"
+          }
+        ]
+      }
+    ],
+    "max_score": 75,
+    "time_pressure_seconds": 240,
+    "key_protocol_refs": [
+      "sop-001",
+      "sop-004",
+      "sop-019"
+    ],
+    "learning_objectives": [
+      "Safety protocols",
+      "Mitigation actions",
+      "Compliance reporting"
+    ]
+  },
+  {
+    "id": "scenario-003",
+    "title": "BSL-3 Centrifuge Aerosol Leak",
+    "bsl": 3,
+    "pathogen": "Mycobacterium tuberculosis",
+    "setting": "Research Lab Room 130",
+    "initial_situation": "An emergency incident involving Mycobacterium tuberculosis has occurred. Perform immediate containment and response steps.",
+    "floor_plan_svg": "<svg viewBox='0 0 100 100' className='w-full h-full'><rect x='10' y='10' width='80' height='80' fill='var(--color-bg-elevated)' stroke='var(--color-border-strong)' /><circle cx='50' cy='50' r='12' fill='var(--color-amber)' opacity='0.3' /><text x='50' y='53' font-size='4' fill='var(--color-amber)' text-anchor='middle'>ZONE</text></svg>",
+    "nodes": [
+      {
+        "id": "node-1",
+        "prompt": "What is the primary response action?",
+        "options": [
+          {
+            "text": "Notify the supervisor immediately",
+            "score": 25,
+            "feedback": "Good first step.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Proceed to decontaminate the area",
+            "score": 20,
+            "feedback": "Safety first.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Evacuate if there is an immediate threat",
+            "score": 25,
+            "feedback": "Prioritize life safety.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Ignore and wait",
+            "score": 0,
+            "feedback": "Highly dangerous.",
+            "next_node": "node-2"
+          }
+        ]
+      },
+      {
+        "id": "node-2",
+        "prompt": "What is the secondary mitigation step?",
+        "options": [
+          {
+            "text": "Apply localized disinfectants",
+            "score": 25,
+            "feedback": "Correct protocol.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Seek medical evaluation",
+            "score": 25,
+            "feedback": "Necessary for exposures.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Seal waste containers",
+            "score": 20,
+            "feedback": "Contains spread.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Throw waste in standard trash",
+            "score": 0,
+            "feedback": "Violation of compliance.",
+            "next_node": "node-3"
+          }
+        ]
+      },
+      {
+        "id": "node-3",
+        "prompt": "How do you complete the incident cycle?",
+        "options": [
+          {
+            "text": "File a detailed incident log to BSO within 24 hours",
+            "score": 25,
+            "feedback": "Correct compliance reporting.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Wash hands and leave",
+            "score": 10,
+            "feedback": "Missed reporting.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Alert security",
+            "score": 15,
+            "feedback": "Security is secondary to BSO.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Do nothing further",
+            "score": 5,
+            "feedback": "Incomplete protocol.",
+            "next_node": "node-end"
+          }
+        ]
+      }
+    ],
+    "max_score": 75,
+    "time_pressure_seconds": 240,
+    "key_protocol_refs": [
+      "sop-001",
+      "sop-004",
+      "sop-019"
+    ],
+    "learning_objectives": [
+      "Safety protocols",
+      "Mitigation actions",
+      "Compliance reporting"
+    ]
+  },
+  {
+    "id": "scenario-004",
+    "title": "BSL-2 Lab Fire",
+    "bsl": 2,
+    "pathogen": "Salmonella enterica",
+    "setting": "Research Lab Room 140",
+    "initial_situation": "An emergency incident involving Salmonella enterica has occurred. Perform immediate containment and response steps.",
+    "floor_plan_svg": "<svg viewBox='0 0 100 100' className='w-full h-full'><rect x='10' y='10' width='80' height='80' fill='var(--color-bg-elevated)' stroke='var(--color-border-strong)' /><circle cx='50' cy='50' r='12' fill='var(--color-amber)' opacity='0.3' /><text x='50' y='53' font-size='4' fill='var(--color-amber)' text-anchor='middle'>ZONE</text></svg>",
+    "nodes": [
+      {
+        "id": "node-1",
+        "prompt": "What is the primary response action?",
+        "options": [
+          {
+            "text": "Notify the supervisor immediately",
+            "score": 25,
+            "feedback": "Good first step.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Proceed to decontaminate the area",
+            "score": 20,
+            "feedback": "Safety first.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Evacuate if there is an immediate threat",
+            "score": 25,
+            "feedback": "Prioritize life safety.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Ignore and wait",
+            "score": 0,
+            "feedback": "Highly dangerous.",
+            "next_node": "node-2"
+          }
+        ]
+      },
+      {
+        "id": "node-2",
+        "prompt": "What is the secondary mitigation step?",
+        "options": [
+          {
+            "text": "Apply localized disinfectants",
+            "score": 25,
+            "feedback": "Correct protocol.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Seek medical evaluation",
+            "score": 25,
+            "feedback": "Necessary for exposures.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Seal waste containers",
+            "score": 20,
+            "feedback": "Contains spread.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Throw waste in standard trash",
+            "score": 0,
+            "feedback": "Violation of compliance.",
+            "next_node": "node-3"
+          }
+        ]
+      },
+      {
+        "id": "node-3",
+        "prompt": "How do you complete the incident cycle?",
+        "options": [
+          {
+            "text": "File a detailed incident log to BSO within 24 hours",
+            "score": 25,
+            "feedback": "Correct compliance reporting.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Wash hands and leave",
+            "score": 10,
+            "feedback": "Missed reporting.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Alert security",
+            "score": 15,
+            "feedback": "Security is secondary to BSO.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Do nothing further",
+            "score": 5,
+            "feedback": "Incomplete protocol.",
+            "next_node": "node-end"
+          }
+        ]
+      }
+    ],
+    "max_score": 75,
+    "time_pressure_seconds": 240,
+    "key_protocol_refs": [
+      "sop-001",
+      "sop-004",
+      "sop-019"
+    ],
+    "learning_objectives": [
+      "Safety protocols",
+      "Mitigation actions",
+      "Compliance reporting"
+    ]
+  },
+  {
+    "id": "scenario-005",
+    "title": "BSL-4 Pathogen Spill",
+    "bsl": 4,
+    "pathogen": "Ebola virus",
+    "setting": "Research Lab Room 150",
+    "initial_situation": "An emergency incident involving Ebola virus has occurred. Perform immediate containment and response steps.",
+    "floor_plan_svg": "<svg viewBox='0 0 100 100' className='w-full h-full'><rect x='10' y='10' width='80' height='80' fill='var(--color-bg-elevated)' stroke='var(--color-border-strong)' /><circle cx='50' cy='50' r='12' fill='var(--color-amber)' opacity='0.3' /><text x='50' y='53' font-size='4' fill='var(--color-amber)' text-anchor='middle'>ZONE</text></svg>",
+    "nodes": [
+      {
+        "id": "node-1",
+        "prompt": "What is the primary response action?",
+        "options": [
+          {
+            "text": "Notify the supervisor immediately",
+            "score": 25,
+            "feedback": "Good first step.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Proceed to decontaminate the area",
+            "score": 20,
+            "feedback": "Safety first.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Evacuate if there is an immediate threat",
+            "score": 25,
+            "feedback": "Prioritize life safety.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Ignore and wait",
+            "score": 0,
+            "feedback": "Highly dangerous.",
+            "next_node": "node-2"
+          }
+        ]
+      },
+      {
+        "id": "node-2",
+        "prompt": "What is the secondary mitigation step?",
+        "options": [
+          {
+            "text": "Apply localized disinfectants",
+            "score": 25,
+            "feedback": "Correct protocol.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Seek medical evaluation",
+            "score": 25,
+            "feedback": "Necessary for exposures.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Seal waste containers",
+            "score": 20,
+            "feedback": "Contains spread.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Throw waste in standard trash",
+            "score": 0,
+            "feedback": "Violation of compliance.",
+            "next_node": "node-3"
+          }
+        ]
+      },
+      {
+        "id": "node-3",
+        "prompt": "How do you complete the incident cycle?",
+        "options": [
+          {
+            "text": "File a detailed incident log to BSO within 24 hours",
+            "score": 25,
+            "feedback": "Correct compliance reporting.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Wash hands and leave",
+            "score": 10,
+            "feedback": "Missed reporting.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Alert security",
+            "score": 15,
+            "feedback": "Security is secondary to BSO.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Do nothing further",
+            "score": 5,
+            "feedback": "Incomplete protocol.",
+            "next_node": "node-end"
+          }
+        ]
+      }
+    ],
+    "max_score": 75,
+    "time_pressure_seconds": 240,
+    "key_protocol_refs": [
+      "sop-001",
+      "sop-004",
+      "sop-019"
+    ],
+    "learning_objectives": [
+      "Safety protocols",
+      "Mitigation actions",
+      "Compliance reporting"
+    ]
+  },
+  {
+    "id": "scenario-006",
+    "title": "Scenario 06 \u2014 BSL-2 Incident",
+    "bsl": 2,
+    "pathogen": "Rabies virus",
+    "setting": "Research Lab Room 160",
+    "initial_situation": "An emergency incident involving Rabies virus has occurred. Perform immediate containment and response steps.",
+    "floor_plan_svg": "<svg viewBox='0 0 100 100' className='w-full h-full'><rect x='10' y='10' width='80' height='80' fill='var(--color-bg-elevated)' stroke='var(--color-border-strong)' /><circle cx='50' cy='50' r='12' fill='var(--color-amber)' opacity='0.3' /><text x='50' y='53' font-size='4' fill='var(--color-amber)' text-anchor='middle'>ZONE</text></svg>",
+    "nodes": [
+      {
+        "id": "node-1",
+        "prompt": "What is the primary response action?",
+        "options": [
+          {
+            "text": "Notify the supervisor immediately",
+            "score": 25,
+            "feedback": "Good first step.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Proceed to decontaminate the area",
+            "score": 20,
+            "feedback": "Safety first.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Evacuate if there is an immediate threat",
+            "score": 25,
+            "feedback": "Prioritize life safety.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Ignore and wait",
+            "score": 0,
+            "feedback": "Highly dangerous.",
+            "next_node": "node-2"
+          }
+        ]
+      },
+      {
+        "id": "node-2",
+        "prompt": "What is the secondary mitigation step?",
+        "options": [
+          {
+            "text": "Apply localized disinfectants",
+            "score": 25,
+            "feedback": "Correct protocol.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Seek medical evaluation",
+            "score": 25,
+            "feedback": "Necessary for exposures.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Seal waste containers",
+            "score": 20,
+            "feedback": "Contains spread.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Throw waste in standard trash",
+            "score": 0,
+            "feedback": "Violation of compliance.",
+            "next_node": "node-3"
+          }
+        ]
+      },
+      {
+        "id": "node-3",
+        "prompt": "How do you complete the incident cycle?",
+        "options": [
+          {
+            "text": "File a detailed incident log to BSO within 24 hours",
+            "score": 25,
+            "feedback": "Correct compliance reporting.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Wash hands and leave",
+            "score": 10,
+            "feedback": "Missed reporting.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Alert security",
+            "score": 15,
+            "feedback": "Security is secondary to BSO.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Do nothing further",
+            "score": 5,
+            "feedback": "Incomplete protocol.",
+            "next_node": "node-end"
+          }
+        ]
+      }
+    ],
+    "max_score": 75,
+    "time_pressure_seconds": 240,
+    "key_protocol_refs": [
+      "sop-001",
+      "sop-004",
+      "sop-019"
+    ],
+    "learning_objectives": [
+      "Safety protocols",
+      "Mitigation actions",
+      "Compliance reporting"
+    ]
+  },
+  {
+    "id": "scenario-007",
+    "title": "Scenario 07 \u2014 BSL-1 Incident",
+    "bsl": 1,
+    "pathogen": "Geobacillus stearothermophilus",
+    "setting": "Research Lab Room 170",
+    "initial_situation": "An emergency incident involving Geobacillus stearothermophilus has occurred. Perform immediate containment and response steps.",
+    "floor_plan_svg": "<svg viewBox='0 0 100 100' className='w-full h-full'><rect x='10' y='10' width='80' height='80' fill='var(--color-bg-elevated)' stroke='var(--color-border-strong)' /><circle cx='50' cy='50' r='12' fill='var(--color-amber)' opacity='0.3' /><text x='50' y='53' font-size='4' fill='var(--color-amber)' text-anchor='middle'>ZONE</text></svg>",
+    "nodes": [
+      {
+        "id": "node-1",
+        "prompt": "What is the primary response action?",
+        "options": [
+          {
+            "text": "Notify the supervisor immediately",
+            "score": 25,
+            "feedback": "Good first step.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Proceed to decontaminate the area",
+            "score": 20,
+            "feedback": "Safety first.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Evacuate if there is an immediate threat",
+            "score": 25,
+            "feedback": "Prioritize life safety.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Ignore and wait",
+            "score": 0,
+            "feedback": "Highly dangerous.",
+            "next_node": "node-2"
+          }
+        ]
+      },
+      {
+        "id": "node-2",
+        "prompt": "What is the secondary mitigation step?",
+        "options": [
+          {
+            "text": "Apply localized disinfectants",
+            "score": 25,
+            "feedback": "Correct protocol.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Seek medical evaluation",
+            "score": 25,
+            "feedback": "Necessary for exposures.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Seal waste containers",
+            "score": 20,
+            "feedback": "Contains spread.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Throw waste in standard trash",
+            "score": 0,
+            "feedback": "Violation of compliance.",
+            "next_node": "node-3"
+          }
+        ]
+      },
+      {
+        "id": "node-3",
+        "prompt": "How do you complete the incident cycle?",
+        "options": [
+          {
+            "text": "File a detailed incident log to BSO within 24 hours",
+            "score": 25,
+            "feedback": "Correct compliance reporting.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Wash hands and leave",
+            "score": 10,
+            "feedback": "Missed reporting.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Alert security",
+            "score": 15,
+            "feedback": "Security is secondary to BSO.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Do nothing further",
+            "score": 5,
+            "feedback": "Incomplete protocol.",
+            "next_node": "node-end"
+          }
+        ]
+      }
+    ],
+    "max_score": 75,
+    "time_pressure_seconds": 240,
+    "key_protocol_refs": [
+      "sop-001",
+      "sop-004",
+      "sop-019"
+    ],
+    "learning_objectives": [
+      "Safety protocols",
+      "Mitigation actions",
+      "Compliance reporting"
+    ]
+  },
+  {
+    "id": "scenario-008",
+    "title": "Scenario 08 \u2014 BSL-3 Incident",
+    "bsl": 3,
+    "pathogen": "Francisella tularensis",
+    "setting": "Research Lab Room 180",
+    "initial_situation": "An emergency incident involving Francisella tularensis has occurred. Perform immediate containment and response steps.",
+    "floor_plan_svg": "<svg viewBox='0 0 100 100' className='w-full h-full'><rect x='10' y='10' width='80' height='80' fill='var(--color-bg-elevated)' stroke='var(--color-border-strong)' /><circle cx='50' cy='50' r='12' fill='var(--color-amber)' opacity='0.3' /><text x='50' y='53' font-size='4' fill='var(--color-amber)' text-anchor='middle'>ZONE</text></svg>",
+    "nodes": [
+      {
+        "id": "node-1",
+        "prompt": "What is the primary response action?",
+        "options": [
+          {
+            "text": "Notify the supervisor immediately",
+            "score": 25,
+            "feedback": "Good first step.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Proceed to decontaminate the area",
+            "score": 20,
+            "feedback": "Safety first.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Evacuate if there is an immediate threat",
+            "score": 25,
+            "feedback": "Prioritize life safety.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Ignore and wait",
+            "score": 0,
+            "feedback": "Highly dangerous.",
+            "next_node": "node-2"
+          }
+        ]
+      },
+      {
+        "id": "node-2",
+        "prompt": "What is the secondary mitigation step?",
+        "options": [
+          {
+            "text": "Apply localized disinfectants",
+            "score": 25,
+            "feedback": "Correct protocol.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Seek medical evaluation",
+            "score": 25,
+            "feedback": "Necessary for exposures.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Seal waste containers",
+            "score": 20,
+            "feedback": "Contains spread.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Throw waste in standard trash",
+            "score": 0,
+            "feedback": "Violation of compliance.",
+            "next_node": "node-3"
+          }
+        ]
+      },
+      {
+        "id": "node-3",
+        "prompt": "How do you complete the incident cycle?",
+        "options": [
+          {
+            "text": "File a detailed incident log to BSO within 24 hours",
+            "score": 25,
+            "feedback": "Correct compliance reporting.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Wash hands and leave",
+            "score": 10,
+            "feedback": "Missed reporting.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Alert security",
+            "score": 15,
+            "feedback": "Security is secondary to BSO.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Do nothing further",
+            "score": 5,
+            "feedback": "Incomplete protocol.",
+            "next_node": "node-end"
+          }
+        ]
+      }
+    ],
+    "max_score": 75,
+    "time_pressure_seconds": 240,
+    "key_protocol_refs": [
+      "sop-001",
+      "sop-004",
+      "sop-019"
+    ],
+    "learning_objectives": [
+      "Safety protocols",
+      "Mitigation actions",
+      "Compliance reporting"
+    ]
+  },
+  {
+    "id": "scenario-009",
+    "title": "Scenario 09 \u2014 BSL-2 Incident",
+    "bsl": 2,
+    "pathogen": "Vibrio cholerae",
+    "setting": "Research Lab Room 190",
+    "initial_situation": "An emergency incident involving Vibrio cholerae has occurred. Perform immediate containment and response steps.",
+    "floor_plan_svg": "<svg viewBox='0 0 100 100' className='w-full h-full'><rect x='10' y='10' width='80' height='80' fill='var(--color-bg-elevated)' stroke='var(--color-border-strong)' /><circle cx='50' cy='50' r='12' fill='var(--color-amber)' opacity='0.3' /><text x='50' y='53' font-size='4' fill='var(--color-amber)' text-anchor='middle'>ZONE</text></svg>",
+    "nodes": [
+      {
+        "id": "node-1",
+        "prompt": "What is the primary response action?",
+        "options": [
+          {
+            "text": "Notify the supervisor immediately",
+            "score": 25,
+            "feedback": "Good first step.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Proceed to decontaminate the area",
+            "score": 20,
+            "feedback": "Safety first.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Evacuate if there is an immediate threat",
+            "score": 25,
+            "feedback": "Prioritize life safety.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Ignore and wait",
+            "score": 0,
+            "feedback": "Highly dangerous.",
+            "next_node": "node-2"
+          }
+        ]
+      },
+      {
+        "id": "node-2",
+        "prompt": "What is the secondary mitigation step?",
+        "options": [
+          {
+            "text": "Apply localized disinfectants",
+            "score": 25,
+            "feedback": "Correct protocol.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Seek medical evaluation",
+            "score": 25,
+            "feedback": "Necessary for exposures.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Seal waste containers",
+            "score": 20,
+            "feedback": "Contains spread.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Throw waste in standard trash",
+            "score": 0,
+            "feedback": "Violation of compliance.",
+            "next_node": "node-3"
+          }
+        ]
+      },
+      {
+        "id": "node-3",
+        "prompt": "How do you complete the incident cycle?",
+        "options": [
+          {
+            "text": "File a detailed incident log to BSO within 24 hours",
+            "score": 25,
+            "feedback": "Correct compliance reporting.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Wash hands and leave",
+            "score": 10,
+            "feedback": "Missed reporting.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Alert security",
+            "score": 15,
+            "feedback": "Security is secondary to BSO.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Do nothing further",
+            "score": 5,
+            "feedback": "Incomplete protocol.",
+            "next_node": "node-end"
+          }
+        ]
+      }
+    ],
+    "max_score": 75,
+    "time_pressure_seconds": 240,
+    "key_protocol_refs": [
+      "sop-001",
+      "sop-004",
+      "sop-019"
+    ],
+    "learning_objectives": [
+      "Safety protocols",
+      "Mitigation actions",
+      "Compliance reporting"
+    ]
+  },
+  {
+    "id": "scenario-010",
+    "title": "Scenario 10 \u2014 BSL-1 Incident",
+    "bsl": 1,
+    "pathogen": "None",
+    "setting": "Research Lab Room 200",
+    "initial_situation": "An emergency incident involving None has occurred. Perform immediate containment and response steps.",
+    "floor_plan_svg": "<svg viewBox='0 0 100 100' className='w-full h-full'><rect x='10' y='10' width='80' height='80' fill='var(--color-bg-elevated)' stroke='var(--color-border-strong)' /><circle cx='50' cy='50' r='12' fill='var(--color-amber)' opacity='0.3' /><text x='50' y='53' font-size='4' fill='var(--color-amber)' text-anchor='middle'>ZONE</text></svg>",
+    "nodes": [
+      {
+        "id": "node-1",
+        "prompt": "What is the primary response action?",
+        "options": [
+          {
+            "text": "Notify the supervisor immediately",
+            "score": 25,
+            "feedback": "Good first step.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Proceed to decontaminate the area",
+            "score": 20,
+            "feedback": "Safety first.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Evacuate if there is an immediate threat",
+            "score": 25,
+            "feedback": "Prioritize life safety.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Ignore and wait",
+            "score": 0,
+            "feedback": "Highly dangerous.",
+            "next_node": "node-2"
+          }
+        ]
+      },
+      {
+        "id": "node-2",
+        "prompt": "What is the secondary mitigation step?",
+        "options": [
+          {
+            "text": "Apply localized disinfectants",
+            "score": 25,
+            "feedback": "Correct protocol.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Seek medical evaluation",
+            "score": 25,
+            "feedback": "Necessary for exposures.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Seal waste containers",
+            "score": 20,
+            "feedback": "Contains spread.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Throw waste in standard trash",
+            "score": 0,
+            "feedback": "Violation of compliance.",
+            "next_node": "node-3"
+          }
+        ]
+      },
+      {
+        "id": "node-3",
+        "prompt": "How do you complete the incident cycle?",
+        "options": [
+          {
+            "text": "File a detailed incident log to BSO within 24 hours",
+            "score": 25,
+            "feedback": "Correct compliance reporting.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Wash hands and leave",
+            "score": 10,
+            "feedback": "Missed reporting.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Alert security",
+            "score": 15,
+            "feedback": "Security is secondary to BSO.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Do nothing further",
+            "score": 5,
+            "feedback": "Incomplete protocol.",
+            "next_node": "node-end"
+          }
+        ]
+      }
+    ],
+    "max_score": 75,
+    "time_pressure_seconds": 240,
+    "key_protocol_refs": [
+      "sop-001",
+      "sop-004",
+      "sop-019"
+    ],
+    "learning_objectives": [
+      "Safety protocols",
+      "Mitigation actions",
+      "Compliance reporting"
+    ]
+  },
+  {
+    "id": "scenario-011",
+    "title": "Scenario 11 \u2014 BSL-2 Incident",
+    "bsl": 2,
+    "pathogen": "Formaldehyde",
+    "setting": "Research Lab Room 210",
+    "initial_situation": "An emergency incident involving Formaldehyde has occurred. Perform immediate containment and response steps.",
+    "floor_plan_svg": "<svg viewBox='0 0 100 100' className='w-full h-full'><rect x='10' y='10' width='80' height='80' fill='var(--color-bg-elevated)' stroke='var(--color-border-strong)' /><circle cx='50' cy='50' r='12' fill='var(--color-amber)' opacity='0.3' /><text x='50' y='53' font-size='4' fill='var(--color-amber)' text-anchor='middle'>ZONE</text></svg>",
+    "nodes": [
+      {
+        "id": "node-1",
+        "prompt": "What is the primary response action?",
+        "options": [
+          {
+            "text": "Notify the supervisor immediately",
+            "score": 25,
+            "feedback": "Good first step.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Proceed to decontaminate the area",
+            "score": 20,
+            "feedback": "Safety first.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Evacuate if there is an immediate threat",
+            "score": 25,
+            "feedback": "Prioritize life safety.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Ignore and wait",
+            "score": 0,
+            "feedback": "Highly dangerous.",
+            "next_node": "node-2"
+          }
+        ]
+      },
+      {
+        "id": "node-2",
+        "prompt": "What is the secondary mitigation step?",
+        "options": [
+          {
+            "text": "Apply localized disinfectants",
+            "score": 25,
+            "feedback": "Correct protocol.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Seek medical evaluation",
+            "score": 25,
+            "feedback": "Necessary for exposures.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Seal waste containers",
+            "score": 20,
+            "feedback": "Contains spread.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Throw waste in standard trash",
+            "score": 0,
+            "feedback": "Violation of compliance.",
+            "next_node": "node-3"
+          }
+        ]
+      },
+      {
+        "id": "node-3",
+        "prompt": "How do you complete the incident cycle?",
+        "options": [
+          {
+            "text": "File a detailed incident log to BSO within 24 hours",
+            "score": 25,
+            "feedback": "Correct compliance reporting.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Wash hands and leave",
+            "score": 10,
+            "feedback": "Missed reporting.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Alert security",
+            "score": 15,
+            "feedback": "Security is secondary to BSO.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Do nothing further",
+            "score": 5,
+            "feedback": "Incomplete protocol.",
+            "next_node": "node-end"
+          }
+        ]
+      }
+    ],
+    "max_score": 75,
+    "time_pressure_seconds": 240,
+    "key_protocol_refs": [
+      "sop-001",
+      "sop-004",
+      "sop-019"
+    ],
+    "learning_objectives": [
+      "Safety protocols",
+      "Mitigation actions",
+      "Compliance reporting"
+    ]
+  },
+  {
+    "id": "scenario-012",
+    "title": "Scenario 12 \u2014 BSL-3 Incident",
+    "bsl": 3,
+    "pathogen": "Brucella suis",
+    "setting": "Research Lab Room 220",
+    "initial_situation": "An emergency incident involving Brucella suis has occurred. Perform immediate containment and response steps.",
+    "floor_plan_svg": "<svg viewBox='0 0 100 100' className='w-full h-full'><rect x='10' y='10' width='80' height='80' fill='var(--color-bg-elevated)' stroke='var(--color-border-strong)' /><circle cx='50' cy='50' r='12' fill='var(--color-amber)' opacity='0.3' /><text x='50' y='53' font-size='4' fill='var(--color-amber)' text-anchor='middle'>ZONE</text></svg>",
+    "nodes": [
+      {
+        "id": "node-1",
+        "prompt": "What is the primary response action?",
+        "options": [
+          {
+            "text": "Notify the supervisor immediately",
+            "score": 25,
+            "feedback": "Good first step.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Proceed to decontaminate the area",
+            "score": 20,
+            "feedback": "Safety first.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Evacuate if there is an immediate threat",
+            "score": 25,
+            "feedback": "Prioritize life safety.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Ignore and wait",
+            "score": 0,
+            "feedback": "Highly dangerous.",
+            "next_node": "node-2"
+          }
+        ]
+      },
+      {
+        "id": "node-2",
+        "prompt": "What is the secondary mitigation step?",
+        "options": [
+          {
+            "text": "Apply localized disinfectants",
+            "score": 25,
+            "feedback": "Correct protocol.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Seek medical evaluation",
+            "score": 25,
+            "feedback": "Necessary for exposures.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Seal waste containers",
+            "score": 20,
+            "feedback": "Contains spread.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Throw waste in standard trash",
+            "score": 0,
+            "feedback": "Violation of compliance.",
+            "next_node": "node-3"
+          }
+        ]
+      },
+      {
+        "id": "node-3",
+        "prompt": "How do you complete the incident cycle?",
+        "options": [
+          {
+            "text": "File a detailed incident log to BSO within 24 hours",
+            "score": 25,
+            "feedback": "Correct compliance reporting.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Wash hands and leave",
+            "score": 10,
+            "feedback": "Missed reporting.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Alert security",
+            "score": 15,
+            "feedback": "Security is secondary to BSO.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Do nothing further",
+            "score": 5,
+            "feedback": "Incomplete protocol.",
+            "next_node": "node-end"
+          }
+        ]
+      }
+    ],
+    "max_score": 75,
+    "time_pressure_seconds": 240,
+    "key_protocol_refs": [
+      "sop-001",
+      "sop-004",
+      "sop-019"
+    ],
+    "learning_objectives": [
+      "Safety protocols",
+      "Mitigation actions",
+      "Compliance reporting"
+    ]
+  },
+  {
+    "id": "scenario-013",
+    "title": "Scenario 13 \u2014 BSL-4 Incident",
+    "bsl": 4,
+    "pathogen": "Lassa virus",
+    "setting": "Research Lab Room 230",
+    "initial_situation": "An emergency incident involving Lassa virus has occurred. Perform immediate containment and response steps.",
+    "floor_plan_svg": "<svg viewBox='0 0 100 100' className='w-full h-full'><rect x='10' y='10' width='80' height='80' fill='var(--color-bg-elevated)' stroke='var(--color-border-strong)' /><circle cx='50' cy='50' r='12' fill='var(--color-amber)' opacity='0.3' /><text x='50' y='53' font-size='4' fill='var(--color-amber)' text-anchor='middle'>ZONE</text></svg>",
+    "nodes": [
+      {
+        "id": "node-1",
+        "prompt": "What is the primary response action?",
+        "options": [
+          {
+            "text": "Notify the supervisor immediately",
+            "score": 25,
+            "feedback": "Good first step.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Proceed to decontaminate the area",
+            "score": 20,
+            "feedback": "Safety first.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Evacuate if there is an immediate threat",
+            "score": 25,
+            "feedback": "Prioritize life safety.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Ignore and wait",
+            "score": 0,
+            "feedback": "Highly dangerous.",
+            "next_node": "node-2"
+          }
+        ]
+      },
+      {
+        "id": "node-2",
+        "prompt": "What is the secondary mitigation step?",
+        "options": [
+          {
+            "text": "Apply localized disinfectants",
+            "score": 25,
+            "feedback": "Correct protocol.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Seek medical evaluation",
+            "score": 25,
+            "feedback": "Necessary for exposures.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Seal waste containers",
+            "score": 20,
+            "feedback": "Contains spread.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Throw waste in standard trash",
+            "score": 0,
+            "feedback": "Violation of compliance.",
+            "next_node": "node-3"
+          }
+        ]
+      },
+      {
+        "id": "node-3",
+        "prompt": "How do you complete the incident cycle?",
+        "options": [
+          {
+            "text": "File a detailed incident log to BSO within 24 hours",
+            "score": 25,
+            "feedback": "Correct compliance reporting.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Wash hands and leave",
+            "score": 10,
+            "feedback": "Missed reporting.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Alert security",
+            "score": 15,
+            "feedback": "Security is secondary to BSO.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Do nothing further",
+            "score": 5,
+            "feedback": "Incomplete protocol.",
+            "next_node": "node-end"
+          }
+        ]
+      }
+    ],
+    "max_score": 75,
+    "time_pressure_seconds": 240,
+    "key_protocol_refs": [
+      "sop-001",
+      "sop-004",
+      "sop-019"
+    ],
+    "learning_objectives": [
+      "Safety protocols",
+      "Mitigation actions",
+      "Compliance reporting"
+    ]
+  },
+  {
+    "id": "scenario-014",
+    "title": "Scenario 14 \u2014 BSL-2 Incident",
+    "bsl": 2,
+    "pathogen": "Hepatitis B virus",
+    "setting": "Research Lab Room 240",
+    "initial_situation": "An emergency incident involving Hepatitis B virus has occurred. Perform immediate containment and response steps.",
+    "floor_plan_svg": "<svg viewBox='0 0 100 100' className='w-full h-full'><rect x='10' y='10' width='80' height='80' fill='var(--color-bg-elevated)' stroke='var(--color-border-strong)' /><circle cx='50' cy='50' r='12' fill='var(--color-amber)' opacity='0.3' /><text x='50' y='53' font-size='4' fill='var(--color-amber)' text-anchor='middle'>ZONE</text></svg>",
+    "nodes": [
+      {
+        "id": "node-1",
+        "prompt": "What is the primary response action?",
+        "options": [
+          {
+            "text": "Notify the supervisor immediately",
+            "score": 25,
+            "feedback": "Good first step.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Proceed to decontaminate the area",
+            "score": 20,
+            "feedback": "Safety first.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Evacuate if there is an immediate threat",
+            "score": 25,
+            "feedback": "Prioritize life safety.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Ignore and wait",
+            "score": 0,
+            "feedback": "Highly dangerous.",
+            "next_node": "node-2"
+          }
+        ]
+      },
+      {
+        "id": "node-2",
+        "prompt": "What is the secondary mitigation step?",
+        "options": [
+          {
+            "text": "Apply localized disinfectants",
+            "score": 25,
+            "feedback": "Correct protocol.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Seek medical evaluation",
+            "score": 25,
+            "feedback": "Necessary for exposures.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Seal waste containers",
+            "score": 20,
+            "feedback": "Contains spread.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Throw waste in standard trash",
+            "score": 0,
+            "feedback": "Violation of compliance.",
+            "next_node": "node-3"
+          }
+        ]
+      },
+      {
+        "id": "node-3",
+        "prompt": "How do you complete the incident cycle?",
+        "options": [
+          {
+            "text": "File a detailed incident log to BSO within 24 hours",
+            "score": 25,
+            "feedback": "Correct compliance reporting.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Wash hands and leave",
+            "score": 10,
+            "feedback": "Missed reporting.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Alert security",
+            "score": 15,
+            "feedback": "Security is secondary to BSO.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Do nothing further",
+            "score": 5,
+            "feedback": "Incomplete protocol.",
+            "next_node": "node-end"
+          }
+        ]
+      }
+    ],
+    "max_score": 75,
+    "time_pressure_seconds": 240,
+    "key_protocol_refs": [
+      "sop-001",
+      "sop-004",
+      "sop-019"
+    ],
+    "learning_objectives": [
+      "Safety protocols",
+      "Mitigation actions",
+      "Compliance reporting"
+    ]
+  },
+  {
+    "id": "scenario-015",
+    "title": "Scenario 15 \u2014 BSL-2 Incident",
+    "bsl": 2,
+    "pathogen": "Burkholderia pseudomallei",
+    "setting": "Research Lab Room 250",
+    "initial_situation": "An emergency incident involving Burkholderia pseudomallei has occurred. Perform immediate containment and response steps.",
+    "floor_plan_svg": "<svg viewBox='0 0 100 100' className='w-full h-full'><rect x='10' y='10' width='80' height='80' fill='var(--color-bg-elevated)' stroke='var(--color-border-strong)' /><circle cx='50' cy='50' r='12' fill='var(--color-amber)' opacity='0.3' /><text x='50' y='53' font-size='4' fill='var(--color-amber)' text-anchor='middle'>ZONE</text></svg>",
+    "nodes": [
+      {
+        "id": "node-1",
+        "prompt": "What is the primary response action?",
+        "options": [
+          {
+            "text": "Notify the supervisor immediately",
+            "score": 25,
+            "feedback": "Good first step.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Proceed to decontaminate the area",
+            "score": 20,
+            "feedback": "Safety first.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Evacuate if there is an immediate threat",
+            "score": 25,
+            "feedback": "Prioritize life safety.",
+            "next_node": "node-2"
+          },
+          {
+            "text": "Ignore and wait",
+            "score": 0,
+            "feedback": "Highly dangerous.",
+            "next_node": "node-2"
+          }
+        ]
+      },
+      {
+        "id": "node-2",
+        "prompt": "What is the secondary mitigation step?",
+        "options": [
+          {
+            "text": "Apply localized disinfectants",
+            "score": 25,
+            "feedback": "Correct protocol.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Seek medical evaluation",
+            "score": 25,
+            "feedback": "Necessary for exposures.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Seal waste containers",
+            "score": 20,
+            "feedback": "Contains spread.",
+            "next_node": "node-3"
+          },
+          {
+            "text": "Throw waste in standard trash",
+            "score": 0,
+            "feedback": "Violation of compliance.",
+            "next_node": "node-3"
+          }
+        ]
+      },
+      {
+        "id": "node-3",
+        "prompt": "How do you complete the incident cycle?",
+        "options": [
+          {
+            "text": "File a detailed incident log to BSO within 24 hours",
+            "score": 25,
+            "feedback": "Correct compliance reporting.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Wash hands and leave",
+            "score": 10,
+            "feedback": "Missed reporting.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Alert security",
+            "score": 15,
+            "feedback": "Security is secondary to BSO.",
+            "next_node": "node-end"
+          },
+          {
+            "text": "Do nothing further",
+            "score": 5,
+            "feedback": "Incomplete protocol.",
+            "next_node": "node-end"
+          }
+        ]
+      }
+    ],
+    "max_score": 75,
+    "time_pressure_seconds": 240,
+    "key_protocol_refs": [
+      "sop-001",
+      "sop-004",
+      "sop-019"
+    ],
+    "learning_objectives": [
+      "Safety protocols",
+      "Mitigation actions",
+      "Compliance reporting"
+    ]
+  }
+]

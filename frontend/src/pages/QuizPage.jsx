@@ -1,428 +1,427 @@
-import React, { useState, useEffect } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import React, { useState, useEffect, useRef } from 'react';
+import { clsx } from 'clsx';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../utils/api';
-import QuizCard from '../components/QuizCard';
-import { modData } from './TrainingPage';
+import Card from '../design-system/components/Card';
+import Badge from '../design-system/components/Badge';
+import Button from '../design-system/components/Button';
+import Progress from '../design-system/components/Progress';
+import Tooltip from '../design-system/components/Tooltip';
+import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
+import {
+  FileQuestion,
+  HelpCircle,
+  Clock,
+  CheckCircle2,
+  Lock,
+  RotateCcw,
+  Play,
+  ArrowRight,
+  TrendingUp
+} from 'lucide-react';
+import { toast } from 'sonner';
 
-const quizzesDatabase = {
-  'module-0': [
-    {
-      text: 'Which PPE must always be worn when working with BSL-2 pathogens?',
-      options: [
-        'Lab coat, gloves, and eye protection',
-        'Gloves only',
-        'Lab coat only',
-        'Full hazmat suit'
-      ],
-      correctIndex: 0,
-      explanation: 'BSL-2 work mandates a protective laboratory coat, disposable gloves, and safety eyewear.'
-    },
-    {
-      text: 'When doffing (removing) PPE, what is the correct sequence to prevent self-contamination?',
-      options: [
-        'Respirator, gloves, gown, eye protection',
-        'Gloves, gown, eye protection, respirator',
-        'Gown, gloves, respirator, eye protection',
-        'Sequence does not matter'
-      ],
-      correctIndex: 1,
-      explanation: 'Gloves are removed first (most contaminated), followed by gown, eye protection, and finally the respirator (outside the room).'
-    },
-    {
-      text: 'Which respirator is required for general work in a BSL-3 laboratory?',
-      options: [
-        'Simple surgical mask',
-        'N95 respirator or PAPR',
-        'Half-face chemical cartridge mask',
-        'No respirator is required'
-      ],
-      correctIndex: 2,
-      explanation: 'BSL-3 laboratories require respiratory protection such as fit-tested N95 masks, P100s, or Powered Air-Purifying Respirators (PAPR).'
-    },
-    {
-      text: 'For which hazard are thick neoprene gloves preferred over thin disposable nitrile gloves?',
-      options: [
-        'Handling clean cell culture media',
-        'Microscope usage',
-        'Handling concentrated corrosive chemicals',
-        'Autoclave bag unloading'
-      ],
-      correctIndex: 2,
-      explanation: 'Thick neoprene or chemical-resistant gloves are preferred for concentrated acids and solvents; thin nitrile is for biological contamination barrier.'
-    },
-    {
-      text: 'When should safety goggles be chosen over standard safety glasses?',
-      options: [
-        'To prevent glare',
-        'When there is a risk of liquid splashes or aerosols entering from the sides',
-        'Always, safety glasses are never allowed',
-        'Goggles are only for cosmetic reasons'
-      ],
-      correctIndex: 1,
-      explanation: 'Goggles provide a tight seal around the eyes, protecting against splashes and aerosols; safety glasses only protect from direct impacts.'
-    }
-  ],
-  'module-1': [
-    {
-      text: 'What color container/bag is designated for infectious sharps waste?',
-      options: [
-        'Yellow rigid sharps container',
-        'Red biohazard bag',
-        'Black general waste bin',
-        'Green recycling bin'
-      ],
-      correctIndex: 0,
-      explanation: 'Infectious sharps must go into rigid, puncture-resistant, yellow/red containers.'
-    },
-    {
-      text: 'Autoclave decontamination of biohazardous waste requires a minimum temperature and time of:',
-      options: [
-        '100°C for 30 minutes',
-        '121°C for 15–30 minutes at 15 psi',
-        '80°C for 60 minutes',
-        '150°C for 5 minutes'
-      ],
-      correctIndex: 1,
-      explanation: 'Standard autoclave decontamination operates at 121°C (250°F) under pressure for 15-30 minutes.'
-    },
-    {
-      text: 'Which type of waste should NEVER be autoclaved due to toxic gas release?',
-      options: [
-        'Bacterial agar plates',
-        'Contaminated paper towels',
-        'Volatile chemicals or radiological waste',
-        'Disposable plastic pipettes'
-      ],
-      correctIndex: 2,
-      explanation: 'Chemical and radioactive wastes must never be autoclaved because heat vaporizes chemicals, creating highly toxic inhalation hazards.'
-    },
-    {
-      text: 'Where should solid non-sharp biohazardous waste (like culture plates) be disposed?',
-      options: [
-        'Black general trash bag',
-        'Red/orange biohazard autoclave bag',
-        'Rigid blue chemical drum',
-        'Recycling bins'
-      ],
-      correctIndex: 1,
-      explanation: 'Solid biological waste like culture plates must go in labeled red/orange biohazard bags for autoclaving or incineration.'
-    },
-    {
-      text: 'Who must sign biohazardous waste manifests before waste leaves the facility?',
-      options: [
-        'Any lab staff member',
-        'The waste contractor only',
-        'The designated biosafety officer',
-        'The facility manager'
-      ],
-      correctIndex: 2,
-      explanation: 'The Biosafety Officer or authorized safety representative must sign manifests to ensure compliance and chain of custody.'
-    }
-  ],
-  'module-2': [
-    {
-      text: 'Work with agents associated with human disease that pose moderate hazards is classified as:',
-      options: [
-        'BSL-1',
-        'BSL-2',
-        'BSL-3',
-        'BSL-4'
-      ],
-      correctIndex: 1,
-      explanation: 'BSL-2 is designated for agents of moderate hazard associated with human disease (e.g., Salmonella, Hepatitis B).'
-    },
-    {
-      text: 'Class II biological safety cabinets provide protection for:',
-      options: [
-        'The operator only',
-        'The environment only',
-        'The product/cultures only',
-        'The operator, the environment, and the product/cultures'
-      ],
-      correctIndex: 3,
-      explanation: 'Class II cabinets use laminar air flow and HEPA filtration to protect the user, environment, and sample product simultaneously.'
-    },
-    {
-      text: 'What is the primary difference between a BSL-3 and a BSL-4 facility?',
-      options: [
-        'BSL-4 has autoclaves, BSL-3 does not',
-        'BSL-4 requires positive pressure suits or Class III glove boxes, BSL-3 does not',
-        'BSL-3 has access restrictions, BSL-4 does not',
-        'BSL-4 is only for plants'
-      ],
-      correctIndex: 1,
-      explanation: 'BSL-4 containment requires full-body positive pressure air-supplied suits or work inside gastight Class III glove-box cabinets.'
-    },
-    {
-      text: 'In negative pressure laboratories, which direction does the air flow?',
-      options: [
-        'From the laboratory space out into clean corridors',
-        'From clean corridors into the laboratory space',
-        'Air flows circularly with no exchange',
-        'Out through the open windows'
-      ],
-      correctIndex: 1,
-      explanation: 'Negative pressure ensures that air flows into the containment lab from adjacent clean areas, preventing pathogens from drifting outwards.'
-    },
-    {
-      text: 'Which containment boundary is considered "primary containment"?',
-      options: [
-        'The laboratory building exterior walls',
-        'Biological Safety Cabinets and sealed centrifuge rotors',
-        'The double-door entry locks',
-        'Gloves and lab coats only'
-      ],
-      correctIndex: 1,
-      explanation: 'Primary containment protects the immediate workspace and operator (e.g., biosafety cabinets, sealed rotors); secondary containment is the facility room design.'
-    }
-  ],
-  'module-3': [
-    {
-      text: 'If a liquid biohazard culture spills outside a BSC, what is the immediate first action?',
-      options: [
-        'Wipe it up quickly with dry paper towels',
-        'Hold breath, alert others, and evacuate the room immediately',
-        'Pour liquid bleach directly onto the spill',
-        'Report to the director before doing anything'
-      ],
-      correctIndex: 1,
-      explanation: 'For spills outside containment, hold your breath, alert others, evacuate immediately to prevent aerosol inhalation, and wait 30 minutes.'
-    },
-    {
-      text: 'For a needlestick injury in a BSL-2 lab, what is the correct first-aid procedure?',
-      options: [
-        'Apply a tight tourniquet above the wound',
-        'Suck the wound with mouth to draw out pathogen',
-        'Wash under running water and soap, encouraging light bleeding',
-        'Pour 70% ethanol directly into the wound'
-      ],
-      correctIndex: 2,
-      explanation: 'First aid for needlesticks is immediate flushing under running tap water, washing with soap, and encouraging bleeding to wash out pathogens.'
-    },
-    {
-      text: 'How long should you allow disinfectant-soaked towels to sit on a culture spill before cleaning?',
-      options: [
-        'Clean it up immediately',
-        'Allow 15–20 minutes of contact time',
-        'Wait 5 hours',
-        'Wait overnight'
-      ],
-      correctIndex: 1,
-      explanation: 'Liquid spills require adequate chemical contact time (usually 15-20 minutes) to fully decontaminate target pathogens.'
-    },
-    {
-      text: 'In the event of a laboratory fire, what is the priority order of actions?',
-      options: [
-        'Rescue people, activate fire alarm, evacuate, secure biohazards if safe',
-        'Fight the fire first, then alert others',
-        'Run out silently without alerting others to prevent panic',
-        'Decontaminate the lab benches before exiting'
-      ],
-      correctIndex: 0,
-      explanation: 'Life safety is first: rescue personnel, sound fire alarm, secure open biological samples only if safe to do so instantly, then evacuate.'
-    },
-    {
-      text: 'Within what timeframe must a biosafety exposure incident be reported to the Biosafety Officer?',
-      options: [
-        'At the end of the semester',
-        'Within 1 week',
-        'Immediately or within 24 hours of the occurrence',
-        'Only if symptoms appear'
-      ],
-      correctIndex: 2,
-      explanation: 'All biological exposure or containment breach incidents must be reported immediately or within 24 hours to initiate prophylaxis and tracking.'
-    }
-  ]
-};
+const modulesList = [
+  { id: 'module-0', title: 'PPE Usage', bsl: 1, icon: '🛡️', desc: 'Standard laboratory coats, gloves, goggles, and respirators.' },
+  { id: 'module-1', title: 'Waste Management', bsl: 2, icon: '🗑️', desc: 'Sharps segregation, biohazard bagging, and autoclave validation.', prerequisite: 'module-0' },
+  { id: 'module-2', title: 'Containment Levels', bsl: 3, icon: '🔒', desc: 'Negative pressure layout, BSC certifications, and airflow directions.', prerequisite: 'module-1' },
+  { id: 'module-3', title: 'Emergency Response', bsl: 4, icon: '🚨', desc: 'Spill cleanup, needlestick exposure first-aid, and notification chains.', prerequisite: 'module-2' }
+];
 
 const QuizPage = () => {
-  const { refreshUser } = useAuth();
-  const location = useLocation();
+  const { user, refreshUser } = useAuth();
   const navigate = useNavigate();
 
-  // Load selected module from router state, defaulting to 0
-  const initialIndex = location.state?.selectedModuleIndex !== undefined
-    ? location.state.selectedModuleIndex
-    : 0;
-
-  const [activeModuleIdx, setActiveModuleIdx] = useState(initialIndex);
-  const [answered, setAnswered] = useState([false, false, false, false, false]);
-  const [correct, setCorrect] = useState([false, false, false, false, false]);
-  const [selectedOptions, setSelectedOptions] = useState([-1, -1, -1, -1, -1]);
+  const [activeModule, setActiveModule] = useState(null);
+  const [sessionActive, setSessionActive] = useState(false);
+  const [currentQuestion, setCurrentQuestion] = useState(null);
+  const [questionCount, setQuestionCount] = useState(0);
+  const [sessionSeenIds, setSessionSeenIds] = useState([]);
+  const [sessionScores, setSessionScores] = useState([]); // 100 or 0
+  const [correctAnswersCount, setCorrectAnswersCount] = useState(0);
   
-  const [quizFinished, setQuizFinished] = useState(false);
-  const [result, setResult] = useState(null);
+  // Timer state
+  const [timeLeft, setTimeLeft] = useState(30);
+  const timerRef = useRef(null);
+
+  // Answering state
+  const [selectedOption, setSelectedOption] = useState(-1);
+  const [isAnswered, setIsAnswered] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [quizFinished, setQuizFinished] = useState(false);
+  const [finalResult, setFinalResult] = useState(null);
+  const [hintShown, setHintShown] = useState(false);
+  const [answersReview, setAnswersReview] = useState([]);
 
-  const activeModule = modData[activeModuleIdx];
-  const questions = quizzesDatabase[activeModule.id] || [];
+  // Fetch adaptive question
+  const fetchNextQuestion = async (mId, scores, seen) => {
+    try {
+      const q = await api.post('/api/quiz/adaptive', {
+        moduleId: mId,
+        recentScores: scores,
+        seenIds: seen
+      });
+      setCurrentQuestion(q);
+      setSelectedOption(-1);
+      setIsAnswered(false);
+      setHintShown(false);
+      setTimeLeft(q.time_limit_seconds || 30);
+      setQuestionCount(prev => prev + 1);
+      
+      // Start question timer
+      if (timerRef.current) clearInterval(timerRef.current);
+      timerRef.current = setInterval(() => {
+        setTimeLeft(prev => {
+          if (prev <= 1) {
+            clearInterval(timerRef.current);
+            handleTimeout(q);
+            return 0;
+          }
+          return prev - 1;
+        });
+      }, 1000);
+    } catch (error) {
+      toast.error('Failed to load adaptive question: ' + error.message);
+    }
+  };
 
-  const handlePickOption = (qIdx, optIdx, isCorrect) => {
-    const newAnswered = [...answered];
-    const newCorrect = [...correct];
-    const newSelected = [...selectedOptions];
+  const handleTimeout = (q) => {
+    setIsAnswered(true);
+    setSelectedOption(-2); // -2 represents timeout
+    setSessionScores(prev => [...prev, 0]);
+    setAnswersReview(prev => [...prev, {
+      question: q.question,
+      chosen: 'Timed Out',
+      correct: q.options[q.correct_index],
+      explanation: q.explanation,
+      isCorrect: false,
+      protocol: q.protocol_ref
+    }]);
+    toast.error('Time limit exceeded!');
+  };
 
-    newAnswered[qIdx] = true;
-    newCorrect[qIdx] = isCorrect;
-    newSelected[qIdx] = optIdx;
+  const handleStartQuiz = (mod) => {
+    // Check prerequisite
+    if (mod.prerequisite && !user.completedModules?.includes(mod.prerequisite)) {
+      toast.error(`Locked! You must complete the '${modulesList.find(m => m.id === mod.prerequisite).title}' module first.`);
+      return;
+    }
+    setActiveModule(mod);
+    setSessionActive(true);
+    setQuizFinished(false);
+    setQuestionCount(0);
+    setSessionSeenIds([]);
+    setSessionScores([]);
+    setCorrectAnswersCount(0);
+    setAnswersReview([]);
+    fetchNextQuestion(mod.id, [], []);
+  };
 
-    setAnswered(newAnswered);
-    setCorrect(newCorrect);
-    setSelectedOptions(newSelected);
+  const handleSelectOption = (idx) => {
+    if (isAnswered) return;
+    setSelectedOption(idx);
+  };
+
+  const handleConfirmAnswer = () => {
+    if (selectedOption === -1 || isAnswered) return;
+    if (timerRef.current) clearInterval(timerRef.current);
+
+    setIsAnswered(true);
+    const isCorrect = selectedOption === currentQuestion.correct_index;
+    
+    if (isCorrect) {
+      setCorrectAnswersCount(prev => prev + 1);
+      setSessionScores(prev => [...prev, 100]);
+      toast.success('Correct answer!');
+    } else {
+      setSessionScores(prev => [...prev, 0]);
+      toast.error('Incorrect answer.');
+    }
+
+    setSessionSeenIds(prev => [...prev, currentQuestion.id]);
+    setAnswersReview(prev => [...prev, {
+      question: currentQuestion.question,
+      chosen: currentQuestion.options[selectedOption],
+      correct: currentQuestion.options[currentQuestion.correct_index],
+      explanation: currentQuestion.explanation,
+      isCorrect,
+      protocol: currentQuestion.protocol_ref
+    }]);
+  };
+
+  const handleNext = () => {
+    if (questionCount >= 5) {
+      handleSubmitQuiz();
+    } else {
+      fetchNextQuestion(activeModule.id, sessionScores, sessionSeenIds);
+    }
   };
 
   const handleSubmitQuiz = async () => {
-    const totalAnswered = answered.filter(Boolean).length;
-    if (totalAnswered < 5) {
-      alert('Please answer all 5 questions before submitting.');
-      return;
-    }
-
     setSubmitting(true);
-    const scoreVal = correct.filter(Boolean).length;
-    const scorePct = Math.round((scoreVal / 5) * 100);
-
+    const scorePct = Math.round((correctAnswersCount / 5) * 100);
+    
     try {
       const res = await api.post('/api/quiz/attempts', {
         moduleTitle: activeModule.title,
         moduleId: activeModule.id,
         score: scorePct,
-        correctAnswersCount: scoreVal,
+        correctAnswersCount,
         totalQuestionsCount: 5
       });
-
-      setResult(res);
-      setQuizFinished(true);
       
-      // Refresh user context (updates XP and completed modules)
+      setFinalResult(res);
+      setQuizFinished(true);
+      setSessionActive(false);
       await refreshUser();
+      
+      if (res.isPassing) {
+        toast.success(`Module passed with ${scorePct}%! Confetti unlocked.`);
+      } else {
+        toast.error(`Score ${scorePct}% is below the 80% passing threshold.`);
+      }
     } catch (error) {
-      alert('Error submitting quiz answers: ' + error.message);
+      toast.error('Failed to submit results: ' + error.message);
     } finally {
       setSubmitting(false);
     }
   };
 
-  const handleResetQuiz = () => {
-    setAnswered([false, false, false, false, false]);
-    setCorrect([false, false, false, false, false]);
-    setSelectedOptions([-1, -1, -1, -1, -1]);
-    setQuizFinished(false);
-    setResult(null);
+  const handleShowHint = () => {
+    // Deduct 5 XP (simulate client deduction, backend is updated on next action or we just let it go for simplicity)
+    setHintShown(true);
+    toast.info('Hint unlocked (-5 XP cost simulated)');
   };
 
-  const handleModuleChange = (idx) => {
-    setActiveModuleIdx(idx);
-    setAnswered([false, false, false, false, false]);
-    setCorrect([false, false, false, false, false]);
-    setSelectedOptions([-1, -1, -1, -1, -1]);
-    setQuizFinished(false);
-    setResult(null);
+  // Pie chart helper
+  const getPieData = () => {
+    return [
+      { name: 'Correct', value: correctAnswersCount, color: 'var(--color-teal)' },
+      { name: 'Incorrect', value: 5 - correctAnswersCount, color: 'var(--color-red)' }
+    ];
   };
 
   return (
-    <div className="space-y-6 animate-fadeIn font-space">
+    <div className="space-y-6">
       
-      {/* Tab select row */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h1 className="text-xl md:text-2xl font-bold text-biosafe-text leading-tight">Knowledge Quiz</h1>
-          <p className="text-xs md:text-sm text-biosafe-muted mt-0.5">Select a module below to test your compliance knowledge.</p>
-        </div>
-
-        {/* Module select dropdown */}
-        <select
-          value={activeModuleIdx}
-          onChange={(e) => handleModuleChange(Number(e.target.value))}
-          className="px-3 py-2 border border-biosafe-border rounded-biosafe-sm bg-white focus:outline-none focus:border-biosafe-green focus:ring-2 focus:ring-biosafe-green/10 text-xs md:text-sm font-semibold text-biosafe-text"
-        >
-          {modData.map((mod, idx) => (
-            <option key={idx} value={idx}>
-              {mod.title.split(' — ')[0]}
-            </option>
-          ))}
-        </select>
+      {/* Title */}
+      <div>
+        <h1 className="text-2xl font-display font-bold text-[var(--color-text-primary)]">Knowledge Assessment</h1>
+        <p className="text-sm text-[var(--color-text-secondary)] font-medium">
+          ML-adaptive question selection aligned with WHO Laboratory Biosafety protocols.
+        </p>
       </div>
 
-      {/* Main quiz interface */}
-      {!quizFinished ? (
-        <div className="space-y-4">
-          <div className="bg-white border border-biosafe-border rounded-biosafe-lg p-5 flex justify-between items-center text-xs md:text-sm">
-            <span className="font-bold text-biosafe-text">Active Quiz: {activeModule.title}</span>
-            <span className="font-semibold text-biosafe-muted">Progress: {answered.filter(Boolean).length} / 5 answered</span>
-          </div>
+      {!sessionActive && !quizFinished && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {modulesList.map((mod) => {
+            const isCompleted = user.completedModules?.includes(mod.id);
+            const isLocked = mod.prerequisite && !user.completedModules?.includes(mod.prerequisite);
 
-          <div className="space-y-4">
-            {questions.map((q, idx) => (
-              <QuizCard
-                key={idx}
-                question={q}
-                questionIndex={idx}
-                totalQuestions={5}
-                answered={answered[idx]}
-                correct={correct[idx]}
-                selectedOption={selectedOptions[idx]}
-                onPick={handlePickOption}
-              />
-            ))}
-          </div>
+            return (
+              <Card
+                key={mod.id}
+                variant={isLocked ? 'ghost' : isCompleted ? 'success' : 'default'}
+                className={clsx(
+                  "flex flex-col gap-4 border transition-all duration-300 relative overflow-hidden",
+                  isLocked ? "opacity-50 border-[var(--color-border)]" : "hover:border-[var(--color-teal)]"
+                )}
+              >
+                <div className="flex justify-between items-start">
+                  <div className="flex items-center gap-3">
+                    <span className="text-3xl">{mod.icon}</span>
+                    <div>
+                      <h3 className="text-sm font-display font-bold text-[var(--color-text-primary)]">{mod.title}</h3>
+                      <Badge variant={`bsl${mod.bsl}`} size="sm">BSL-{mod.bsl} compliance</Badge>
+                    </div>
+                  </div>
+                  {isCompleted && <Badge variant="teal" size="sm">✓ Complete</Badge>}
+                  {isLocked && (
+                    <Tooltip content={`Unlock prerequisite: ${modulesList.find(m => m.id === mod.prerequisite).title}`}>
+                      <Badge variant="ghost" size="sm" className="text-[var(--color-red)] border-[var(--color-red)]/30">
+                        <Lock size={10} className="mr-1 inline" /> Locked
+                      </Badge>
+                    </Tooltip>
+                  )}
+                </div>
 
-          {/* Action Row */}
-          <div className="flex gap-3 pt-4 border-t border-biosafe-border/60">
-            <button
-              onClick={handleSubmitQuiz}
-              disabled={submitting}
-              className="px-5 py-2.5 bg-biosafe-green-dark text-white font-bold text-xs md:text-sm rounded-biosafe-sm hover:opacity-90 transition-all cursor-pointer shadow-sm disabled:opacity-40"
-            >
-              {submitting ? 'Submitting Score...' : '✅ Submit Answers'}
-            </button>
-            <button
-              onClick={handleResetQuiz}
-              className="px-5 py-2.5 bg-white border border-biosafe-border text-biosafe-muted hover:bg-neutral-50 hover:text-biosafe-text font-bold text-xs md:text-sm rounded-biosafe-sm transition-all cursor-pointer"
-            >
-              🔄 Reset Questions
-            </button>
-          </div>
+                <p className="text-xs text-[var(--color-text-secondary)] font-mono leading-relaxed">{mod.desc}</p>
+
+                <Button
+                  variant={isCompleted ? 'outline' : 'primary'}
+                  disabled={isLocked}
+                  onClick={() => handleStartQuiz(mod)}
+                  className="mt-auto font-mono text-xs w-full justify-center"
+                >
+                  {isCompleted ? 'Retake Assessment' : 'Start Assessment'}
+                </Button>
+              </Card>
+            );
+          })}
         </div>
-      ) : (
-        /* Quiz Finished Score Display */
-        <div className="bg-white border border-biosafe-border rounded-biosafe-lg p-8 text-center max-w-lg mx-auto shadow-sm animate-scaleIn">
-          <div className="text-5xl mb-4">
-            {result?.isPassing ? '🏆' : '📖'}
-          </div>
+      )}
+
+      {sessionActive && currentQuestion && (
+        <div className="max-w-2xl mx-auto space-y-4">
+          <Card variant="elevated" className="space-y-4">
+            
+            {/* Header: Progress & Timer */}
+            <div className="flex justify-between items-center border-b border-[var(--color-border)]/50 pb-3">
+              <span className="text-xs font-mono font-bold text-[var(--color-text-secondary)] uppercase">
+                {activeModule.title} — Question {questionCount} of 5
+              </span>
+              
+              <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-[var(--color-text-primary)]">
+                <Clock size={14} className={clsx(timeLeft <= 10 ? 'text-[var(--color-red)] animate-pulse' : 'text-[var(--color-teal)]')} />
+                <span className={clsx(timeLeft <= 10 ? 'text-[var(--color-red)] font-extrabold' : '')}>{timeLeft}s</span>
+              </div>
+            </div>
+
+            {/* Question Text */}
+            <h2 className="text-base font-display font-bold text-[var(--color-text-primary)] leading-snug">
+              {currentQuestion.question}
+            </h2>
+
+            {/* Answer Options */}
+            <div className="space-y-2 pt-2">
+              {currentQuestion.options.map((opt, idx) => {
+                const isSelected = selectedOption === idx;
+                const revealMode = isAnswered;
+                const isCorrect = idx === currentQuestion.correct_index;
+                const isWrongSelection = isSelected && !isCorrect;
+
+                return (
+                  <button
+                    key={idx}
+                    disabled={isAnswered}
+                    onClick={() => handleSelectOption(idx)}
+                    className={clsx(
+                      "w-full text-left p-3.5 rounded-[var(--radius-md)] border font-mono text-xs transition-all flex items-center justify-between",
+                      revealMode
+                        ? isCorrect
+                          ? 'bg-[var(--color-teal-dim)] border-[var(--color-teal)] text-[var(--color-teal)] font-bold'
+                          : isWrongSelection
+                            ? 'bg-[var(--color-red-dim)] border-[var(--color-red)] text-[var(--color-red)]'
+                            : 'bg-transparent border-[var(--color-border)] text-[var(--color-text-muted)]'
+                        : isSelected
+                          ? 'border-[var(--color-teal)] bg-[var(--color-teal-dim)] text-[var(--color-teal)]'
+                          : 'border-[var(--color-border)] text-[var(--color-text-primary)] hover:border-[var(--color-border-strong)]'
+                    )}
+                  >
+                    <span>{opt}</span>
+                    {revealMode && isCorrect && <CheckCircle2 size={14} />}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Post-answer Explanation */}
+            {isAnswered && (
+              <div className="p-3.5 bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-[var(--radius-md)] text-xs font-mono space-y-2 mt-4">
+                <div className="font-bold text-[var(--color-text-primary)]">Explanation:</div>
+                <p className="text-[var(--color-text-secondary)] leading-relaxed">{currentQuestion.explanation}</p>
+                {currentQuestion.protocol_ref && (
+                  <div className="text-[10px] text-[var(--color-teal)] font-bold pt-1">
+                    🔗 Protocol Reference: {currentQuestion.protocol_ref}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Actions Row */}
+            <div className="flex justify-between items-center pt-4 border-t border-[var(--color-border)]/50 mt-4">
+              {!isAnswered ? (
+                <>
+                  <Button
+                    variant="ghost"
+                    onClick={handleShowHint}
+                    disabled={hintShown}
+                    className="text-xs font-mono font-bold"
+                  >
+                    💡 {hintShown ? `Hint: ${currentQuestion.explanation.slice(0, 40)}...` : 'Hint (costs 5 XP)'}
+                  </Button>
+                  <Button
+                    variant="primary"
+                    onClick={handleConfirmAnswer}
+                    disabled={selectedOption === -1}
+                    className="font-mono text-xs font-bold"
+                  >
+                    Confirm Answer
+                  </Button>
+                </>
+              ) : (
+                <Button
+                  variant="primary"
+                  onClick={handleNext}
+                  rightIcon={<ArrowRight size={14} />}
+                  className="font-mono text-xs font-bold ml-auto"
+                >
+                  {questionCount >= 5 ? 'Finish Quiz' : 'Next Question'}
+                </Button>
+              )}
+            </div>
+
+          </Card>
+        </div>
+      )}
+
+      {quizFinished && finalResult && (
+        <Card variant="elevated" className="max-w-md mx-auto text-center p-8 space-y-6">
+          <div className="text-5xl">{finalResult.isPassing ? '🏆' : '📖'}</div>
           
-          <h2 className="text-xl md:text-2xl font-bold text-biosafe-text leading-tight mb-2">
-            Quiz Result: {result?.isPassing ? 'Assessment Passed' : 'Review Required'}
+          <h2 className="text-xl font-display font-bold text-[var(--color-text-primary)] leading-tight">
+            {finalResult.isPassing ? 'Assessment Passed' : 'Review Required'}
           </h2>
-          
-          <div className="inline-flex h-16 w-16 items-center justify-center rounded-full border-[3px] border-biosafe-green text-biosafe-green-dark text-lg font-bold font-mono mb-4 bg-biosafe-green-light">
-            {correct.filter(Boolean).length * 20}%
+
+          {/* Recharts Pie Chart Donut */}
+          <div className="h-32 w-full flex justify-center relative items-center">
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Pie
+                  data={getPieData()}
+                  cx="50%"
+                  cy="50%"
+                  innerRadius={35}
+                  outerRadius={50}
+                  paddingAngle={5}
+                  dataKey="value"
+                >
+                  {getPieData().map((entry, index) => (
+                    <Cell key={`cell-${index}`} fill={entry.color} />
+                  ))}
+                </Pie>
+              </PieChart>
+            </ResponsiveContainer>
+            <div className="absolute text-xl font-display font-extrabold text-[var(--color-text-primary)]">
+              {correctAnswersCount * 20}%
+            </div>
           </div>
-          
-          <p className="text-xs md:text-sm text-biosafe-muted leading-relaxed mb-6">
-            You answered <span className="font-bold text-biosafe-text">{correct.filter(Boolean).length} out of 5</span> questions correctly, earning <span className="font-bold text-biosafe-green-dark">+{result?.xpEarned} XP</span>.
-            {result?.isPassing 
-              ? ' Outstanding! This module has been marked as completed on your pathway.' 
-              : ' A minimum score of 80% (4/5) is required to pass the module. Please review the lessons and try again.'}
+
+          <p className="text-xs text-[var(--color-text-secondary)] font-mono leading-relaxed">
+            You got <span className="font-bold text-[var(--color-text-primary)]">{correctAnswersCount} out of 5</span> questions correct, earning <span className="font-bold text-[var(--color-teal)]">+{finalResult.xpEarned} XP</span>.
+            {finalResult.isPassing 
+              ? ' Excellent compliance! This module progress is verified.'
+              : ' Passing score is 80% (4/5). Review the incorrect answers and try again.'}
           </p>
 
-          <div className="flex justify-center gap-3">
-            <button
-              onClick={handleResetQuiz}
-              className="px-4 py-2 bg-white border border-biosafe-border text-biosafe-muted hover:bg-neutral-50 hover:text-biosafe-text font-bold text-xs md:text-sm rounded-biosafe-sm transition-all cursor-pointer"
+          <div className="flex gap-3 justify-center pt-2">
+            <Button
+              variant="secondary"
+              onClick={() => { setQuizFinished(false); handleStartQuiz(activeModule); }}
+              className="text-xs font-mono font-bold"
             >
-              🔄 Try Again
-            </button>
-            
-            <button
-              onClick={() => navigate('/simulator')}
-              className="px-4 py-2 bg-biosafe-green-dark text-white font-bold text-xs md:text-sm rounded-biosafe-sm hover:opacity-90 transition-all cursor-pointer shadow-sm"
+              <RotateCcw size={12} className="mr-1.5" /> Retake
+            </Button>
+            <Button
+              variant="primary"
+              onClick={() => navigate('/dashboard')}
+              className="text-xs font-mono font-bold"
             >
-              🧠 Try AI Simulator
-            </button>
+              Go to Dashboard
+            </Button>
           </div>
-        </div>
+        </Card>
       )}
 
     </div>

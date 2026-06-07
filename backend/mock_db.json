@@ -75,6 +75,38 @@
       "completedModules": [],
       "isAdmin": false,
       "createdAt": "2026-06-07T15:48:22.239Z"
+    },
+    {
+      "uid": "USER-BIO-2026-004",
+      "researchUid": "RES-MPBVL7X1F",
+      "name": "Jane Doe",
+      "rollNumber": "BIO-2026-004",
+      "department": "Virology & Biosafety",
+      "semester": "Semester 4",
+      "xp": 21,
+      "scenariosCompleted": 1,
+      "streak": 1,
+      "lastActiveDate": "2026-06-07T17:12:27.184Z",
+      "completedModules": [
+        "module-0"
+      ],
+      "isAdmin": false,
+      "createdAt": "2026-06-07T17:10:56.536Z"
+    },
+    {
+      "uid": "USER-TEST-12345",
+      "researchUid": "RES-QR2U94ZAZ",
+      "name": "Tester",
+      "rollNumber": "TEST-12345",
+      "department": "General Science",
+      "semester": "Semester 1",
+      "xp": 0,
+      "scenariosCompleted": 0,
+      "streak": 1,
+      "lastActiveDate": "2026-06-07T18:04:58.455Z",
+      "completedModules": [],
+      "isAdmin": false,
+      "createdAt": "2026-06-07T18:04:58.455Z"
     }
   ],
   "quizAttempts": [
@@ -111,6 +143,16 @@
       "correctAnswersCount": 1,
       "totalQuestionsCount": 5,
       "timestamp": "2026-06-07T15:49:21.855Z"
+    },
+    {
+      "id": "SJ007CIAJ",
+      "uid": "USER-BIO-2026-004",
+      "moduleTitle": "🛡️ PPE Usage — Module 1",
+      "moduleId": "module-0",
+      "score": 80,
+      "correctAnswersCount": 4,
+      "totalQuestionsCount": 5,
+      "timestamp": "2026-06-07T17:11:57.415Z"
     }
   ],
   "simulatorAttempts": [
@@ -138,6 +180,26 @@
       },
       "xpEarned": 30,
       "timestamp": "2026-06-03T11:00:00.000Z"
+    },
+    {
+      "id": "GB9IZH8MV",
+      "uid": "USER-BIO-2026-004",
+      "scenarioTitle": "BSL-2 Culture Spill",
+      "scenarioId": "scenario-001",
+      "score": 33,
+      "grade": "Needs Improvement",
+      "feedback": {
+        "completeness_score": 33,
+        "accuracy_score": 33,
+        "risk_mitigation_score": 33,
+        "communication_score": 33,
+        "correct_steps": [],
+        "missed_steps": [],
+        "key_rule": "",
+        "overall_feedback": "You completed the branching steps for BSL-2 Culture Spill with a score of 33%."
+      },
+      "xpEarned": 5,
+      "timestamp": "2026-06-07T18:36:44.188Z"
     }
   ],
   "classifications": [
@@ -167,6 +229,20 @@
       "ppeRecommendation": "Solid-front protective laboratory gown, double gloves, protective eyewear (safety goggles), respiratory protection (N95 respirator, P100, or PAPR).",
       "containmentRecommendation": "Class II Biological Safety Cabinet (BSC) for all procedures, directional airflow (negative air pressure), restricted double-door entry vestibule, autoclave in-facility.",
       "timestamp": "2026-06-07T15:49:45.748Z"
+    },
+    {
+      "id": "KBK6IOA7H",
+      "uid": "USER-BIO-2026-004",
+      "pathogenName": "Unknown Agent",
+      "transmissionMode": "Ingestion",
+      "mortalityRate": "Medium",
+      "treatmentAvailability": "Yes",
+      "vaccineAvailability": "Yes",
+      "recommendedBsl": "BSL-2",
+      "riskScore": 40,
+      "ppeRecommendation": "Standard laboratory coat, single gloves (nitrile or latex), protective eyewear (safety glasses). Face shield required for aerosol-generating procedures.",
+      "containmentRecommendation": "Class II Biological Safety Cabinet (BSC) for splash/aerosol-generating procedures, biohazard signs posted at entrance, access restricted to trained staff, autoclave available for waste.",
+      "timestamp": "2026-06-07T18:31:19.944Z"
     }
   ],
   "certificates": [],
@@ -199,6 +275,51 @@
         "mortalityRate": "Medium",
         "recommendedBsl": "BSL-3",
         "riskScore": 60
+      }
+    },
+    {
+      "id": "M9FSA8Z35",
+      "researchUid": "RES-MPBVL7X1F",
+      "eventType": "QUIZ_SUBMIT",
+      "department": "Virology & Biosafety",
+      "semester": "Semester 4",
+      "timestamp": "2026-06-07T17:11:57.417Z",
+      "details": {
+        "moduleId": "module-0",
+        "moduleTitle": "🛡️ PPE Usage — Module 1",
+        "score": 80,
+        "correctCount": 4,
+        "totalCount": 5
+      }
+    },
+    {
+      "id": "6M1BJV9C1",
+      "researchUid": "RES-MPBVL7X1F",
+      "eventType": "CLASSIFIER_SUBMIT",
+      "department": "Virology & Biosafety",
+      "semester": "Semester 4",
+      "timestamp": "2026-06-07T18:31:19.946Z",
+      "details": {
+        "pathogenName": "Unknown Agent",
+        "transmissionMode": "Ingestion",
+        "mortalityRate": "Medium",
+        "recommendedBsl": "BSL-2",
+        "riskScore": 40
+      }
+    },
+    {
+      "id": "07BGBHAFM",
+      "researchUid": "RES-MPBVL7X1F",
+      "eventType": "SIMULATOR_SUBMIT",
+      "department": "Virology & Biosafety",
+      "semester": "Semester 4",
+      "timestamp": "2026-06-07T18:36:44.190Z",
+      "details": {
+        "scenarioId": "scenario-001",
+        "scenarioTitle": "BSL-2 Culture Spill",
+        "score": 33,
+        "grade": "Needs Improvement",
+        "xpEarned": 5
       }
     }
   ]

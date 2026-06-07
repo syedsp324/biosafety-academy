@@ -1,0 +1,173 @@
+name,genus,family,kingdom,bsl_level,transmission_aerosol,transmission_contact,transmission_vector,transmission_ingestion,transmission_droplet,mortality_rate_low,mortality_rate_high,incubation_min_days,incubation_max_days,treatment_available,vaccine_available,infectious_dose_low,infectious_dose_high,select_agent,bioterrorism_category,geographic_distribution,host_range,notable_outbreak,last_major_outbreak_year,ppe_level_required
+Ebola virus,Ebolavirus,Filoviridae,Viruses,4,1,1,0,0,1,50,90,2,21,1,1,1,10,1,A,Sub-Saharan Africa,"Humans, Primates",Zaire Outbreak,2021,Hazmat Suit / Positive Pressure
+Marburg virus,Marburgvirus,Filoviridae,Viruses,4,1,1,0,0,1,23,90,2,21,1,0,1,10,1,A,Africa,"Humans, Fruit Bats",Angola Outbreak,2005,Hazmat Suit / Positive Pressure
+Nipah virus,Henipavirus,Paramyxoviridae,Viruses,4,1,1,0,0,1,40,75,4,14,0,0,1,10,1,C,South/Southeast Asia,"Humans, Pigs, Bats",Kerala Outbreak,2023,Hazmat Suit / Positive Pressure
+Hendra virus,Henipavirus,Paramyxoviridae,Viruses,4,1,1,0,0,1,50,60,9,16,0,0,1,10,1,C,Australia,"Humans, Horses, Bats",Queensland Incident,2018,Hazmat Suit / Positive Pressure
+Lassa virus,Mammarenavirus,Arenaviridae,Viruses,4,0,1,0,1,1,1,15,6,21,1,0,1,100,1,A,West Africa,"Humans, Rodents",Nigeria Outbreak,2022,Hazmat Suit / Positive Pressure
+Crimean-Congo hemorrhagic fever virus,Orthonairovirus,Nairoviridae,Viruses,4,0,1,1,0,1,10,40,1,9,1,0,1,10,1,A,"Eastern Europe, Mediterranean, Asia, Africa","Humans, Ticks, Livestock",Turkey Outbreak,2021,Hazmat Suit / Positive Pressure
+Variola virus,Orthopoxvirus,Poxviridae,Viruses,4,1,1,0,0,1,30,35,7,19,1,1,10,100,1,A,Eradicated globally,Humans,Global Eradication,1980,Hazmat Suit / Positive Pressure
+Machupo virus,Mammarenavirus,Arenaviridae,Viruses,4,1,1,0,0,1,15,30,9,15,1,0,1,10,1,A,South America (Bolivia),"Humans, Rodents",Bolivian HF Outbreak,2012,Hazmat Suit / Positive Pressure
+Guanarito virus,Mammarenavirus,Arenaviridae,Viruses,4,1,1,0,0,1,10,20,7,14,1,0,1,10,1,A,South America (Venezuela),"Humans, Rodents",Venezuelan HF Outbreak,1999,Hazmat Suit / Positive Pressure
+Sabia virus,Mammarenavirus,Arenaviridae,Viruses,4,1,1,0,0,1,10,30,7,14,1,0,1,10,1,A,South America (Brazil),"Humans, Rodents",Brazilian HF Incident,1994,Hazmat Suit / Positive Pressure
+Junin virus,Mammarenavirus,Arenaviridae,Viruses,4,1,1,0,0,1,15,30,7,14,1,1,1,10,1,A,South America (Argentina),"Humans, Rodents",Argentine HF Outbreak,2020,Hazmat Suit / Positive Pressure
+Mycobacterium tuberculosis,Mycobacterium,Mycobacteriaceae,Bacteria,3,1,0,0,0,1,5,10,14,70,1,1,1,10,0,None,Worldwide,Humans,Global TB Epidemic,2023,N95 / PAPR + Gown
+Bacillus anthracis,Bacillus,Bacillaceae,Bacteria,3,1,1,0,1,0,20,80,1,7,1,1,10,10000,1,A,Worldwide,"Humans, Herbivores",Sverdlovsk Leak,1979,N95 / PAPR + Gown
+Yersinia pestis,Yersinia,Yersiniaceae,Bacteria,3,1,1,1,0,1,30,100,1,7,1,1,100,20000,1,A,Worldwide (focal),"Humans, Rodents, Fleas",Madagascar Plague,2017,N95 / PAPR + Gown
+Coxiella burnetii,Coxiella,Coxiellaceae,Bacteria,3,1,1,0,1,0,1,2,14,30,1,1,1,10,1,B,Worldwide,"Humans, Livestock",Netherlands Q Fever,2009,N95 / PAPR + Gown
+Francisella tularensis,Francisella,Francisellaceae,Bacteria,3,1,1,1,1,0,5,35,1,14,1,1,10,50,1,A,Northern Hemisphere,"Humans, Rabbits, Rodents",US Tularemia Spike,2015,N95 / PAPR + Gown
+Brucella abortus,Brucella,Brucellaceae,Bacteria,3,1,1,0,1,0,1,2,14,60,1,1,10,100,1,B,Worldwide,"Humans, Cattle",Mediterranean Brucellosis,2016,N95 / PAPR + Gown
+Brucella melitensis,Brucella,Brucellaceae,Bacteria,3,1,1,0,1,0,1,3,14,60,1,1,10,100,1,B,Worldwide,"Humans, Sheep, Goats",China Dairy Outbreak,2020,N95 / PAPR + Gown
+Brucella suis,Brucella,Brucellaceae,Bacteria,3,1,1,0,1,0,1,2,14,60,1,0,10,100,1,B,"Americas, Asia","Humans, Swine",US Swine Contact Cases,2018,N95 / PAPR + Gown
+Rickettsia prowazekii,Rickettsia,Rickettsiaceae,Bacteria,3,1,1,1,0,0,10,40,7,14,1,0,10,100,1,B,Worldwide,"Humans, Flying Squirrels",Burundi Epidemic,1997,N95 / PAPR + Gown
+West Nile virus,Flavivirus,Flaviviridae,Viruses,3,0,0,1,0,0,1,10,3,14,0,0,100,1000,0,None,"Africa, Europe, Middle East, North America","Humans, Birds, Mosquitoes",US West Nile Wave,2012,N95 / PAPR + Gown
+St. Louis encephalitis virus,Flavivirus,Flaviviridae,Viruses,3,0,0,1,0,0,5,20,4,14,0,0,100,1000,0,None,Americas,"Humans, Mosquitoes, Birds",Texas Outbreak,2015,N95 / PAPR + Gown
+Venezuelan equine encephalitis virus,Alphavirus,Togaviridae,Viruses,3,1,0,1,0,0,1,10,1,5,0,1,10,100,1,B,Americas,"Humans, Equines, Mosquitoes",Venezuela Epidemic,1995,N95 / PAPR + Gown
+SARS-CoV-1,Betacoronavirus,Coronaviridae,Viruses,3,1,1,0,0,1,9,10,2,10,0,0,100,1000,1,None,"Southeast Asia, Worldwide","Humans, Civets, Bats",Global SARS Outbreak,2003,N95 / PAPR + Gown
+MERS-CoV,Betacoronavirus,Coronaviridae,Viruses,3,1,1,0,0,1,35,40,2,14,0,0,100,1000,0,None,Middle East,"Humans, Dromedary Camels",Seoul Hospital Outbreak,2015,N95 / PAPR + Gown
+Monkeypox virus,Orthopoxvirus,Poxviridae,Viruses,3,1,1,0,0,1,1,10,5,21,1,1,10,100,0,None,"Central/West Africa, Global","Humans, Rodents",Global Mpox Wave,2022,N95 / PAPR + Gown
+Yellow fever virus,Flavivirus,Flaviviridae,Viruses,3,0,0,1,0,0,20,50,3,6,0,1,10,100,0,None,"Tropical South America, Africa","Humans, Primates, Mosquitoes",Angola Yellow Fever Outbreak,2016,N95 / PAPR + Gown
+Japanese encephalitis virus,Flavivirus,Flaviviridae,Viruses,3,0,0,1,0,0,20,30,5,15,0,1,100,1000,0,None,"Asia, Western Pacific","Humans, Pigs, Birds, Mosquitoes",India Encephalitis Wave,2019,N95 / PAPR + Gown
+Rift Valley fever virus,Phlebovirus,Phenuiviridae,Viruses,3,1,1,1,1,0,1,50,2,6,0,1,10,100,1,None,"Africa, Middle East","Humans, Sheep, Goats, Mosquitoes",Kenya Outbreak,2018,N95 / PAPR + Gown
+Hantavirus (Sin Nombre),Orthohantavirus,Hantaviridae,Viruses,3,1,0,0,0,0,35,40,9,33,0,0,10,100,0,None,North America,"Humans, Deer Mice",Four Corners Outbreak,1993,N95 / PAPR + Gown
+Burkholderia pseudomallei,Burkholderia,Burkholderiaceae,Bacteria,3,1,1,0,1,0,10,50,1,21,1,0,10,100,1,B,Tropical regions,"Humans, Animals",Northern Australia Wave,2020,N95 / PAPR + Gown
+Burkholderia mallei,Burkholderia,Burkholderiaceae,Bacteria,3,1,1,0,0,0,50,90,1,14,1,0,10,100,1,B,"Asia, Africa, South America","Humans, Horses",Historic Military Incidents,1945,N95 / PAPR + Gown
+Hepatitis B virus,Orthohepadnavirus,Hepadnaviridae,Viruses,2,0,1,0,0,0,1,2,30,180,1,1,10,100,0,None,Worldwide,Humans,Chronic Global Carriage,2022,Gloves + Lab Coat
+Hepatitis C virus,Hepacivirus,Flaviviridae,Viruses,2,0,1,0,0,0,1,3,14,180,1,0,10,100,0,None,Worldwide,Humans,Global Transmission,2021,Gloves + Lab Coat
+HIV-1,Lentivirus,Retroviridae,Viruses,2,0,1,0,0,0,80,90,14,40,1,0,10,100,0,None,Worldwide,Humans,Global HIV Epidemic,2023,Gloves + Lab Coat
+HIV-2,Lentivirus,Retroviridae,Viruses,2,0,1,0,0,0,30,50,14,40,1,0,50,200,0,None,West Africa,Humans,West African HIV-2 Cases,2018,Gloves + Lab Coat
+Salmonella typhi,Salmonella,Enterobacteriaceae,Bacteria,2,0,0,0,1,0,1,20,8,14,1,1,1000,100000,0,None,Worldwide,Humans,Pakistan MDR Outbreak,2018,Gloves + Lab Coat
+Salmonella enteritidis,Salmonella,Enterobacteriaceae,Bacteria,2,0,0,0,1,0,0,1,0,3,1,0,100000,10000000,0,None,Worldwide,"Humans, Poultry",Global Egg-borne Outbreaks,2019,Gloves + Lab Coat
+Listeria monocytogenes,Listeria,Listeriaceae,Bacteria,2,0,1,0,1,0,20,30,3,70,1,0,1000,10000,0,None,Worldwide,"Humans, Ruminants",South Africa Listeriosis,2018,Gloves + Lab Coat
+Staphylococcus aureus (MRSA),Staphylococcus,Staphylococcaceae,Bacteria,2,0,1,0,0,0,1,5,1,10,1,0,100000,1000000,0,None,Worldwide,Humans,Hospital Outbreaks,2022,Gloves + Lab Coat
+Clostridium botulinum,Clostridium,Clostridiaceae,Bacteria,2,0,0,0,1,0,5,10,0,2,1,1,1,100,1,A,Worldwide,"Humans, Animals",Home Canning Spikes,2015,Gloves + Lab Coat
+Clostridium tetani,Clostridium,Clostridiaceae,Bacteria,2,0,1,0,0,0,10,20,3,21,1,1,10,100,0,None,Worldwide,"Humans, Mammals",Neonatal Tetanus Waves,2017,Gloves + Lab Coat
+Clostridium difficile,Clostridioides,Peptostreptococcaceae,Bacteria,2,0,1,0,1,0,1,5,2,7,1,0,100,1000,0,None,Worldwide,Humans,Hospital CDI Spikes,2021,Gloves + Lab Coat
+Shigella dysenteriae,Shigella,Enterobacteriaceae,Bacteria,2,0,1,0,1,0,5,15,1,3,1,0,10,100,0,None,Developing regions,Humans,S. dysenteriae Epidemic,2016,Gloves + Lab Coat
+Vibrio cholerae,Vibrio,Vibrionaceae,Bacteria,2,0,0,0,1,0,1,50,0,5,1,1,1000,1000000,0,None,Worldwide,Humans,Yemen Cholera Outbreak,2017,Gloves + Lab Coat
+Campylobacter jejuni,Campylobacter,Campylobacteriaceae,Bacteria,2,0,0,0,1,0,0,1,2,5,1,0,500,10000,0,None,Worldwide,"Humans, Animals",US Raw Milk Incidents,2018,Gloves + Lab Coat
+Neisseria meningitidis,Neisseria,Neisseriaceae,Bacteria,2,0,0,0,0,1,10,15,2,10,1,1,100,1000,0,None,Worldwide,Humans,African Meningitis Belt Wave,2016,Gloves + Lab Coat
+Streptococcus pneumoniae,Streptococcus,Streptococcaceae,Bacteria,2,0,0,0,0,1,5,10,1,3,1,1,1000,10000,0,None,Worldwide,Humans,Winter Pneumonia Spikes,2021,Gloves + Lab Coat
+E. coli O157:H7,Escherichia,Enterobacteriaceae,Bacteria,2,0,0,0,1,0,1,5,3,8,1,0,10,100,0,None,Worldwide,"Humans, Cattle",US Romaine Lettuce Recall,2018,Gloves + Lab Coat
+Rabies virus,Lyssavirus,Rhabdoviridae,Viruses,2,0,1,0,0,0,99,100,20,90,1,1,1,10,0,None,Worldwide,Mammals,Global Rabies Burden,2022,Gloves + Lab Coat
+Influenza A H5N1,Alphainfluenzavirus,Orthomyxoviridae,Viruses,2,1,1,0,0,1,50,60,2,8,1,1,1000,100000,0,None,Worldwide,"Birds, Mammals",US Poultry Flu Spillover,2024,Gloves + Lab Coat + Face Shield
+Influenza A H1N1,Alphainfluenzavirus,Orthomyxoviridae,Viruses,2,1,0,0,0,1,0,1,1,4,1,1,1000,100000,0,None,Worldwide,"Humans, Pigs",2009 H1N1 Pandemic,2009,Gloves + Lab Coat
+Dengue virus,Flavivirus,Flaviviridae,Viruses,2,0,0,1,0,0,1,20,3,14,1,1,10,100,0,None,Tropical regions,"Humans, Mosquitoes",Brazil Dengue Epidemic,2024,Gloves + Lab Coat
+Zika virus,Flavivirus,Flaviviridae,Viruses,2,0,1,1,0,0,0,1,3,14,0,0,100,1000,0,None,"Americas, Africa, Asia","Humans, Mosquitoes",Brazil Zika Outbreak,2016,Gloves + Lab Coat
+Chikungunya virus,Alphavirus,Togaviridae,Viruses,2,0,0,1,0,0,0,1,3,7,0,1,10,100,0,None,Worldwide (tropical),"Humans, Mosquitoes",Americas Chikungunya Wave,2023,Gloves + Lab Coat
+SARS-CoV-2,Betacoronavirus,Coronaviridae,Viruses,2,1,1,0,0,1,0,2,2,14,1,1,100,1000,0,None,Worldwide,"Humans, Mammals",COVID-19 Pandemic,2020,Gloves + Lab Coat + Face Shield
+Herpes simplex virus 1,Simplexvirus,Herpesviridae,Viruses,2,0,1,0,0,0,0,1,2,12,1,0,1000,10000,0,None,Worldwide,Humans,Global HSV Infection,2021,Gloves + Lab Coat
+Herpes simplex virus 2,Simplexvirus,Herpesviridae,Viruses,2,0,1,0,0,0,0,1,2,12,1,0,1000,10000,0,None,Worldwide,Humans,Global HSV Infection,2021,Gloves + Lab Coat
+Cytomegalovirus,Cytomegalovirus,Herpesviridae,Viruses,2,0,1,0,0,0,0,1,21,84,1,0,1000,10000,0,None,Worldwide,Humans,Global CMV Presence,2020,Gloves + Lab Coat
+Epstein-Barr virus,Lymphocryptovirus,Herpesviridae,Viruses,2,0,1,0,0,0,0,1,30,50,0,0,1000,10000,0,None,Worldwide,Humans,Mononucleosis Spikes,2019,Gloves + Lab Coat
+Measles virus,Morbillivirus,Paramyxoviridae,Viruses,2,1,0,0,0,1,1,15,7,21,0,1,1,10,0,None,Worldwide,Humans,Samoa Measles Outbreak,2019,Gloves + Lab Coat + N95
+Mumps virus,Orthuravirus,Paramyxoviridae,Viruses,2,1,0,0,0,1,0,1,12,25,0,1,100,1000,0,None,Worldwide,Humans,College Campus Outbreaks,2018,Gloves + Lab Coat
+Rubella virus,Rubivirus,Matonaviridae,Viruses,2,1,0,0,0,1,0,1,14,21,0,1,100,1000,0,None,Worldwide,Humans,CRS Elimination Campaigns,2020,Gloves + Lab Coat
+Poliovirus,Enterovirus,Picornaviridae,Viruses,2,0,1,0,1,0,1,10,3,35,0,1,100,1000,0,None,"Asia, Africa (restricted)",Humans,WPV1 Cases Pakistan,2023,Gloves + Lab Coat
+Rotavirus,Rotavirus,Sedoreoviridae,Viruses,2,0,1,0,1,0,1,4,1,3,1,1,10,100,0,None,Worldwide,Humans,Childhood Gastroenteritis,2021,Gloves + Lab Coat
+Norovirus,Norovirus,Caliciviridae,Viruses,2,0,1,0,1,0,0,1,1,2,0,0,18,1000,0,None,Worldwide,Humans,Cruise Ship Outbreaks,2023,Gloves + Lab Coat
+Aspergillus fumigatus,Aspergillus,Aspergillaceae,Fungi,2,1,0,0,0,0,1,5,2,14,1,0,1000,10000,0,None,Worldwide,Humans,Secondary ICU Infections,2021,Gloves + Lab Coat
+Candida albicans,Candida,Debaryomycetaceae,Fungi,2,0,1,0,0,0,1,5,2,14,1,0,1000,10000,0,None,Worldwide,Humans,Nosocomial Candidiasis,2022,Gloves + Lab Coat
+Cryptococcus neoformans,Cryptococcus,Cryptococcaceae,Fungi,2,1,0,0,0,0,10,30,2,30,1,0,1000,10000,0,None,Worldwide,Humans,Cryptococcal Meningitis,2020,Gloves + Lab Coat
+Histoplasma capsulatum,Histoplasma,Ajellomycetaceae,Fungi,2,1,0,0,0,0,1,10,3,17,1,0,100,1000,0,None,Americas,Humans,Cave Explorer Outbreaks,2016,Gloves + Lab Coat
+Coccidioides immitis,Coccidioides,Onygenaceae,Fungi,2,1,0,0,0,0,1,5,7,21,1,0,10,100,1,None,"Southwestern US, Mexico","Humans, Mammals",Dust Storm Spikes,2018,Gloves + Lab Coat
+Toxoplasma gondii,Toxoplasma,Sarcocystidae,Eukaryotes,2,0,1,0,1,0,0,1,5,20,1,0,10,100,0,None,Worldwide,"Cats, Warm-blooded animals",Foodborne Toxoplasmosis,2019,Gloves + Lab Coat
+Plasmodium falciparum,Plasmodium,Plasmodiidae,Eukaryotes,2,0,0,1,0,0,1,20,7,30,1,1,10,100,0,None,Tropical Regions,"Humans, Mosquitoes",Nigeria Malaria Surge,2022,Gloves + Lab Coat
+Leishmania donovani,Leishmania,Trypanosomatidae,Eukaryotes,2,0,0,1,0,0,5,20,60,270,1,0,10,100,0,None,"East Africa, South Asia","Humans, Canines, Sandflies",East Africa Kala-azar Wave,2019,Gloves + Lab Coat
+E. coli K-12,Escherichia,Enterobacteriaceae,Bacteria,1,0,0,0,0,0,0,0,1,3,1,0,10000000,100000000,0,None,Worldwide (lab strain),None,None,0,Standard Lab Coat + Gloves
+Lactobacillus acidophilus,Lactobacillus,Lactobacillaceae,Bacteria,1,0,0,0,0,0,0,0,1,3,1,0,10000000,100000000,0,None,Worldwide,None,None,0,Standard Lab Coat + Gloves
+Saccharomyces cerevisiae,Saccharomyces,Saccharomycetaceae,Fungi,1,0,0,0,0,0,0,0,1,3,1,0,10000000,100000000,0,None,Worldwide,None,None,0,Standard Lab Coat + Gloves
+Bacillus subtilis,Bacillus,Bacillaceae,Bacteria,1,0,0,0,0,0,0,0,1,3,1,0,10000000,100000000,0,None,Worldwide,None,None,0,Standard Lab Coat + Gloves
+Micrococcus luteus,Micrococcus,Micrococcaceae,Bacteria,1,0,0,0,0,0,0,0,1,3,1,0,10000000,100000000,0,None,Worldwide,None,None,0,Standard Lab Coat + Gloves
+Neurospora crassa,Neurospora,Sordariaceae,Fungi,1,0,0,0,0,0,0,0,1,3,1,0,10000000,100000000,0,None,Worldwide,None,None,0,Standard Lab Coat + Gloves
+Adeno-associated virus (recombinant),Dependoparvovirus,Parvoviridae,Viruses,1,0,0,0,0,0,0,0,1,14,0,0,1000000,10000000,0,None,Worldwide,None,None,0,Standard Lab Coat + Gloves
+Caulobacter crescentus,Caulobacter,Caulobacteraceae,Bacteria,1,0,0,0,0,0,0,0,1,3,1,0,10000000,100000000,0,None,Worldwide,None,None,0,Standard Lab Coat + Gloves
+Ebola Sudan virus,Ebolavirus,Filoviridae,Viruses,4,1,1,0,0,1,40,70,2,21,1,0,1,10,1,A,"Sudan, Uganda","Humans, Primates",Uganda Outbreak,2022,Hazmat Suit / Positive Pressure
+Ebola Bundibugyo virus,Ebolavirus,Filoviridae,Viruses,4,1,1,0,0,1,25,40,2,21,1,0,1,10,1,A,Democratic Republic of the Congo,"Humans, Primates",DRC Outbreak,2012,Hazmat Suit / Positive Pressure
+Lassa virus Jos strain,Mammarenavirus,Arenaviridae,Viruses,4,0,1,0,1,1,1,10,6,21,1,0,1,100,1,A,West Africa,"Humans, Rodents",Lassa Surge,2020,Hazmat Suit / Positive Pressure
+Junin virus XJ strain,Mammarenavirus,Arenaviridae,Viruses,4,1,1,0,0,1,10,20,7,14,1,1,1,10,1,A,South America (Argentina),"Humans, Rodents",Argentina Incident,2015,Hazmat Suit / Positive Pressure
+Crimean-Congo virus Iraq strain,Orthonairovirus,Nairoviridae,Viruses,4,0,1,1,0,1,15,30,1,9,1,0,1,10,1,A,Middle East,"Humans, Ticks, Livestock",Iraq Hemorrhagic Outbreak,2022,Hazmat Suit / Positive Pressure
+Nipah virus Bangladesh strain,Henipavirus,Paramyxoviridae,Viruses,4,1,1,0,0,1,70,90,4,14,0,0,1,10,1,C,Bangladesh,"Humans, Bats, Date Palm Sap",Bangladesh Encephalitis,2015,Hazmat Suit / Positive Pressure
+Variola minor virus,Orthopoxvirus,Poxviridae,Viruses,4,1,1,0,0,1,1,2,7,19,1,1,10,100,1,A,Eradicated,Humans,Alastrim outbreaks,1970,Hazmat Suit / Positive Pressure
+Mycobacterium bovis,Mycobacterium,Mycobacteriaceae,Bacteria,3,1,1,0,1,0,5,10,14,70,1,1,10,50,0,None,Worldwide,"Humans, Cattle",Zoonotic TB cases,2018,N95 / PAPR + Gown
+Bacillus cereus biovar anthracis,Bacillus,Bacillaceae,Bacteria,3,1,1,0,1,0,10,50,1,7,1,0,100,10000,1,A,West/Central Africa,"Humans, Chimpanzees",Cote d'Ivoire incident,2016,N95 / PAPR + Gown
+Yersinia pseudotuberculosis,Yersinia,Yersiniaceae,Bacteria,2,0,1,0,1,0,1,2,5,21,1,0,1000,10000,0,None,Worldwide,"Humans, Animals",Far East Scarlet-like Fever,2012,Gloves + Lab Coat
+Coxiella burnetii Nine Mile strain,Coxiella,Coxiellaceae,Bacteria,3,1,1,0,1,0,1,2,14,30,1,1,1,10,1,B,Worldwide,"Humans, Livestock",Nine Mile Lab Reference,2015,N95 / PAPR + Gown
+SARS-CoV-2 Delta Variant,Betacoronavirus,Coronaviridae,Viruses,2,1,1,0,0,1,1,3,2,14,1,1,10,500,0,None,Worldwide,"Humans, Mammals",Delta Wave Surge,2021,Gloves + Lab Coat + Face Shield
+SARS-CoV-2 Omicron Variant,Betacoronavirus,Coronaviridae,Viruses,2,1,1,0,0,1,0,1,1,10,1,1,10,100,0,None,Worldwide,"Humans, Mammals",Omicron Wave Surge,2022,Gloves + Lab Coat + Face Shield
+Monkeypox Clade I,Orthopoxvirus,Poxviridae,Viruses,3,1,1,0,0,1,5,10,5,21,1,1,10,100,0,None,Central Africa,"Humans, Rodents",Congo Basin Surge,2023,N95 / PAPR + Gown
+Monkeypox Clade II,Orthopoxvirus,Poxviridae,Viruses,2,1,1,0,0,1,1,2,5,21,1,1,10,100,0,None,West Africa,"Humans, Rodents",Global Mpox Surge,2022,Gloves + Lab Coat
+Salmonella enterica serovar Typhimurium,Salmonella,Enterobacteriaceae,Bacteria,2,0,0,0,1,0,0,1,1,10,1,0,1000,10000,0,None,Worldwide,"Humans, Reptiles",Reptile Contact Spikes,2020,Gloves + Lab Coat
+Salmonella enterica serovar Newport,Salmonella,Enterobacteriaceae,Bacteria,2,0,0,0,1,0,0,1,1,10,1,0,1000,10000,0,None,Worldwide,"Humans, Reptiles",Reptile Contact Spikes,2020,Gloves + Lab Coat
+Salmonella enterica serovar Infantis,Salmonella,Enterobacteriaceae,Bacteria,2,0,0,0,1,0,0,1,1,10,1,0,1000,10000,0,None,Worldwide,"Humans, Reptiles",Reptile Contact Spikes,2020,Gloves + Lab Coat
+Salmonella enterica serovar Heidelberg,Salmonella,Enterobacteriaceae,Bacteria,2,0,0,0,1,0,0,1,1,10,1,0,1000,10000,0,None,Worldwide,"Humans, Reptiles",Reptile Contact Spikes,2020,Gloves + Lab Coat
+Salmonella enterica serovar Javiana,Salmonella,Enterobacteriaceae,Bacteria,2,0,0,0,1,0,0,1,1,10,1,0,1000,10000,0,None,Worldwide,"Humans, Reptiles",Reptile Contact Spikes,2020,Gloves + Lab Coat
+Salmonella enterica serovar Dublin,Salmonella,Enterobacteriaceae,Bacteria,2,0,0,0,1,0,0,1,1,10,1,0,1000,10000,0,None,Worldwide,"Humans, Reptiles",Reptile Contact Spikes,2020,Gloves + Lab Coat
+Salmonella enterica serovar Thompson,Salmonella,Enterobacteriaceae,Bacteria,2,0,0,0,1,0,0,1,1,10,1,0,1000,10000,0,None,Worldwide,"Humans, Reptiles",Reptile Contact Spikes,2020,Gloves + Lab Coat
+Salmonella enterica serovar Agona,Salmonella,Enterobacteriaceae,Bacteria,2,0,0,0,1,0,0,1,1,10,1,0,1000,10000,0,None,Worldwide,"Humans, Reptiles",Reptile Contact Spikes,2020,Gloves + Lab Coat
+Streptococcus pyogenes,Streptococcus,Streptococcaceae,Bacteria,2,0,1,0,0,1,1,5,1,3,1,0,1000,10000,0,None,Worldwide,Humans,Streptococcal Outbreaks,2021,Gloves + Lab Coat
+Streptococcus agalactiae,Streptococcus,Streptococcaceae,Bacteria,2,0,1,0,0,1,1,5,1,3,1,0,1000,10000,0,None,Worldwide,Humans,Streptococcal Outbreaks,2021,Gloves + Lab Coat
+Streptococcus mutans,Streptococcus,Streptococcaceae,Bacteria,2,0,1,0,0,1,1,5,1,3,1,0,1000,10000,0,None,Worldwide,Humans,Streptococcal Outbreaks,2021,Gloves + Lab Coat
+Streptococcus thermophilus,Streptococcus,Streptococcaceae,Bacteria,2,0,1,0,0,1,1,5,1,3,1,0,1000,10000,0,None,Worldwide,Humans,Streptococcal Outbreaks,2021,Gloves + Lab Coat
+Streptococcus mitis,Streptococcus,Streptococcaceae,Bacteria,2,0,1,0,0,1,1,5,1,3,1,0,1000,10000,0,None,Worldwide,Humans,Streptococcal Outbreaks,2021,Gloves + Lab Coat
+Streptococcus uberis,Streptococcus,Streptococcaceae,Bacteria,2,0,1,0,0,1,1,5,1,3,1,0,1000,10000,0,None,Worldwide,Humans,Streptococcal Outbreaks,2021,Gloves + Lab Coat
+Streptococcus suis,Streptococcus,Streptococcaceae,Bacteria,2,0,1,0,0,1,1,5,1,3,1,0,1000,10000,0,None,Worldwide,Humans,Streptococcal Outbreaks,2021,Gloves + Lab Coat
+Bacillus licheniformis,Bacillus,Bacillaceae,Bacteria,1,0,0,0,0,0,0,0,1,3,1,0,100000,1000000,0,None,Worldwide,None,None,0,Standard Lab Coat + Gloves
+Bacillus megaterium,Bacillus,Bacillaceae,Bacteria,1,0,0,0,0,0,0,0,1,3,1,0,100000,1000000,0,None,Worldwide,None,None,0,Standard Lab Coat + Gloves
+Bacillus pumilus,Bacillus,Bacillaceae,Bacteria,1,0,0,0,0,0,0,0,1,3,1,0,100000,1000000,0,None,Worldwide,None,None,0,Standard Lab Coat + Gloves
+Bacillus coagulans,Bacillus,Bacillaceae,Bacteria,1,0,0,0,0,0,0,0,1,3,1,0,100000,1000000,0,None,Worldwide,None,None,0,Standard Lab Coat + Gloves
+Bacillus amyloliquefaciens,Bacillus,Bacillaceae,Bacteria,1,0,0,0,0,0,0,0,1,3,1,0,100000,1000000,0,None,Worldwide,None,None,0,Standard Lab Coat + Gloves
+Bacillus thuringiensis,Bacillus,Bacillaceae,Bacteria,1,0,0,0,0,0,0,0,1,3,1,0,100000,1000000,0,None,Worldwide,None,None,0,Standard Lab Coat + Gloves
+Lactobacillus rhamnosus,Lactobacillus,Lactobacillaceae,Bacteria,1,0,0,0,0,0,0,0,1,3,1,0,100000,1000000,0,None,Worldwide,None,None,0,Standard Lab Coat + Gloves
+Lactobacillus reuteri,Lactobacillus,Lactobacillaceae,Bacteria,1,0,0,0,0,0,0,0,1,3,1,0,100000,1000000,0,None,Worldwide,None,None,0,Standard Lab Coat + Gloves
+Lactobacillus casei,Lactobacillus,Lactobacillaceae,Bacteria,1,0,0,0,0,0,0,0,1,3,1,0,100000,1000000,0,None,Worldwide,None,None,0,Standard Lab Coat + Gloves
+Lactobacillus plantarum,Lactobacillus,Lactobacillaceae,Bacteria,1,0,0,0,0,0,0,0,1,3,1,0,100000,1000000,0,None,Worldwide,None,None,0,Standard Lab Coat + Gloves
+Lactobacillus bulgaricus,Lactobacillus,Lactobacillaceae,Bacteria,1,0,0,0,0,0,0,0,1,3,1,0,100000,1000000,0,None,Worldwide,None,None,0,Standard Lab Coat + Gloves
+Lactobacillus helveticus,Lactobacillus,Lactobacillaceae,Bacteria,1,0,0,0,0,0,0,0,1,3,1,0,100000,1000000,0,None,Worldwide,None,None,0,Standard Lab Coat + Gloves
+Lactobacillus gasseri,Lactobacillus,Lactobacillaceae,Bacteria,1,0,0,0,0,0,0,0,1,3,1,0,100000,1000000,0,None,Worldwide,None,None,0,Standard Lab Coat + Gloves
+Lactobacillus johnsonii,Lactobacillus,Lactobacillaceae,Bacteria,1,0,0,0,0,0,0,0,1,3,1,0,100000,1000000,0,None,Worldwide,None,None,0,Standard Lab Coat + Gloves
+Lactobacillus brevis,Lactobacillus,Lactobacillaceae,Bacteria,1,0,0,0,0,0,0,0,1,3,1,0,100000,1000000,0,None,Worldwide,None,None,0,Standard Lab Coat + Gloves
+Lactobacillus fermentum,Lactobacillus,Lactobacillaceae,Bacteria,1,0,0,0,0,0,0,0,1,3,1,0,100000,1000000,0,None,Worldwide,None,None,0,Standard Lab Coat + Gloves
+Vibrio parahaemolyticus,Vibrio,Vibrionaceae,Bacteria,2,0,0,0,1,0,1,5,1,5,1,0,1000,10000,0,None,Estuarine regions,"Humans, Shellfish",Shellfish Ingestion Incidents,2019,Gloves + Lab Coat
+Vibrio vulnificus,Vibrio,Vibrionaceae,Bacteria,2,0,0,0,1,0,1,5,1,5,1,0,1000,10000,0,None,Estuarine regions,"Humans, Shellfish",Shellfish Ingestion Incidents,2019,Gloves + Lab Coat
+Vibrio alginolyticus,Vibrio,Vibrionaceae,Bacteria,2,0,0,0,1,0,1,5,1,5,1,0,1000,10000,0,None,Estuarine regions,"Humans, Shellfish",Shellfish Ingestion Incidents,2019,Gloves + Lab Coat
+Vibrio harveyi,Vibrio,Vibrionaceae,Bacteria,2,0,0,0,1,0,1,5,1,5,1,0,1000,10000,0,None,Estuarine regions,"Humans, Shellfish",Shellfish Ingestion Incidents,2019,Gloves + Lab Coat
+Vibrio mimicus,Vibrio,Vibrionaceae,Bacteria,2,0,0,0,1,0,1,5,1,5,1,0,1000,10000,0,None,Estuarine regions,"Humans, Shellfish",Shellfish Ingestion Incidents,2019,Gloves + Lab Coat
+Candida auris,Candida,Debaryomycetaceae,Fungi,2,0,1,0,0,0,1,5,2,14,1,0,1000,10000,0,None,Worldwide,Humans,Yeast Infection Cases,2022,Gloves + Lab Coat
+Candida glabrata,Candida,Debaryomycetaceae,Fungi,2,0,1,0,0,0,1,5,2,14,1,0,1000,10000,0,None,Worldwide,Humans,Yeast Infection Cases,2022,Gloves + Lab Coat
+Candida tropicalis,Candida,Debaryomycetaceae,Fungi,2,0,1,0,0,0,1,5,2,14,1,0,1000,10000,0,None,Worldwide,Humans,Yeast Infection Cases,2022,Gloves + Lab Coat
+Candida parapsilosis,Candida,Debaryomycetaceae,Fungi,2,0,1,0,0,0,1,5,2,14,1,0,1000,10000,0,None,Worldwide,Humans,Yeast Infection Cases,2022,Gloves + Lab Coat
+Candida krusei,Candida,Debaryomycetaceae,Fungi,2,0,1,0,0,0,1,5,2,14,1,0,1000,10000,0,None,Worldwide,Humans,Yeast Infection Cases,2022,Gloves + Lab Coat
+Candida dubliniensis,Candida,Debaryomycetaceae,Fungi,2,0,1,0,0,0,1,5,2,14,1,0,1000,10000,0,None,Worldwide,Humans,Yeast Infection Cases,2022,Gloves + Lab Coat
+Candida lusitaniae,Candida,Debaryomycetaceae,Fungi,2,0,1,0,0,0,1,5,2,14,1,0,1000,10000,0,None,Worldwide,Humans,Yeast Infection Cases,2022,Gloves + Lab Coat
+Influenza B virus,Betainfluenzavirus,Orthomyxoviridae,Viruses,2,1,0,0,0,1,0,1,1,4,1,1,1000,100000,0,None,Worldwide,Humans,Seasonal Influenza,2023,Gloves + Lab Coat
+Influenza C virus,Gammainfluenzavirus,Orthomyxoviridae,Viruses,1,1,0,0,0,1,0,0,1,4,1,0,10000,100000,0,None,Worldwide,"Humans, Pigs",None,0,Standard Lab Coat + Gloves
+Rhinovirus A,Enterovirus,Picornaviridae,Viruses,1,1,1,0,0,1,0,0,1,3,0,0,100,1000,0,None,Worldwide,Humans,None,0,Standard Lab Coat + Gloves
+Rhinovirus B,Enterovirus,Picornaviridae,Viruses,1,1,1,0,0,1,0,0,1,3,0,0,100,1000,0,None,Worldwide,Humans,None,0,Standard Lab Coat + Gloves
+Rhinovirus C,Enterovirus,Picornaviridae,Viruses,1,1,1,0,0,1,0,0,1,3,0,0,100,1000,0,None,Worldwide,Humans,None,0,Standard Lab Coat + Gloves
+Coxsackievirus A16,Enterovirus,Picornaviridae,Viruses,2,0,1,0,1,1,0,1,3,7,0,0,100,1000,0,None,Worldwide,Humans,HFMD Outbreaks,2021,Gloves + Lab Coat
+Coxsackievirus B3,Enterovirus,Picornaviridae,Viruses,2,0,1,0,1,1,0,1,3,7,0,0,100,1000,0,None,Worldwide,Humans,Myocarditis cases,2019,Gloves + Lab Coat
+Enterovirus D68,Enterovirus,Picornaviridae,Viruses,2,1,1,0,0,1,0,2,3,10,0,0,100,1000,0,None,Worldwide,Humans,Acute Flaccid Myelitis spikes,2018,Gloves + Lab Coat
+Clostridium perfringens,Clostridium,Clostridiaceae,Bacteria,2,0,0,0,1,0,0,1,0,1,1,0,1000000,10000000,0,None,Worldwide,"Humans, Soil",Food poisoning incidents,2021,Gloves + Lab Coat
+Clostridium sporogenes,Clostridium,Clostridiaceae,Bacteria,1,0,0,0,0,0,0,0,1,5,1,0,100000,1000000,0,None,Worldwide,None,None,0,Standard Lab Coat + Gloves
+Listeria innocua,Listeria,Listeriaceae,Bacteria,1,0,0,0,0,0,0,0,1,10,1,0,100000,1000000,0,None,Worldwide,None,None,0,Standard Lab Coat + Gloves
+Staphylococcus epidermidis,Staphylococcus,Staphylococcaceae,Bacteria,2,0,1,0,0,0,0,1,1,5,1,0,10000,100000,0,None,Worldwide,Humans,Catheter infections,2020,Gloves + Lab Coat
+Staphylococcus saprophyticus,Staphylococcus,Staphylococcaceae,Bacteria,2,0,1,0,0,0,0,1,1,5,1,0,10000,100000,0,None,Worldwide,Humans,UTI incidents,2021,Gloves + Lab Coat
+Salmonella enterica serovar Enteritidis PT4,Salmonella,Enterobacteriaceae,Bacteria,2,0,0,0,1,0,0,1,0,3,1,0,10000,100000,0,None,Europe,Poultry,UK Egg Recall,2017,Gloves + Lab Coat
+Klebsiella pneumoniae,Klebsiella,Enterobacteriaceae,Bacteria,2,0,1,0,0,0,1,10,1,5,1,0,10000,100000,0,None,Worldwide,Humans,ICU MDR Outbreaks,2022,Gloves + Lab Coat
+Klebsiella oxytoca,Klebsiella,Enterobacteriaceae,Bacteria,2,0,1,0,0,0,0,2,1,5,1,0,10000,100000,0,None,Worldwide,Humans,Antibiotic-associated colitis,2018,Gloves + Lab Coat
+Pseudomonas aeruginosa,Pseudomonas,Pseudomonadaceae,Bacteria,2,0,1,0,0,0,1,5,1,7,1,0,100000,1000000,0,None,Worldwide,"Humans, Water",Burn Unit Infections,2021,Gloves + Lab Coat
+Pseudomonas putida,Pseudomonas,Pseudomonadaceae,Bacteria,1,0,0,0,0,0,0,0,1,5,1,0,1000000,10000000,0,None,Worldwide,None,None,0,Standard Lab Coat + Gloves
+Pseudomonas fluorescens,Pseudomonas,Pseudomonadaceae,Bacteria,1,0,0,0,0,0,0,0,1,5,1,0,1000000,10000000,0,None,Worldwide,None,None,0,Standard Lab Coat + Gloves
+Enterobacter cloacae,Enterobacter,Enterobacteriaceae,Bacteria,2,0,1,0,0,0,1,5,1,5,1,0,10000,100000,0,None,Worldwide,Humans,Neonatal ICU Outbreaks,2020,Gloves + Lab Coat
+Enterobacter aerogenes,Enterobacter,Enterobacteriaceae,Bacteria,2,0,1,0,0,0,1,5,1,5,1,0,10000,100000,0,None,Worldwide,Humans,Nosocomial infections,2019,Gloves + Lab Coat
+Serratia marcescens,Serratia,Enterobacteriaceae,Bacteria,2,0,1,0,0,0,0,2,1,7,1,0,10000,100000,0,None,Worldwide,"Humans, Soil",Red Pigment Contaminations,2021,Gloves + Lab Coat
+Serratia liquefaciens,Serratia,Enterobacteriaceae,Bacteria,1,0,0,0,0,0,0,0,1,7,1,0,1000000,10000000,0,None,Worldwide,None,None,0,Standard Lab Coat + Gloves
+Proteus vulgaris,Proteus,Morganellaceae,Bacteria,2,0,1,0,0,0,0,2,1,5,1,0,10000,100000,0,None,Worldwide,Humans,UTI and Wound Cases,2021,Gloves + Lab Coat
+Proteus mirabilis,Proteus,Morganellaceae,Bacteria,2,0,1,0,0,0,0,2,1,5,1,0,10000,100000,0,None,Worldwide,Humans,Staghorn Calculi Cases,2022,Gloves + Lab Coat
+Provincia stuartii,Providencia,Morganellaceae,Bacteria,2,0,1,0,0,0,0,2,1,5,1,0,10000,100000,0,None,Worldwide,Humans,Nursing home outbreaks,2019,Gloves + Lab Coat
+Morganella morganii,Morganella,Morganellaceae,Bacteria,2,0,1,0,0,0,0,2,1,5,1,0,10000,100000,0,None,Worldwide,Humans,Sepsis case studies,2020,Gloves + Lab Coat
+Citrobacter freundii,Citrobacter,Enterobacteriaceae,Bacteria,2,0,1,0,0,0,0,2,1,5,1,0,10000,100000,0,None,Worldwide,Humans,Neonatal Meningitis spikes,2017,Gloves + Lab Coat
+Citrobacter koseri,Citrobacter,Enterobacteriaceae,Bacteria,2,0,1,0,0,0,0,2,1,5,1,0,10000,100000,0,None,Worldwide,Humans,Brain abscess cases,2018,Gloves + Lab Coat
+Acinetobacter baumannii,Acinetobacter,Moraxellaceae,Bacteria,2,0,1,0,0,0,2,15,1,7,1,0,1000,10000,0,None,Worldwide,Humans,Military wound infections,2015,Gloves + Lab Coat
+Acinetobacter lwoffii,Acinetobacter,Moraxellaceae,Bacteria,1,0,0,0,0,0,0,0,1,7,1,0,1000000,10000000,0,None,Worldwide,None,None,0,Standard Lab Coat + Gloves
+Moraxella catarrhalis,Moraxella,Moraxellaceae,Bacteria,2,0,0,0,0,1,0,1,1,3,1,0,1000,10000,0,None,Worldwide,Humans,Otitis Media cases,2021,Gloves + Lab Coat

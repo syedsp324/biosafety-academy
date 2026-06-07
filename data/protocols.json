@@ -1,0 +1,1115 @@
+[
+  {
+    "id": "sop-001",
+    "title": "Biological Spill Response \u2014 BSL-2",
+    "category": "Emergency Response",
+    "bsl_levels": [
+      2
+    ],
+    "last_updated": "2026-01-15",
+    "version": "3.2",
+    "steps": [
+      {
+        "step": 1,
+        "action": "Alert personnel in the immediate area of the spill to prevent exposure.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 2,
+        "action": "Don appropriate PPE: gloves, gown, face shield, and N95 respirator.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 3,
+        "action": "Cover the spill with paper towels to absorb the liquid and contain the spread.",
+        "critical": false,
+        "timing_seconds": null
+      },
+      {
+        "step": 4,
+        "action": "Apply 10% bleach solution working from the periphery toward the center of the spill.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 5,
+        "action": "Allow a 20-minute contact time for the bleach to decontaminate the pathogen.",
+        "critical": true,
+        "timing_seconds": 1200
+      },
+      {
+        "step": 6,
+        "action": "Wipe up the residue with fresh paper towels, and dispose of all cleanup materials in a red biohazard bag.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 7,
+        "action": "File a formal incident report form with the Biosafety Officer (BSO) within 24 hours.",
+        "critical": true,
+        "timing_seconds": null
+      }
+    ],
+    "materials_required": [
+      "10% bleach solution",
+      "Paper towels",
+      "Biohazard bags",
+      "Nitrile gloves",
+      "Lab gown",
+      "Face shield",
+      "N95 respirator"
+    ],
+    "references": [
+      "CDC Biosafety in Microbiological and Biomedical Laboratories, 6th ed.",
+      "WHO Laboratory Biosafety Manual, 4th ed."
+    ],
+    "tags": [
+      "spill",
+      "decontamination",
+      "BSL-2",
+      "emergency"
+    ]
+  },
+  {
+    "id": "sop-002",
+    "title": "Sharps Disposal Protocol",
+    "category": "Waste Management",
+    "bsl_levels": [
+      1,
+      2,
+      3
+    ],
+    "last_updated": "2026-02-10",
+    "version": "2.4",
+    "steps": [
+      {
+        "step": 1,
+        "action": "Perform procedures with syringes and needles carefully; never recap, bend, or break needles by hand.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 2,
+        "action": "Dispose of used needles immediately after use directly into a rigid, puncture-resistant yellow sharps container.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 3,
+        "action": "Do not fill the sharps container past the 3/4 full fill-line to prevent needle-sticks.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 4,
+        "action": "Lock the container lid when the fill limit is reached.",
+        "critical": false,
+        "timing_seconds": null
+      },
+      {
+        "step": 5,
+        "action": "Transport locked sharps containers to the autoclave or designated hazardous waste storage area.",
+        "critical": true,
+        "timing_seconds": null
+      }
+    ],
+    "materials_required": [
+      "Yellow sharps container",
+      "Forceps"
+    ],
+    "references": [
+      "OSHA Bloodborne Pathogens Standard (29 CFR 1910.1030)"
+    ],
+    "tags": [
+      "sharps",
+      "waste",
+      "disposal",
+      "safety"
+    ]
+  },
+  {
+    "id": "sop-003",
+    "title": "Autoclave Sterilization & Validation",
+    "category": "Decontamination",
+    "bsl_levels": [
+      1,
+      2,
+      3
+    ],
+    "last_updated": "2026-03-05",
+    "version": "4.1",
+    "steps": [
+      {
+        "step": 1,
+        "action": "Place biohazard waste in autoclavable bags with the bags open slightly to allow steam penetration.",
+        "critical": false,
+        "timing_seconds": null
+      },
+      {
+        "step": 2,
+        "action": "Add an autoclave indicator tape and a biological indicator (Geobacillus stearothermophilus spore ampoule) to the batch.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 3,
+        "action": "Load the autoclave chamber, seal the door securely, and set cycle to 121\u00b0C at 15 psi pressure.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 4,
+        "action": "Run the cycle for a minimum of 30 minutes.",
+        "critical": true,
+        "timing_seconds": 1800
+      },
+      {
+        "step": 5,
+        "action": "Allow the chamber pressure to return to zero, and cool below 80\u00b0C before opening the door.",
+        "critical": true,
+        "timing_seconds": 600
+      },
+      {
+        "step": 6,
+        "action": "Verify indicator tape has changed color, and incubate spore ampoule to confirm complete sterilization.",
+        "critical": true,
+        "timing_seconds": null
+      }
+    ],
+    "materials_required": [
+      "Autoclave",
+      "Autoclave indicator tape",
+      "Biological indicators",
+      "Heat-resistant gloves"
+    ],
+    "references": [
+      "CDC Guidelines for Disinfection and Sterilization in Healthcare Facilities"
+    ],
+    "tags": [
+      "autoclave",
+      "decontamination",
+      "sterilization",
+      "waste"
+    ]
+  },
+  {
+    "id": "sop-004",
+    "title": "Needlestick & Sharp Exposure Response",
+    "category": "Emergency Response",
+    "bsl_levels": [
+      2,
+      3
+    ],
+    "last_updated": "2025-11-20",
+    "version": "1.8",
+    "steps": [
+      {
+        "step": 1,
+        "action": "Wash the needle puncture site immediately under cold running water with liquid soap for 15 minutes.",
+        "critical": true,
+        "timing_seconds": 900
+      },
+      {
+        "step": 2,
+        "action": "Gently encourage light bleeding from the wound while washing; do not squeeze forcefully or use harsh disinfectants.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 3,
+        "action": "Alert the lab supervisor and Biosafety Officer immediately.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 4,
+        "action": "Go to the Occupational Health Clinic within 2 hours of exposure for clinical evaluation and PEP.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 5,
+        "action": "Document the source specimen details and register a formal incident report.",
+        "critical": false,
+        "timing_seconds": null
+      }
+    ],
+    "materials_required": [
+      "Soap",
+      "Cold running water",
+      "Sterile bandage"
+    ],
+    "references": [
+      "CDC Post-Exposure Prophylaxis Guidelines"
+    ],
+    "tags": [
+      "needlestick",
+      "accident",
+      "first aid",
+      "BSL-2",
+      "BSL-3"
+    ]
+  },
+  {
+    "id": "sop-005",
+    "title": "PPE Donning & Doffing Sequence",
+    "category": "PPE Procedures",
+    "bsl_levels": [
+      1,
+      2,
+      3
+    ],
+    "last_updated": "2026-04-12",
+    "version": "2.2",
+    "steps": [
+      {
+        "step": 1,
+        "action": "Donning: Perform hand hygiene, then put on clean laboratory gown/coat.",
+        "critical": false,
+        "timing_seconds": null
+      },
+      {
+        "step": 2,
+        "action": "Donning: Fit the respirator (N95 or PAPR) and perform a user seal check.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 3,
+        "action": "Donning: Put on safety glasses or face shield, and lastly pull on gloves over the gown cuffs.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 4,
+        "action": "Doffing: Remove gloves first by peeling from wrist to avoid self-contamination.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 5,
+        "action": "Doffing: Remove safety glasses/face shield, and then take off laboratory gown/coat.",
+        "critical": false,
+        "timing_seconds": null
+      },
+      {
+        "step": 6,
+        "action": "Doffing: Remove the respirator (N95) from behind without touching the filter surface, and wash hands thoroughly.",
+        "critical": true,
+        "timing_seconds": null
+      }
+    ],
+    "materials_required": [
+      "Glove",
+      "Lab coat / gown",
+      "N95 respirator / PAPR",
+      "Safety glasses / shield"
+    ],
+    "references": [
+      "CDC PPE Sequence for Healthcare/Lab Personnel"
+    ],
+    "tags": [
+      "ppe",
+      "donning",
+      "doffing",
+      "safety"
+    ]
+  },
+  {
+    "id": "sop-006",
+    "title": "BSL-3 Laboratory Entry and Exit",
+    "category": "Biosafety Level-Specific",
+    "bsl_levels": [
+      3
+    ],
+    "last_updated": "2026-01-10",
+    "version": "2.5",
+    "steps": [
+      {
+        "step": 1,
+        "action": "Confirm negative pressure gauge is within -0.05 to -0.15 inches of water before entry.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 2,
+        "action": "Enter through double self-closing interlocking doors (do not open both simultaneously).",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 3,
+        "action": "Don full BSL-3 PPE: solid-front gown, PAPR, and double gloves.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 4,
+        "action": "Perform all work inside a Class II Biological Safety Cabinet.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 5,
+        "action": "Exit by removing outer gloves, doffing respirator/gown in anteroom, washing hands, and closing door.",
+        "critical": true,
+        "timing_seconds": null
+      }
+    ],
+    "materials_required": [
+      "PAPR",
+      "Double gloves",
+      "Gown",
+      "Pressure gauge monitor"
+    ],
+    "references": [
+      "CDC BSL-3 Operational Standards"
+    ],
+    "tags": [
+      "BSL-3",
+      "entry",
+      "exit",
+      "containment"
+    ]
+  },
+  {
+    "id": "sop-007",
+    "title": "Aerosol-Generating Procedures Containment",
+    "category": "PPE Procedures",
+    "bsl_levels": [
+      2,
+      3
+    ],
+    "last_updated": "2025-12-05",
+    "version": "1.2",
+    "steps": [
+      {
+        "step": 1,
+        "action": "Perform vortexing, sonicating, or vigorous mixing only inside an active Class II Biological Safety Cabinet (BSC).",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 2,
+        "action": "Ensure the sash of the BSC is aligned to the certified height (usually 8 or 10 inches).",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 3,
+        "action": "Wear a fitted N95 respirator or PAPR to prevent inhalation of fugitive aerosols.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 4,
+        "action": "Allow aerosols inside the BSC to settle for 5 minutes before opening tubes.",
+        "critical": true,
+        "timing_seconds": 300
+      }
+    ],
+    "materials_required": [
+      "Class II BSC",
+      "N95 / PAPR"
+    ],
+    "references": [
+      "WHO Biosafety Cabinet Manual"
+    ],
+    "tags": [
+      "aerosol",
+      "BSC",
+      "containment",
+      "PPE"
+    ]
+  },
+  {
+    "id": "sop-008",
+    "title": "Centrifuge Safety & Containment",
+    "category": "Decontamination",
+    "bsl_levels": [
+      2,
+      3
+    ],
+    "last_updated": "2026-03-20",
+    "version": "2.1",
+    "steps": [
+      {
+        "step": 1,
+        "action": "Examine centrifuge tubes for cracks or chips before loading.",
+        "critical": false,
+        "timing_seconds": null
+      },
+      {
+        "step": 2,
+        "action": "Load samples into certified sealed safety cups/rotors inside the Biological Safety Cabinet.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 3,
+        "action": "Wipe the exterior of safety cups with 70% ethanol before removing them from the BSC.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 4,
+        "action": "Balance the rotor loads precisely using a scale.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 5,
+        "action": "Run centrifuge, and if a break is suspected, wait 30 minutes before opening the lid to allow aerosols to settle.",
+        "critical": true,
+        "timing_seconds": 1800
+      }
+    ],
+    "materials_required": [
+      "Sealed safety cups",
+      "Scale",
+      "70% ethanol",
+      "Centrifuge"
+    ],
+    "references": [
+      "CDC Centrifugation Guidelines"
+    ],
+    "tags": [
+      "centrifuge",
+      "safety",
+      "aerosols",
+      "BSC"
+    ]
+  },
+  {
+    "id": "sop-009",
+    "title": "Cryogenic Material Handling Safety",
+    "category": "PPE Procedures",
+    "bsl_levels": [
+      1,
+      2
+    ],
+    "last_updated": "2026-02-15",
+    "version": "1.5",
+    "steps": [
+      {
+        "step": 1,
+        "action": "Wear cryogenic heavy-duty gloves, a face shield, and closed-toe safety shoes before handling liquid nitrogen.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 2,
+        "action": "Open cryogenic storage Dewars slowly to prevent excessive boiling or splashing.",
+        "critical": false,
+        "timing_seconds": null
+      },
+      {
+        "step": 3,
+        "action": "Retrieve vials using long forceps; never submerge hands in liquid nitrogen.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 4,
+        "action": "Thaw vials in a water bath placed inside a fume hood or BSC to contain pressure explosion hazards.",
+        "critical": true,
+        "timing_seconds": null
+      }
+    ],
+    "materials_required": [
+      "Cryo gloves",
+      "Face shield",
+      "Forceps",
+      "Water bath"
+    ],
+    "references": [
+      "OSHA Cryogenic Hazard Sheet"
+    ],
+    "tags": [
+      "cryogenic",
+      "liquid nitrogen",
+      "PPE",
+      "thawing"
+    ]
+  },
+  {
+    "id": "sop-010",
+    "title": "Biological Specimen Packaging & Transport",
+    "category": "Waste Management",
+    "bsl_levels": [
+      2,
+      3
+    ],
+    "last_updated": "2026-04-01",
+    "version": "3.0",
+    "steps": [
+      {
+        "step": 1,
+        "action": "Enclose specimen in a primary leak-proof receptacle (vial) and secure the cap.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 2,
+        "action": "Wrap primary container in absorbent material capable of absorbing the entire volume.",
+        "critical": false,
+        "timing_seconds": null
+      },
+      {
+        "step": 3,
+        "action": "Place wrapped container into a secondary leak-proof packaging (Ziploc or canister).",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 4,
+        "action": "Insert secondary container in a rigid outer container (cardboard box/cooler) with UN 3373 biological substance labels.",
+        "critical": true,
+        "timing_seconds": null
+      }
+    ],
+    "materials_required": [
+      "UN 3373 box",
+      "Leak-proof canisters",
+      "Absorbent pads"
+    ],
+    "references": [
+      "IATA Dangerous Goods Regulations (DGR)"
+    ],
+    "tags": [
+      "specimen",
+      "shipping",
+      "transport",
+      "UN3373"
+    ]
+  },
+  {
+    "id": "sop-011",
+    "title": "Decontamination Verification & Spore Test",
+    "category": "Decontamination",
+    "bsl_levels": [
+      1,
+      2,
+      3
+    ],
+    "last_updated": "2026-03-12",
+    "version": "1.9",
+    "steps": [
+      {
+        "step": 1,
+        "action": "Place Geobacillus stearothermophilus spore strip inside test load.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 2,
+        "action": "Run full autoclave sterilization cycle at 121\u00b0C for 30 minutes.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 3,
+        "action": "Retrieve the spore strip using sterile forceps, and place it in the incubator at 55\u00b0C.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 4,
+        "action": "Incubate for 24 hours alongside an unheated control strip.",
+        "critical": true,
+        "timing_seconds": 86400
+      },
+      {
+        "step": 5,
+        "action": "Verify no growth (color remains purple) to validate autoclave efficacy.",
+        "critical": true,
+        "timing_seconds": null
+      }
+    ],
+    "materials_required": [
+      "Spore strips",
+      "Incubator",
+      "Forceps"
+    ],
+    "references": [
+      "CDC Sterilization Efficacy Standards"
+    ],
+    "tags": [
+      "spore test",
+      "validation",
+      "autoclave",
+      "efficacy"
+    ]
+  },
+  {
+    "id": "sop-012",
+    "title": "Lab Animal Handling Biosafety",
+    "category": "Biosafety Level-Specific",
+    "bsl_levels": [
+      2
+    ],
+    "last_updated": "2026-02-28",
+    "version": "2.0",
+    "steps": [
+      {
+        "step": 1,
+        "action": "Wear specialized animal handling gloves, face shield, and a respirator before handling animals.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 2,
+        "action": "Restrain animals firmly but gently to prevent bites, scratches, or needle injuries.",
+        "critical": false,
+        "timing_seconds": null
+      },
+      {
+        "step": 3,
+        "action": "Perform all injections or blood draws in animal containment cabinets or biosafety benches.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 4,
+        "action": "Dispose of animal carcasses in biohazard bags, and place in designated freezer storage for incineration.",
+        "critical": true,
+        "timing_seconds": null
+      }
+    ],
+    "materials_required": [
+      "Handling gloves",
+      "Containment cabinet",
+      "Disposal bags"
+    ],
+    "references": [
+      "IACUC Laboratory Safety Guidelines"
+    ],
+    "tags": [
+      "animal",
+      "handling",
+      "BSL-2",
+      "welfare"
+    ]
+  },
+  {
+    "id": "sop-013",
+    "title": "Air Filtration Check (HEPA Filters)",
+    "category": "Biosafety Level-Specific",
+    "bsl_levels": [
+      3
+    ],
+    "last_updated": "2026-05-01",
+    "version": "1.0",
+    "steps": [
+      {
+        "step": 1,
+        "action": "Check the differential pressure gauge on exhaust ventilation units daily.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 2,
+        "action": "Verify pressure drop is within filter specifications (typically 0.2 to 0.8 inches of water).",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 3,
+        "action": "If pressure exceeds maximum limit, schedule immediately for HEPA filter certification and change.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 4,
+        "action": "Log all readings in the ventilation maintenance workbook.",
+        "critical": false,
+        "timing_seconds": null
+      }
+    ],
+    "materials_required": [
+      "Differential pressure gauge",
+      "Ventilation system logbook"
+    ],
+    "references": [
+      "NSF/ANSI Standard 49 for Biosafety Cabinets"
+    ],
+    "tags": [
+      "HEPA",
+      "ventilation",
+      "BSL-3",
+      "air filter"
+    ]
+  },
+  {
+    "id": "sop-014",
+    "title": "Emergency Shower & Eyewash Station Operation",
+    "category": "Emergency Response",
+    "bsl_levels": [
+      1,
+      2,
+      3
+    ],
+    "last_updated": "2025-10-30",
+    "version": "2.8",
+    "steps": [
+      {
+        "step": 1,
+        "action": "In case of skin/eye biological splash: proceed immediately to the nearest emergency station.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 2,
+        "action": "Activate station by pulling the shower handle or pushing the eyewash paddle.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 3,
+        "action": "Flush eyes/skin with copious amounts of water for a minimum of 15 minutes.",
+        "critical": true,
+        "timing_seconds": 900
+      },
+      {
+        "step": 4,
+        "action": "Remove contaminated clothing while flushing to prevent prolonged skin exposure.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 5,
+        "action": "Report incident to supervisor, and seek medical attention for follow-up.",
+        "critical": false,
+        "timing_seconds": null
+      }
+    ],
+    "materials_required": [
+      "Emergency shower",
+      "Eyewash station"
+    ],
+    "references": [
+      "ANSI Z358.1 Emergency Eyewash and Shower Standard"
+    ],
+    "tags": [
+      "shower",
+      "eyewash",
+      "splash",
+      "emergency"
+    ]
+  },
+  {
+    "id": "sop-015",
+    "title": "Chemical Fixation Safety Protocol",
+    "category": "Decontamination",
+    "bsl_levels": [
+      2
+    ],
+    "last_updated": "2026-03-15",
+    "version": "1.4",
+    "steps": [
+      {
+        "step": 1,
+        "action": "Perform all steps involving formaldehyde or glutaraldehyde inside an active chemical fume hood.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 2,
+        "action": "Wear chemical-resistant gloves (butyl or viton), lab coat, and safety goggles.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 3,
+        "action": "Apply chemical fixatives directly to specimen cultures, and cap containers tightly.",
+        "critical": false,
+        "timing_seconds": null
+      },
+      {
+        "step": 4,
+        "action": "Collect all aldehyde liquid waste in designated hazardous waste carboys; do not pour down sink.",
+        "critical": true,
+        "timing_seconds": null
+      }
+    ],
+    "materials_required": [
+      "Fume hood",
+      "Aldehyde waste carboy",
+      "Viton gloves"
+    ],
+    "references": [
+      "OSHA Formaldehyde Standard (29 CFR 1910.1048)"
+    ],
+    "tags": [
+      "chemical fixation",
+      "aldehyde",
+      "fume hood",
+      "hazardous waste"
+    ]
+  },
+  {
+    "id": "sop-016",
+    "title": "Viral Culture Safe Practices",
+    "category": "Biosafety Level-Specific",
+    "bsl_levels": [
+      2,
+      3
+    ],
+    "last_updated": "2026-04-10",
+    "version": "3.1",
+    "steps": [
+      {
+        "step": 1,
+        "action": "Review virus strain-specific hazards and BSL requirements before working.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 2,
+        "action": "Perform cell culture manipulations inside certified Class II BSCs.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 3,
+        "action": "Avoid creating bubbles or splashing when pipetting viral suspension.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 4,
+        "action": "Vacuum aspiration lines must be fitted with dual in-line HEPA filters and a bleach overflow trap.",
+        "critical": true,
+        "timing_seconds": null
+      }
+    ],
+    "materials_required": [
+      "Vacuum trap",
+      "Aspiration HEPA filter",
+      "Class II BSC"
+    ],
+    "references": [
+      "WHO Viral Handling Regulations"
+    ],
+    "tags": [
+      "virus",
+      "culture",
+      "vacuum",
+      "aspiration"
+    ]
+  },
+  {
+    "id": "sop-017",
+    "title": "Personnel Decontamination (Shower Exit)",
+    "category": "Biosafety Level-Specific",
+    "bsl_levels": [
+      4
+    ],
+    "last_updated": "2026-01-25",
+    "version": "4.0",
+    "steps": [
+      {
+        "step": 1,
+        "action": "Before leaving BSL-4 hot-room, enter the chemical decontamination shower cubicle.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 2,
+        "action": "Run chemical shower cycle (disinfectant rinse) for 3 minutes while wearing full pressure suit.",
+        "critical": true,
+        "timing_seconds": 180,
+        "description": "Lavage suit exterior with decontaminant."
+      },
+      {
+        "step": 3,
+        "action": "Follow with clean water rinse cycle for 2 minutes to remove chemical residue.",
+        "critical": true,
+        "timing_seconds": 120
+      },
+      {
+        "step": 4,
+        "action": "Step into suit-doffing room, unhook supplied breathing air line, and assist in doffing suit.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 5,
+        "action": "Take standard personal shower, wash thoroughly, change into street clothes, and exit.",
+        "critical": true,
+        "timing_seconds": 300
+      }
+    ],
+    "materials_required": [
+      "Decontamination shower",
+      "Breathing air line support",
+      "Soap"
+    ],
+    "references": [
+      "CDC BSL-4 Containment Facility Rules"
+    ],
+    "tags": [
+      "BSL-4",
+      "chemical shower",
+      "personnel",
+      "decontamination"
+    ]
+  },
+  {
+    "id": "sop-018",
+    "title": "Biological Waste Segregation Guidelines",
+    "category": "Waste Management",
+    "bsl_levels": [
+      1,
+      2,
+      3
+    ],
+    "last_updated": "2026-03-30",
+    "version": "2.9",
+    "steps": [
+      {
+        "step": 1,
+        "action": "Segregate biological waste into three streams: Sharps, Soft Biohazard, and Standard Trash.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 2,
+        "action": "Place needles and syringes strictly in rigid yellow sharps containers.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 3,
+        "action": "Place contaminated plates, gloves, and paper towels in red biohazard bags.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 4,
+        "action": "Never mix biological waste with chemical waste or radioactive waste.",
+        "critical": true,
+        "timing_seconds": null
+      }
+    ],
+    "materials_required": [
+      "Red biohazard bags",
+      "Sharps containers",
+      "Labeling tags"
+    ],
+    "references": [
+      "EPA Medical Waste Segregation Manual"
+    ],
+    "tags": [
+      "waste",
+      "segregation",
+      "biohazard",
+      "disposal"
+    ]
+  },
+  {
+    "id": "sop-019",
+    "title": "Incident Notification Protocol",
+    "category": "Emergency Response",
+    "bsl_levels": [
+      1,
+      2,
+      3
+    ],
+    "last_updated": "2026-02-05",
+    "version": "1.5",
+    "steps": [
+      {
+        "step": 1,
+        "action": "Stabilize the hazard and perform immediate first aid if injury occurred.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 2,
+        "action": "Notify the laboratory supervisor immediately, stating location, agents, and injuries.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 3,
+        "action": "If exposure occurs, the BSO must notify the Institutional Biosafety Committee (IBC) within 24 hours.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 4,
+        "action": "Submit incident reports to NIH or CDC Select Agent program if select agents were breached.",
+        "critical": true,
+        "timing_seconds": null
+      }
+    ],
+    "materials_required": [
+      "Emergency contact list",
+      "Incident report form"
+    ],
+    "references": [
+      "NIH Guidelines for Research Involving Recombinant or Synthetic Nucleic Acid Molecules"
+    ],
+    "tags": [
+      "incident",
+      "reporting",
+      "notification",
+      "regulations"
+    ]
+  },
+  {
+    "id": "sop-020",
+    "title": "Biological Material Transport (Internal)",
+    "category": "Waste Management",
+    "bsl_levels": [
+      1,
+      2,
+      3
+    ],
+    "last_updated": "2026-04-05",
+    "version": "2.0",
+    "steps": [
+      {
+        "step": 1,
+        "action": "Specimens moved between labs within the same building must be placed in a sealed primary leak-proof rack.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 2,
+        "action": "Place primary rack into a secure secondary leak-proof transport tray or box with handles.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 3,
+        "action": "Label the secondary container with the biohazard symbol, pathogen name, and laboratory of origin.",
+        "critical": true,
+        "timing_seconds": null
+      },
+      {
+        "step": 4,
+        "action": "Use a rolling cart for large quantities; do not carry transport boxes in hands through public corridors.",
+        "critical": false,
+        "timing_seconds": null
+      }
+    ],
+    "materials_required": [
+      "Transport tray",
+      "Cart",
+      "Biohazard labels"
+    ],
+    "references": [
+      "CDC Internal Transport Regulations"
+    ],
+    "tags": [
+      "internal transport",
+      "moving material",
+      "tray",
+      "labels"
+    ]
+  }
+]

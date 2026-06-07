@@ -33,3 +33,12 @@ build/
 # OS metadata
 .DS_Store
 Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# ML model artifacts (auto-generated on startup)
+ml_service/artifacts/*.pkl

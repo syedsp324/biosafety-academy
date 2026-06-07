@@ -3,6 +3,7 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { WebSocketServer } from 'ws';
 
 // Load environment variables
 dotenv.config();
@@ -15,6 +16,10 @@ import simulatorRoutes from './routes/simulator.js';
 import classifierRoutes from './routes/classifier.js';
 import certificateRoutes from './routes/certificates.js';
 import adminRoutes from './routes/admin.js';
+import pathogensRoutes from './routes/pathogens.js';
+import mlRoutes from './routes/ml.js';
+import eventsRoutes from './routes/events.js';
+import protocolsRoutes from './routes/protocols.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -44,6 +49,10 @@ app.use('/api/simulator', simulatorRoutes);
 app.use('/api/classifier', classifierRoutes);
 app.use('/api/certificates', certificateRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/pathogens', pathogensRoutes);
+app.use('/api/ml', mlRoutes);
+app.use('/api/events', eventsRoutes);
+app.use('/api/protocols', protocolsRoutes);
 
 // Health Check endpoint
 app.get('/api/health', (req, res) => {
@@ -54,7 +63,7 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// Serve frontend build in production (Optional hook)
+// Serve frontend build in production
 if (process.env.NODE_ENV === 'production') {
   app.use(express.static(path.join(__dirname, '../frontend/dist')));
   app.get('*', (req, res) => {
@@ -90,6 +99,37 @@ app.use((err, req, res, next) => {
 });
 
 // Start Server
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`🚀 BioSafe Academy backend listening on port ${PORT}`);
 });
+
+// Initialize WebSocket Server
+const wss = new WebSocketServer({ server });
+
+wss.on('connection', (ws) => {
+  console.log('🔌 WebSocket client connected');
+  
+  ws.on('message', (message) => {
+    try {
+      const data = JSON.parse(message);
+      // Echo back or handle messages if needed
+      ws.send(JSON.stringify({ type: 'ack', message: 'Message received successfully' }));
+    } catch (e) {
+      ws.send(JSON.stringify({ type: 'error', error: 'Invalid JSON' }));
+    }
+  });
+
+  ws.on('close', () => {
+    console.log('🔌 WebSocket client disconnected');
+  });
+});
+
+// Broadcast helper for WebSockets
+export function broadcastWS(type, data) {
+  const payload = JSON.stringify({ type, data });
+  wss.clients.forEach((client) => {
+    if (client.readyState === 1) { // OPEN
+      client.send(payload);
+    }
+  });
+}

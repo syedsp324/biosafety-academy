@@ -1,10 +1,16 @@
+@import "./design-system/tokens.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   body {
-    @apply bg-biosafe-bg text-biosafe-text font-space min-h-screen text-[15px];
+    background-color: var(--color-bg-base);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    transition: background-color 0.2s ease, color 0.2s ease;
+    @apply min-h-screen text-[15px];
   }
 }
 
