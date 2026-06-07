@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BioSafe Academy — Biosafety Training Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+  /* ── RESET & BASE ── */
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --green:#1D9E75;--green-light:#E1F5EE;--green-mid:#0F6E56;--green-dark:#085041;--green-darkest:#04342C;
+    --amber:#BA7517;--amber-light:#FAEEDA;
+    --red:#A32D2D;--red-light:#FCEBEB;
+    --blue:#185FA5;--blue-light:#E6F1FB;
+    --coral:#D85A30;--coral-light:#FAECE7;
+    --gray:#5F5E5A;--gray-light:#F1EFE8;
+    --bg:#f8f9f6;--card:#fff;--border:#e4e4df;--text:#1a1a18;--muted:#6b6b66;
+    --radius:10px;--radius-lg:14px;
+  }
+  body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px}
+
+  /* ── LAYOUT ── */
+  .app{display:flex;min-height:100vh}
+  .sidebar{width:230px;background:#fff;border-right:1px solid var(--border);display:flex;flex-direction:column;padding:0;position:sticky;top:0;height:100vh;overflow-y:auto;flex-shrink:0}
+  .main{flex:1;padding:2rem;max-width:860px;margin:0 auto;width:100%}
+  .page{display:none}.page.active{display:block}
+
+  /* ── SIDEBAR ── */
+  .sidebar-brand{padding:1.25rem 1.25rem 1rem;border-bottom:1px solid var(--border)}
+  .brand-badge{display:inline-flex;align-items:center;gap:5px;background:var(--green-light);color:var(--green-dark);font-size:10px;font-weight:600;padding:2px 8px;border-radius:12px;margin-bottom:6px;letter-spacing:.04em}
+  .brand-name{font-size:17px;font-weight:700;color:var(--text)}
+  .brand-sub{font-size:11px;color:var(--muted);margin-top:1px}
+  .sidebar-nav{padding:0.75rem 0.75rem;flex:1}
+  .nav-label{font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;padding:0.5rem 0.5rem 0.25rem;margin-top:0.5rem}
+  .nav-item{display:flex;align-items:center;gap:9px;padding:0.6rem 0.75rem;border-radius:8px;cursor:pointer;font-size:13px;font-weight:500;color:var(--muted);transition:all .15s;margin-bottom:2px;border:none;background:none;width:100%;text-align:left}
+  .nav-item:hover{background:var(--green-light);color:var(--green-dark)}
+  .nav-item.active{background:var(--green-light);color:var(--green-dark);font-weight:600}
+  .nav-item .nav-icon{font-size:16px;width:18px;text-align:center;flex-shrink:0}
+  .nav-item .nav-badge{margin-left:auto;font-size:10px;background:var(--green-dark);color:#fff;padding:1px 6px;border-radius:8px}
+  .sidebar-user{padding:0.85rem 1rem;border-top:1px solid var(--border);display:flex;align-items:center;gap:9px}
+  .user-avatar{width:32px;height:32px;border-radius:50%;background:var(--green-light);color:var(--green-dark);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+  .user-name{font-size:13px;font-weight:600;color:var(--text)}
+  .user-xp{font-size:11px;color:var(--muted)}
+
+  /* ── PAGE HEADER ── */
+  .page-header{margin-bottom:1.75rem}
+  .page-header h1{font-size:22px;font-weight:700;color:var(--text);margin-bottom:3px}
+  .page-header p{font-size:14px;color:var(--muted)}
+
+  /* ── HERO CARD ── */
+  .hero-card{background:var(--green-darkest);border-radius:var(--radius-lg);padding:1.75rem;margin-bottom:1.5rem;position:relative;overflow:hidden}
+  .hero-card::before{content:'';position:absolute;right:-30px;top:-30px;width:180px;height:180px;border-radius:50%;background:rgba(29,158,117,.2);pointer-events:none}
+  .hero-card::after{content:'';position:absolute;right:80px;bottom:-40px;width:110px;height:110px;border-radius:50%;background:rgba(29,158,117,.12);pointer-events:none}
+  .hero-tag{display:inline-flex;align-items:center;gap:5px;background:rgba(29,158,117,.35);border:1px solid rgba(29,158,117,.5);color:#9FE1CB;font-size:11px;font-weight:500;padding:3px 9px;border-radius:20px;margin-bottom:.65rem}
+  .hero-card h2{font-size:20px;font-weight:700;color:#fff;margin-bottom:.35rem}
+  .hero-card p{font-size:13px;color:#9FE1CB;max-width:420px;line-height:1.6}
+  .hero-stats{display:flex;gap:1.5rem;margin-top:1.1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.1)}
+  .h-stat .n{font-size:20px;font-weight:700;color:#fff}
+  .h-stat .l{font-size:11px;color:#9FE1CB;margin-top:1px}
+  .progress-wrap{margin-top:.85rem}
+  .progress-track{background:rgba(255,255,255,.12);border-radius:6px;height:6px;margin-bottom:.3rem}
+  .progress-fill{background:var(--green);height:6px;border-radius:6px;transition:width .5s ease}
+  .progress-label{font-size:11px;color:#9FE1CB}
+
+  /* ── CARDS & GRIDS ── */
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.1rem 1.25rem}
+  .card-sm{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:.9rem}
+  .grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:1.25rem}
+  .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:1.25rem}
+  .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+  .section-label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.65rem}
+
+  /* ── MODULE CARDS ── */
+  .mod-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:.9rem;cursor:pointer;transition:border-color .18s,transform .12s;position:relative}
+  .mod-card:hover{border-color:var(--green);transform:translateY(-2px)}
+  .mod-card.active{border:2px solid var(--green);background:var(--green-light)}
+  .mod-card.done::after{content:'✓';position:absolute;top:8px;right:10px;font-size:12px;font-weight:700;color:var(--green)}
+  .mod-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:.55rem;font-size:17px}
+  .mod-card h3{font-size:12px;font-weight:600;color:var(--text);margin-bottom:3px;line-height:1.3}
+  .mod-meta{font-size:11px;color:var(--muted)}
+  .mod-bar{height:3px;border-radius:2px;margin-top:.55rem;background:var(--green-light)}
+  .mod-bar-fill{height:3px;border-radius:2px;background:var(--green)}
+
+  /* ── LESSON CARDS ── */
+  .lesson{background:var(--bg);border-radius:var(--radius);padding:.85rem 1rem;margin-bottom:.6rem;border-left:3px solid var(--green);cursor:pointer;transition:background .15s}
+  .lesson:hover{background:var(--green-light)}
+  .lesson h4{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px}
+  .lesson p{font-size:12px;color:var(--muted);line-height:1.5}
+  .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+  .tag{font-size:10px;padding:2px 7px;border-radius:10px;font-weight:500}
+  .tag-g{background:var(--green-light);color:var(--green-dark)}
+  .tag-a{background:var(--amber-light);color:var(--amber)}
+  .tag-r{background:var(--red-light);color:var(--red)}
+  .tag-b{background:var(--blue-light);color:var(--blue)}
+
+  /* ── QUIZ ── */
+  .q-num{font-size:10px;font-weight:600;color:var(--green);background:var(--green-light);padding:2px 8px;border-radius:10px;display:inline-block;margin-bottom:6px}
+  .q-text{font-size:14px;font-weight:600;color:var(--text);margin-bottom:.75rem;line-height:1.5}
+  .option{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:6px;cursor:pointer;transition:all .15s;background:var(--card)}
+  .option:hover{border-color:var(--green);background:var(--green-light)}
+  .option.correct{border:2px solid var(--green);background:var(--green-light)}
+  .option.wrong{border:2px solid var(--red);background:var(--red-light)}
+  .opt-dot{width:15px;height:15px;border-radius:50%;border:1.5px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+  .option.correct .opt-dot{background:var(--green);border-color:var(--green)}
+  .option.wrong .opt-dot{background:var(--red);border-color:var(--red)}
+  .opt-inner{width:6px;height:6px;background:#fff;border-radius:50%;display:none}
+  .option.correct .opt-inner,.option.wrong .opt-inner{display:block}
+  .opt-text{font-size:13px;color:var(--text)}
+  .q-feedback{padding:9px 13px;border-radius:var(--radius);margin-top:.4rem;font-size:12px;font-weight:500;display:none}
+  .q-feedback.show{display:block}
+  .fb-ok{background:var(--green-light);color:var(--green-dark);border:1px solid #9FE1CB}
+  .fb-bad{background:var(--red-light);color:var(--red);border:1px solid #F7C1C1}
+
+  /* ── BUTTONS ── */
+  .btn{padding:9px 18px;border-radius:var(--radius);font-size:13px;font-weight:600;cursor:pointer;font-family:'Space Grotesk',sans-serif;transition:opacity .15s,background .15s;display:inline-flex;align-items:center;gap:5px;border:none}
+  .btn-primary{background:var(--green-dark);color:#fff}
+  .btn-primary:hover{opacity:.85}
+  .btn-primary:disabled{opacity:.45;cursor:not-allowed}
+  .btn-outline{background:transparent;color:var(--muted);border:1px solid var(--border)}
+  .btn-outline:hover{background:var(--bg)}
+  .btn-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:.75rem}
+
+  /* ── SCENARIO / AI SIM ── */
+  .scenario-alert{padding:.9rem 1rem;background:#FFF5F5;border:1px solid #F7C1C1;border-radius:var(--radius);margin-bottom:1rem}
+  .alert-label{font-size:10px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+  .scenario-text{font-size:14px;color:var(--text);line-height:1.65}
+  .hint-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+  .chip{font-size:11px;background:var(--bg);border:1px solid var(--border);color:var(--muted);padding:4px 10px;border-radius:12px;cursor:pointer;transition:border-color .15s}
+  .chip:hover{border-color:var(--green);color:var(--green-dark)}
+  textarea{width:100%;border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;font-size:13px;font-family:'Space Grotesk',sans-serif;color:var(--text);background:var(--card);resize:vertical;min-height:90px;line-height:1.55}
+  textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(29,158,117,.12)}
+
+  /* ── AI FEEDBACK ── */
+  .ai-result{display:none;margin-top:1rem;padding:1rem;background:var(--bg);border-radius:var(--radius-lg);border:1px solid var(--border)}
+  .ai-result.show{display:block}
+  .score-wrap{display:flex;align-items:center;gap:12px;margin-bottom:.85rem}
+  .score-ring{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;border:2.5px solid;flex-shrink:0}
+  .fb-block{border-radius:var(--radius);padding:.7rem .85rem;margin-bottom:7px}
+  .fb-block .fb-h{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+  .fb-block p{font-size:12px;line-height:1.6}
+  .fb-green{background:var(--green-light);border:1px solid #9FE1CB}
+  .fb-green .fb-h{color:var(--green-dark)}
+  .fb-green p{color:var(--green-mid)}
+  .fb-amber{background:var(--amber-light);border:1px solid #FAC775}
+  .fb-amber .fb-h{color:#633806}
+  .fb-amber p{color:var(--amber)}
+  .fb-blue{background:var(--blue-light);border:1px solid #B5D4F4}
+  .fb-blue .fb-h{color:#0C447C}
+  .fb-blue p{color:var(--blue)}
+  .xp-toast{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--green-light);border:1px solid #9FE1CB;border-radius:var(--radius);font-size:12px;color:var(--green-dark);font-weight:600;margin-top:.6rem}
+  .dots{display:inline-flex;gap:4px;align-items:center}
+  .dots span{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 1.2s infinite}
+  .dots span:nth-child(2){animation-delay:.2s}
+  .dots span:nth-child(3){animation-delay:.4s}
+  @keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+
+  /* ── CERTIFICATE ── */
+  .cert-outer{background:var(--green-darkest);border-radius:var(--radius-lg);padding:2rem;position:relative;overflow:hidden;text-align:center;margin-bottom:1rem}
+  .cert-outer::before{content:'';position:absolute;inset:5px;border-radius:10px;border:1px solid rgba(255,255,255,.15);pointer-events:none}
+  .cert-outer::after{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:rgba(29,158,117,.18);pointer-events:none}
+  .cert-outer h2{font-size:11px;letter-spacing:.15em;color:#9FE1CB;text-transform:uppercase;margin-bottom:.4rem}
+  .cert-outer h3{font-size:19px;font-weight:700;color:#fff;margin-bottom:.35rem}
+  .cert-outer .cert-name{font-size:21px;font-weight:700;color:#fff;border-bottom:2px solid rgba(29,158,117,.5);padding-bottom:3px;display:inline-block;margin:0.5rem 0;font-style:italic}
+  .cert-tag{font-size:10px;background:rgba(29,158,117,.28);color:#9FE1CB;padding:3px 10px;border-radius:12px;border:1px solid rgba(29,158,117,.35);display:inline-block;margin:2px}
+  .cert-stats{display:flex;justify-content:center;gap:2rem;margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.1)}
+  .cs .n{font-size:17px;font-weight:700;color:#fff}
+  .cs .l{font-size:10px;color:#9FE1CB}
+
+  /* ── XP BAR FOOTER ── */
+  .xp-bar{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:.65rem 1rem;margin-top:1.25rem}
+  .xp-track{flex:1;height:5px;background:var(--border);border-radius:4px}
+  .xp-fill{height:5px;background:var(--green);border-radius:4px;transition:width .5s ease}
+
+  /* ── STREAK ── */
+  .streak-grid{display:flex;gap:4px}
+  .s-day{width:24px;height:24px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600}
+  .s-on{background:var(--green);color:#fff}
+  .s-off{background:var(--bg);color:var(--muted);border:1px solid var(--border)}
+  .s-today{background:var(--amber-light);color:var(--amber);border:1px solid #FAC775}
+
+  /* ── TABS ── */
+  .tab-bar{display:flex;gap:3px;background:var(--bg);border-radius:var(--radius);padding:3px;margin-bottom:1rem;border:1px solid var(--border)}
+  .tab{flex:1;padding:7px 8px;border:none;background:transparent;border-radius:7px;font-size:12px;font-weight:500;color:var(--muted);cursor:pointer;transition:all .15s;font-family:'Space Grotesk',sans-serif;text-align:center}
+  .tab.active{background:var(--card);color:var(--text);border:1px solid var(--border);font-weight:600}
+  .tab-pane{display:none}.tab-pane.show{display:block}
+
+  /* ── LEADERBOARD ── */
+  .lb-row{display:flex;align-items:center;gap:9px;font-size:13px;padding:5px 8px;border-radius:6px}
+  .lb-row.me{background:var(--green-light)}
+  .lb-rank{font-size:10px;font-weight:700;width:16px;color:var(--muted)}
+  .lb-name{flex:1;color:var(--text);font-weight:500}
+  .lb-xp{font-size:11px;font-weight:600;color:var(--muted)}
+  .lb-row.me .lb-name,.lb-row.me .lb-xp{color:var(--green-dark)}
+
+  /* ── API KEY INPUT ── */
+  .api-key-wrap{background:var(--amber-light);border:1px solid #FAC775;border-radius:var(--radius);padding:.85rem 1rem;margin-bottom:1rem}
+  .api-key-wrap label{font-size:12px;font-weight:600;color:#633806;display:block;margin-bottom:5px}
+  .api-key-wrap input{width:100%;border:1px solid #FAC775;border-radius:var(--radius);padding:8px 10px;font-size:12px;font-family:'DM Mono',monospace;color:var(--text);background:#fff}
+  .api-key-wrap .hint{font-size:11px;color:var(--amber);margin-top:4px}
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:680px){
+    .app{flex-direction:column}
+    .sidebar{width:100%;height:auto;position:static;flex-direction:row;overflow-x:auto;padding:.5rem}
+    .sidebar-brand,.sidebar-user,.nav-label{display:none}
+    .sidebar-nav{display:flex;gap:4px;padding:0;flex:none}
+    .nav-item{flex-direction:column;gap:2px;font-size:10px;padding:6px 8px;min-width:56px}
+    .nav-item .nav-badge{display:none}
+    .main{padding:1rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-badge">🧪 BSL Certified</div>
+      <div class="brand-name">BioSafe Academy</div>
+      <div class="brand-sub">Biosafety Training Platform</div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-label">Main</div>
+      <button class="nav-item active" onclick="goPage('dashboard')">
+        <span class="nav-icon">🏠</span> Dashboard
+      </button>
+      <button class="nav-item" onclick="goPage('modules')">
+        <span class="nav-icon">📚</span> Modules
+      </button>
+      <button class="nav-item" onclick="goPage('quiz')">
+        <span class="nav-icon">📝</span> Quiz
+        <span class="nav-badge">3</span>
+      </button>
+      <div class="nav-label">AI Features</div>
+      <button class="nav-item" onclick="goPage('simulator')">
+        <span class="nav-icon">🧠</span> AI Simulator
+        <span class="nav-badge" style="background:var(--red)">New</span>
+      </button>
+      <div class="nav-label">Results</div>
+      <button class="nav-item" onclick="goPage('certificate')">
+        <span class="nav-icon">🏅</span> Certificate
+      </button>
+      <button class="nav-item" onclick="goPage('settings')">
+        <span class="nav-icon">⚙️</span> Settings
+      </button>
+    </nav>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="avatarInitials">YN</div>
+      <div>
+        <div class="user-name" id="sidebarName">Your Name</div>
+        <div class="user-xp" id="sidebarXP">0 XP</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <main class="main">
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-header">
+        <h1>Welcome back 👋</h1>
+        <p>Your biosafety training progress at a glance.</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-tag">🎯 Active learning path</div>
+        <h2>Biosafety Training Programme</h2>
+        <p>Complete all 4 modules and the AI scenario simulator to earn your full certificate.</p>
+        <div class="progress-wrap">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+            <span style="font-size:11px;color:#9FE1CB">Overall progress</span>
+            <span style="font-size:11px;color:#9FE1CB;font-weight:600" id="dashProgress">0%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="dashProgressBar" style="width:0%"></div></div>
+        </div>
+        <div class="hero-stats">
+          <div class="h-stat"><div class="n" id="dashXP">0</div><div class="l">XP earned</div></div>
+          <div class="h-stat"><div class="n" id="dashStreak">7</div><div class="l">day streak</div></div>
+          <div class="h-stat"><div class="n" id="dashScenarios">0</div><div class="l">AI scenarios</div></div>
+          <div class="h-stat"><div class="n" id="dashAvg">—</div><div class="l">avg score</div></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="section-label">Weekly streak</div>
+          <div class="streak-grid" style="margin-bottom:8px">
+            <div class="s-day s-on">M</div>
+            <div class="s-day s-on">T</div>
+            <div class="s-day s-on">W</div>
+            <div class="s-day s-on">T</div>
+            <div class="s-day s-on">F</div>
+            <div class="s-day s-on">S</div>
+            <div class="s-day s-today">S</div>
+          </div>
+          <div style="font-size:12px;color:var(--muted)">🔥 7 days — keep it going!</div>
+        </div>
+        <div class="card">
+          <div class="section-label">Leaderboard</div>
+          <div class="lb-row"><span class="lb-rank" style="color:var(--amber)">1</span><span class="lb-name">Priya S.</span><span class="lb-xp" style="color:var(--amber)">340 XP</span></div>
+          <div class="lb-row"><span class="lb-rank">2</span><span class="lb-name">Arjun M.</span><span class="lb-xp">280 XP</span></div>
+          <div class="lb-row me"><span class="lb-rank">3</span><span class="lb-name" id="lbName">You</span><span class="lb-xp" id="lbXP">0 XP</span></div>
+          <div class="lb-row"><span class="lb-rank">4</span><span class="lb-name">Meera K.</span><span class="lb-xp">90 XP</span></div>
+        </div>
+      </div>
+
+      <div class="section-label">Quick actions</div>
+      <div class="grid-3">
+        <div class="card-sm" style="cursor:pointer;border-left:3px solid var(--green)" onclick="goPage('simulator')">
+          <div style="font-size:20px;margin-bottom:5px">🧠</div>
+          <div style="font-size:13px;font-weight:600;color:var(--text)">AI Scenario Sim</div>
+          <div style="font-size:11px;color:var(--muted)">Get AI feedback on your emergency response</div>
+        </div>
+        <div class="card-sm" style="cursor:pointer;border-left:3px solid var(--blue)" onclick="goPage('quiz')">
+          <div style="font-size:20px;margin-bottom:5px">📝</div>
+          <div style="font-size:13px;font-weight:600;color:var(--text)">Take a Quiz</div>
+          <div style="font-size:11px;color:var(--muted)">Test your module knowledge</div>
+        </div>
+        <div class="card-sm" style="cursor:pointer;border-left:3px solid var(--amber)" onclick="goPage('certificate')">
+          <div style="font-size:20px;margin-bottom:5px">🏅</div>
+          <div style="font-size:13px;font-weight:600;color:var(--text)">View Certificate</div>
+          <div style="font-size:11px;color:var(--muted)">See your progress certificate</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULES -->
+    <div class="page" id="page-modules">
+      <div class="page-header">
+        <h1>Training modules</h1>
+        <p>Work through each module and complete the lessons to unlock quiz access.</p>
+      </div>
+      <div class="grid-4" style="margin-bottom:1.25rem">
+        <div class="mod-card done active" onclick="selectMod(0,this)">
+          <div class="mod-icon" style="background:var(--green-light)">🛡️</div>
+          <h3>PPE Usage</h3>
+          <div class="mod-meta">8 lessons · 15 min</div>
+          <div class="mod-bar"><div class="mod-bar-fill" style="width:100%"></div></div>
+        </div>
+        <div class="mod-card" onclick="selectMod(1,this)">
+          <div class="mod-icon" style="background:var(--amber-light)">🗑️</div>
+          <h3>Waste Disposal</h3>
+          <div class="mod-meta">6 lessons · 12 min</div>
+          <div class="mod-bar"><div class="mod-bar-fill" style="width:40%"></div></div>
+        </div>
+        <div class="mod-card" onclick="selectMod(2,this)">
+          <div class="mod-icon" style="background:var(--blue-light)">🔒</div>
+          <h3>Containment</h3>
+          <div class="mod-meta">10 lessons · 20 min</div>
+          <div class="mod-bar"><div class="mod-bar-fill" style="width:10%"></div></div>
+        </div>
+        <div class="mod-card" onclick="selectMod(3,this)">
+          <div class="mod-icon" style="background:var(--red-light)">⚠️</div>
+          <h3>Emergency Procedures</h3>
+          <div class="mod-meta">7 lessons · 18 min</div>
+          <div class="mod-bar"><div class="mod-bar-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:1rem;display:flex;align-items:center;gap:8px" id="modTitle">
+          🛡️ PPE Usage — Module 1
+        </div>
+        <div id="lessonsList">
+          <div class="lesson"><h4>Types of PPE in biosafety labs</h4><p>Gloves, lab coats, face shields, respirators — when and why each is required.</p><div class="tags"><span class="tag tag-g">Core</span><span class="tag tag-b">BSL 1–4</span></div></div>
+          <div class="lesson"><h4>Donning and doffing procedure</h4><p>The correct sequence for putting on and removing PPE to avoid self-contamination.</p><div class="tags"><span class="tag tag-r">Safety critical</span></div></div>
+          <div class="lesson"><h4>Glove selection by hazard</h4><p>Nitrile, latex, neoprene — chemical vs biological resistance explained.</p><div class="tags"><span class="tag tag-g">Core</span><span class="tag tag-a">Required</span></div></div>
+          <div class="lesson"><h4>Respiratory protection</h4><p>N95, P100, PAPR — when each is appropriate and how to fit-test.</p><div class="tags"><span class="tag tag-r">BSL-3 required</span></div></div>
+          <div class="lesson"><h4>Eye and face protection</h4><p>Safety glasses vs goggles vs face shields and their splash protection ratings.</p><div class="tags"><span class="tag tag-g">Core</span></div></div>
+        </div>
+        <div style="margin-top:1rem;display:flex;gap:8px">
+          <button class="btn btn-primary" onclick="goPage('quiz')">📝 Take module quiz</button>
+          <button class="btn btn-outline" onclick="goPage('simulator')">🧠 Try AI scenario</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="page" id="page-quiz">
+      <div class="page-header">
+        <h1>Knowledge quiz</h1>
+        <p>Answer all questions and submit to see your score.</p>
+      </div>
+      <div id="quizArea">
+        <div class="card" style="margin-bottom:.85rem">
+          <div class="q-num">Question 1 of 5</div>
+          <div class="q-text">Which PPE must always be worn when working with BSL-2 pathogens?</div>
+          <div class="option" onclick="pickOpt(this,true,0)"><div class="opt-dot"><div class="opt-inner"></div></div><div class="opt-text">Lab coat, gloves, and eye protection</div></div>
+          <div class="option" onclick="pickOpt(this,false,0)"><div class="opt-dot"><div class="opt-inner"></div></div><div class="opt-text">Gloves only</div></div>
+          <div class="option" onclick="pickOpt(this,false,0)"><div class="opt-dot"><div class="opt-inner"></div></div><div class="opt-text">Lab coat only</div></div>
+          <div class="option" onclick="pickOpt(this,false,0)"><div class="opt-dot"><div class="opt-inner"></div></div><div class="opt-text">Full hazmat suit</div></div>
+          <div class="q-feedback" id="qf0"></div>
+        </div>
+        <div class="card" style="margin-bottom:.85rem">
+          <div class="q-num">Question 2 of 5</div>
+          <div class="q-text">What color bin is used for sharps disposal in a clinical/BSL-2 setting?</div>
+          <div class="option" onclick="pickOpt(this,true,1)"><div class="opt-dot"><div class="opt-inner"></div></div><div class="opt-text">Yellow rigid container</div></div>
+          <div class="option" onclick="pickOpt(this,false,1)"><div class="opt-dot"><div class="opt-inner"></div></div><div class="opt-text">Red biohazard bag</div></div>
+          <div class="option" onclick="pickOpt(this,false,1)"><div class="opt-dot"><div class="opt-inner"></div></div><div class="opt-text">Black general waste bin</div></div>
+          <div class="option" onclick="pickOpt(this,false,1)"><div class="opt-dot"><div class="opt-inner"></div></div><div class="opt-text">Green recycling bin</div></div>
+          <div class="q-feedback" id="qf1"></div>
+        </div>
+        <div class="card" style="margin-bottom:.85rem">
+          <div class="q-num">Question 3 of 5</div>
+          <div class="q-text">Autoclave sterilisation requires a minimum temperature of:</div>
+          <div class="option" onclick="pickOpt(this,false,2)"><div class="opt-dot"><div class="opt-inner"></div></div><div class="opt-text">100°C for 30 minutes</div></div>
+          <div class="option" onclick="pickOpt(this,true,2)"><div class="opt-dot"><div class="opt-inner"></div></div><div class="opt-text">121°C for 15–30 minutes</div></div>
+          <div class="option" onclick="pickOpt(this,false,2)"><div class="opt-dot"><div class="opt-inner"></div></div><div class="opt-text">80°C for 60 minutes</div></div>
+          <div class="option" onclick="pickOpt(this,false,2)"><div class="opt-dot"><div class="opt-inner"></div></div><div class="opt-text">150°C for 5 minutes</div></div>
+          <div class="q-feedback" id="qf2"></div>
+        </div>
+        <div class="card" style="margin-bottom:.85rem">
+          <div class="q-num">Question 4 of 5</div>
+          <div class="q-text">Which biosafety level requires work in a Class II or III biological safety cabinet?</div>
+          <div class="option" onclick="pickOpt(this,false,3)"><div class="opt-dot"><div class="opt-inner"></div></div><div class="opt-text">BSL-1</div></div>
+          <div class="option" onclick="pickOpt(this,false,3)"><div class="opt-dot"><div class="opt-inner"></div></div><div class="opt-text">BSL-2 (all work)</div></div>
+          <div class="option" onclick="pickOpt(this,true,3)"><div class="opt-dot"><div class="opt-inner"></div></div><div class="opt-text">BSL-3 (aerosol-generating procedures)</div></div>
+          <div class="option" onclick="pickOpt(this,false,3)"><div class="opt-dot"><div class="opt-inner"></div></div><div class="opt-text">BSL-2 (never required)</div></div>
+          <div class="q-feedback" id="qf3"></div>
+        </div>
+        <div class="card" style="margin-bottom:1rem">
+          <div class="q-num">Question 5 of 5</div>
+          <div class="q-text">Who must sign biohazardous waste manifests before waste leaves the facility?</div>
+          <div class="option" onclick="pickOpt(this,false,4)"><div class="opt-dot"><div class="opt-inner"></div></div><div class="opt-text">Any lab staff member</div></div>
+          <div class="option" onclick="pickOpt(this,false,4)"><div class="opt-dot"><div class="opt-inner"></div></div><div class="opt-text">The waste contractor only</div></div>
+          <div class="option" onclick="pickOpt(this,true,4)"><div class="opt-dot"><div class="opt-inner"></div></div><div class="opt-text">The designated biosafety officer</div></div>
+          <div class="option" onclick="pickOpt(this,false,4)"><div class="opt-dot"><div class="opt-inner"></div></div><div class="opt-text">The facility manager</div></div>
+          <div class="q-feedback" id="qf4"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="submitQuiz()">✅ Submit answers</button>
+          <button class="btn btn-outline" onclick="resetQuiz()">🔄 Reset</button>
+        </div>
+      </div>
+      <div id="quizScore" style="display:none;text-align:center;padding:2rem 0">
+        <div style="font-size:48px;margin-bottom:.5rem" id="scoreEmoji">🎉</div>
+        <div style="font-size:28px;font-weight:700;color:var(--text);margin-bottom:.25rem" id="scoreNum"></div>
+        <div style="font-size:15px;color:var(--muted);margin-bottom:1.25rem" id="scoreMsg"></div>
+        <div class="btn-row" style="justify-content:center">
+          <button class="btn btn-outline" onclick="resetQuiz()">🔄 Retry</button>
+          <button class="btn btn-primary" onclick="goPage('simulator')">🧠 Try AI Simulator</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI SIMULATOR -->
+    <div class="page" id="page-simulator">
+      <div class="page-header">
+        <h1>🧠 AI scenario simulator</h1>
+        <p>Face a real lab emergency. Describe your response. The AI evaluates you like a biosafety officer.</p>
+      </div>
+
+      <div class="api-key-wrap" id="apiKeySection">
+        <label>🔑 Groq API key — required for AI evaluation</label>
+        <input type="password" id="apiKeyInput" placeholder="gsk-..." />
+        <div class="hint">Get your key at <strong>console.groq.com</strong> → API Keys. Your key stays in this browser only.</div>
+      </div>
+
+      <div class="section-label">Choose emergency scenario</div>
+      <div class="grid-4" style="margin-bottom:1.1rem">
+        <div class="mod-card active" onclick="pickSc(0,this)">
+          <div class="mod-icon" style="background:var(--red-light)">💧</div>
+          <h3>Culture spill</h3>
+          <div class="mod-meta">BSL-2 · High urgency</div>
+        </div>
+        <div class="mod-card" onclick="pickSc(1,this)">
+          <div class="mod-icon" style="background:var(--amber-light)">🩺</div>
+          <h3>Needlestick injury</h3>
+          <div class="mod-meta">BSL-2 · Critical</div>
+        </div>
+        <div class="mod-card" onclick="pickSc(2,this)">
+          <div class="mod-icon" style="background:var(--blue-light)">💨</div>
+          <h3>Aerosol release</h3>
+          <div class="mod-meta">BSL-3 · Critical</div>
+        </div>
+        <div class="mod-card" onclick="pickSc(3,this)">
+          <div class="mod-icon" style="background:var(--green-light)">🔥</div>
+          <h3>Lab fire</h3>
+          <div class="mod-meta">BSL-2 · High urgency</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="scenario-alert">
+          <div class="alert-label">🚨 Emergency scenario — <span id="scBSL">BSL-2</span></div>
+          <div class="scenario-text" id="scText">You are working alone in a BSL-2 lab when you accidentally knock over a 500 ml flask containing <em>E. coli</em> K12 culture. The flask shatters on the bench, liquid is spreading toward the edge, and you are wearing a lab coat and gloves but no face shield. Describe exactly what you would do, step by step.</div>
+        </div>
+        <label style="font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:6px">Your emergency response — be as detailed as possible</label>
+        <textarea id="simResp" placeholder="e.g. I would immediately stop all work, alert nearby personnel, don additional PPE including a face shield, then..."></textarea>
+        <div class="hint-chips" id="hintChips">
+          <span class="chip" onclick="addChip('I would immediately stop all work and alert nearby personnel...')">💡 Alert others</span>
+          <span class="chip" onclick="addChip('I would put on additional PPE including face shield before approaching...')">💡 Extra PPE</span>
+          <span class="chip" onclick="addChip('I would cover the spill with absorbent material soaked in disinfectant...')">💡 Contain spill</span>
+          <span class="chip" onclick="addChip('I would decontaminate the area and document the incident...')">💡 Decontaminate</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="evalBtn" onclick="evalResponse()">🧠 Evaluate with AI</button>
+          <button class="btn btn-outline" onclick="nextSc()">🔄 Next scenario</button>
+        </div>
+
+        <div class="ai-result" id="aiResult">
+          <div id="aiLoading" style="display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px">
+            <div class="dots"><span></span><span></span><span></span></div>
+            AI biosafety expert is reviewing your response...
+          </div>
+          <div id="aiContent" style="display:none">
+            <div class="score-wrap">
+              <div class="score-ring" id="aiScoreRing"></div>
+              <div>
+                <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em">AI evaluation</div>
+                <div style="font-size:15px;font-weight:600;color:var(--text)" id="aiGrade"></div>
+              </div>
+            </div>
+            <div id="aiFbBlocks"></div>
+            <div class="xp-toast" id="xpToast">⭐ <span id="xpToastText"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="xp-bar">
+        <span style="font-size:11px;color:var(--muted);min-width:60px">Progress</span>
+        <div class="xp-track"><div class="xp-fill" id="simXpFill" style="width:0%"></div></div>
+        <span style="font-size:12px;font-weight:600;color:var(--green-dark)" id="simXpLabel">0 / 300 XP</span>
+      </div>
+    </div>
+
+    <!-- CERTIFICATE -->
+    <div class="page" id="page-certificate">
+      <div class="page-header">
+        <h1>Certificate</h1>
+        <p>Complete all modules to unlock your full certificate.</p>
+      </div>
+      <div class="cert-outer">
+        <h2>Certificate of Completion</h2>
+        <h3>BioSafe Academy</h3>
+        <p style="color:#9FE1CB;font-size:12px">This certifies that</p>
+        <div class="cert-name" id="certName">Your Name</div>
+        <p style="color:#9FE1CB;font-size:12px;margin-top:.4rem">has completed the Biosafety Training Programme</p>
+        <div style="margin-top:.75rem">
+          <span class="cert-tag">✓ PPE Usage</span>
+          <span class="cert-tag" style="opacity:.5">Waste Disposal</span>
+          <span class="cert-tag" style="opacity:.5">Containment</span>
+          <span class="cert-tag" style="opacity:.5">Emergency Procedures</span>
+        </div>
+        <div class="cert-stats">
+          <div class="cs"><div class="n" id="certXP">0</div><div class="l">Total XP</div></div>
+          <div class="cs"><div class="n">1/4</div><div class="l">Modules done</div></div>
+          <div class="cs"><div class="n">Jun 2026</div><div class="l">Date issued</div></div>
+        </div>
+      </div>
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn btn-outline" onclick="window.print()">🖨️ Print certificate</button>
+        <button class="btn btn-primary" onclick="goPage('simulator')">🧠 Continue training</button>
+      </div>
+      <div style="margin-top:1rem;background:var(--amber-light);border:1px solid #FAC775;border-radius:var(--radius);padding:.85rem 1rem">
+        <div style="font-size:12px;font-weight:600;color:#633806;margin-bottom:5px">Complete all 4 modules + 5 AI scenarios to unlock full certificate</div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div style="flex:1;height:5px;background:var(--border);border-radius:4px"><div style="height:5px;width:25%;background:var(--green);border-radius:4px"></div></div>
+          <span style="font-size:11px;font-weight:600;color:var(--green)">1/4 modules</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="page" id="page-settings">
+      <div class="page-header">
+        <h1>Settings</h1>
+        <p>Personalise your BioSafe Academy experience.</p>
+      </div>
+      <div class="card" style="margin-bottom:1rem">
+        <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:1rem">Profile</div>
+        <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px">Your name</label>
+        <input type="text" id="nameInput" value="Your Name" style="width:100%;border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;font-size:13px;font-family:'Space Grotesk',sans-serif;color:var(--text);background:var(--card);margin-bottom:.75rem">
+        <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px">Institution / University</label>
+        <input type="text" id="institutionInput" placeholder="e.g. Manipal University" style="width:100%;border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;font-size:13px;font-family:'Space Grotesk',sans-serif;color:var(--text);background:var(--card)">
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="saveProfile()">💾 Save profile</button>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:.5rem">Groq API key</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:.75rem;line-height:1.5">The AI Simulator needs a Groq API key. Get yours free at <strong>console.groq.com</strong> and paste it below. It is stored only in your browser.</div>
+        <input type="password" id="settingsKey" placeholder="gsk-..." style="width:100%;border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;font-size:12px;font-family:'DM Mono',monospace;color:var(--text);background:var(--card);margin-bottom:.75rem">
+        <button class="btn btn-primary" onclick="saveKey()">🔑 Save API key</button>
+        <div style="font-size:11px;color:var(--muted);margin-top:.6rem">Your key never leaves your device. It is used only to call api.groq.com directly from your browser.</div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+/* ── STATE ── */
+var state={
+  xp:0,scenarios:0,quizScores:[],
+  answered:[false,false,false,false,false],
+  correct:[false,false,false,false,false],
+  currentSc:0,
+  apiKey: localStorage.getItem('biosafe_key')||''
+};
+
+if(state.apiKey){
+  document.getElementById('apiKeyInput').value=state.apiKey;
+  document.getElementById('settingsKey').value=state.apiKey;
+}
+
+/* ── NAVIGATION ── */
+function goPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>{
+    if(n.getAttribute('onclick')&&n.getAttribute('onclick').includes("'"+id+"'"))n.classList.add('active');
+  });
+  updateDash();
+}
+
+/* ── PROFILE ── */
+function saveProfile(){
+  var name=document.getElementById('nameInput').value.trim()||'Your Name';
+  document.getElementById('sidebarName').textContent=name;
+  document.getElementById('certName').textContent=name;
+  document.getElementById('lbName').textContent=name;
+  var initials=name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  document.getElementById('avatarInitials').textContent=initials;
+  alert('Profile saved!');
+}
+
+function saveKey(){
+  var k=document.getElementById('settingsKey').value.trim();
+  if(k){localStorage.setItem('biosafe_key',k);state.apiKey=k;document.getElementById('apiKeyInput').value=k;alert('API key saved!');}
+}
+
+/* ── XP HELPERS ── */
+function addXP(amount){
+  state.xp+=amount;
+  updateXPDisplays();
+}
+function updateXPDisplays(){
+  document.getElementById('dashXP').textContent=state.xp;
+  document.getElementById('sidebarXP').textContent=state.xp+' XP';
+  document.getElementById('lbXP').textContent=state.xp+' XP';
+  document.getElementById('certXP').textContent=state.xp;
+  var pct=Math.min(100,Math.round(state.xp/300*100));
+  document.getElementById('simXpFill').style.width=pct+'%';
+  document.getElementById('simXpLabel').textContent=state.xp+' / 300 XP';
+}
+function updateDash(){
+  var avg=state.quizScores.length?Math.round(state.quizScores.reduce((a,b)=>a+b,0)/state.quizScores.length)+'%':'—';
+  document.getElementById('dashAvg').textContent=avg;
+  document.getElementById('dashScenarios').textContent=state.scenarios;
+  var prog=Math.min(100,Math.round(state.xp/300*100));
+  document.getElementById('dashProgress').textContent=prog+'%';
+  document.getElementById('dashProgressBar').style.width=prog+'%';
+}
+
+/* ── MODULES ── */
+var modData=[
+  {title:'🛡️ PPE Usage — Module 1',lessons:[
+    {h:'Types of PPE in biosafety labs',p:'Gloves, lab coats, face shields, respirators — when and why each is required.',tags:['Core','BSL 1–4']},
+    {h:'Donning and doffing procedure',p:'The correct sequence for putting on and removing PPE to avoid self-contamination.',tags:['Safety critical']},
+    {h:'Glove selection by hazard',p:'Nitrile, latex, neoprene — chemical vs biological resistance.',tags:['Core','Required']},
+    {h:'Respiratory protection',p:'N95, P100, PAPR — when each is appropriate and how to fit-test.',tags:['BSL-3 required']},
+    {h:'Eye and face protection',p:'Safety glasses vs goggles vs face shields and splash protection ratings.',tags:['Core']}
+  ]},
+  {title:'🗑️ Waste Disposal — Module 2',lessons:[
+    {h:'Types of biohazardous waste',p:'Sharps, liquid biohazards, solid biological waste, and pathological waste classification.',tags:['Core','BSL-2']},
+    {h:'Autoclave sterilisation',p:'Temperature, pressure, and cycle time requirements for effective decontamination.',tags:['Lab skill','Required']},
+    {h:'Segregation and colour coding',p:'Yellow, orange, red and black bin system used in regulated biomedical facilities.',tags:['Safety critical']},
+    {h:'Waste manifests and chain of custody',p:'Regulations require tracking all hazardous waste from generation to final disposal.',tags:['Compliance']}
+  ]},
+  {title:'🔒 Containment — Module 3',lessons:[
+    {h:'Biosafety levels 1–4',p:'Characteristics, pathogens, and facility requirements for each BSL.',tags:['Core']},
+    {h:'Biological safety cabinets',p:'Class I, II, III cabinets — airflow design and correct usage procedures.',tags:['Lab skill']},
+    {h:'Primary vs secondary containment',p:'The two-barrier system and why both are essential for BSL-2 and above.',tags:['Core']},
+    {h:'Decontamination methods',p:'Autoclaving, chemical disinfection, UV irradiation — efficacy and limitations.',tags:['Safety critical']}
+  ]},
+  {title:'⚠️ Emergency Procedures — Module 4',lessons:[
+    {h:'Spill response protocol',p:'Step-by-step response for liquid biohazard spills at each BSL.',tags:['Safety critical']},
+    {h:'Needlestick and sharps injury',p:'Immediate first aid, exposure report, and post-exposure prophylaxis.',tags:['Critical']},
+    {h:'Fire and evacuation',p:'Lab-specific fire procedures: securing biohazards before evacuation.',tags:['Core']},
+    {h:'Incident reporting',p:'How to complete biosafety incident reports and who to notify.',tags:['Compliance']}
+  ]}
+];
+
+function selectMod(idx,el){
+  document.querySelectorAll('.mod-card').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  var m=modData[idx];
+  document.getElementById('modTitle').textContent=m.title;
+  var tagColors=['tag-g','tag-a','tag-r','tag-b'];
+  document.getElementById('lessonsList').innerHTML=m.lessons.map(l=>
+    '<div class="lesson"><h4>'+l.h+'</h4><p>'+l.p+'</p><div class="tags">'+
+    l.tags.map((t,i)=>'<span class="tag '+tagColors[i%4]+'">'+t+'</span>').join('')+
+    '</div></div>'
+  ).join('');
+}
+
+/* ── QUIZ ── */
+function pickOpt(el,isCorrect,qIdx){
+  if(state.answered[qIdx])return;
+  state.answered[qIdx]=true;
+  state.correct[qIdx]=isCorrect;
+  el.parentElement.querySelectorAll('.option').forEach(o=>o.style.pointerEvents='none');
+  el.classList.add(isCorrect?'correct':'wrong');
+  var fb=document.getElementById('qf'+qIdx);
+  fb.className='q-feedback show '+(isCorrect?'fb-ok':'fb-bad');
+  fb.textContent=isCorrect?'✓ Correct!':'✗ Incorrect — review the lesson material.';
+}
+function submitQuiz(){
+  var done=state.answered.filter(Boolean).length;
+  if(done<5){alert('Please answer all 5 questions first.');return;}
+  var score=state.correct.filter(Boolean).length;
+  var pct=Math.round(score/5*100);
+  state.quizScores.push(pct);
+  addXP(Math.round(pct/5));
+  document.getElementById('quizArea').style.display='none';
+  document.getElementById('quizScore').style.display='block';
+  document.getElementById('scoreNum').textContent=pct+'% — '+score+'/5 correct';
+  if(pct===100){document.getElementById('scoreEmoji').textContent='🏆';document.getElementById('scoreMsg').textContent='Perfect score! Outstanding knowledge.';}
+  else if(pct>=60){document.getElementById('scoreEmoji').textContent='🎉';document.getElementById('scoreMsg').textContent='Good work! Review any missed answers and try again for a perfect score.';}
+  else{document.getElementById('scoreEmoji').textContent='📖';document.getElementById('scoreMsg').textContent='Keep studying! Revisit the modules and try again.';}
+}
+function resetQuiz(){
+  state.answered=[false,false,false,false,false];
+  state.correct=[false,false,false,false,false];
+  document.querySelectorAll('.option').forEach(o=>{o.className='option';o.style.pointerEvents='';});
+  document.querySelectorAll('.q-feedback').forEach(f=>f.className='q-feedback');
+  document.getElementById('quizArea').style.display='block';
+  document.getElementById('quizScore').style.display='none';
+}
+
+/* ── AI SIMULATOR ── */
+var scenarios=[
+  {bsl:'BSL-2',text:'You are working alone in a BSL-2 lab when you accidentally knock over a 500 ml flask containing <em>E. coli</em> K12 culture. The flask shatters on the bench, liquid is spreading toward the edge, and you are wearing a lab coat and gloves but no face shield. Describe exactly what you would do, step by step.',
+   hints:['I would immediately stop all work and alert nearby personnel...','I would put on additional PPE including face shield before approaching...','I would cover the spill with absorbent material soaked in disinfectant...','I would decontaminate the area and document the incident...']},
+  {bsl:'BSL-2',text:'A colleague has just received a needlestick injury while recapping a syringe used on blood samples from a patient with unknown serology status. They are bleeding from their finger and appear panicked. You are the nearest person. What is the correct immediate response and what follow-up steps must occur?',
+   hints:['I would encourage them to immediately wash the wound under running water...','I would remove gloves safely and apply first aid...','I would report to the biosafety officer and occupational health...','I would initiate the post-exposure protocol and document everything...']},
+  {bsl:'BSL-3',text:'While operating a high-speed centrifuge containing <em>Mycobacterium tuberculosis</em> samples in a BSL-3 lab, you hear a cracking sound and notice a change in the centrifuge\'s sound. You suspect a tube may have broken inside, potentially releasing aerosols. You are wearing full BSL-3 PPE including a respirator. What are your immediate and subsequent actions?',
+   hints:['I would immediately hold my breath and step back from the centrifuge...','I would alert all personnel to evacuate and post a warning sign...','I would wait 30 minutes before re-entering to allow aerosols to settle...','I would notify the biosafety officer and complete an incident report...']},
+  {bsl:'BSL-2',text:'A small fire has broken out from an overheated heating block near open culture flasks containing <em>Salmonella</em> samples. The fire is small but growing. You are in full lab PPE. There are two other researchers in the lab. The fire alarm has not yet triggered. What do you do?',
+   hints:['I would immediately shout a warning and activate the manual fire alarm...','I would close any open culture containers to prevent biohazard release if safe to do so...','I would guide others to evacuate while ensuring no one re-enters...','I would contact biosafety and facilities from outside the lab...']}
+];
+
+function pickSc(idx,el){
+  state.currentSc=idx;
+  document.querySelectorAll('#page-simulator .mod-card').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  var s=scenarios[idx];
+  document.getElementById('scBSL').textContent=s.bsl;
+  document.getElementById('scText').innerHTML=s.text;
+  document.getElementById('simResp').value='';
+  document.getElementById('aiResult').classList.remove('show');
+  updateHintChips(s.hints);
+}
+function nextSc(){pickSc((state.currentSc+1)%4,document.querySelectorAll('#page-simulator .mod-card')[(state.currentSc+1)%4]);}
+function updateHintChips(hints){
+  document.getElementById('hintChips').innerHTML=hints.map(h=>'<span class="chip" onclick="addChip(\''+h.replace(/'/g,"\\'")+'\'")>💡 '+h.split(' ').slice(0,4).join(' ')+'...</span>').join('');
+}
+function addChip(t){var ta=document.getElementById('simResp');ta.value=ta.value?(ta.value+' '+t):t;ta.focus();}
+
+async function evalResponse(){
+  var resp=document.getElementById('simResp').value.trim();
+  if(resp.length<20){alert('Please write a more detailed response (at least a sentence or two).');return;}
+  var key=document.getElementById('apiKeyInput').value.trim()||state.apiKey;
+  if(!key){alert('Please enter your Groq API key above (or save it in Settings).');return;}
+  state.apiKey=key;localStorage.setItem('biosafe_key',key);
+  var btn=document.getElementById('evalBtn');
+  btn.disabled=true;btn.textContent='⏳ Evaluating...';
+  var result=document.getElementById('aiResult');
+  result.classList.add('show');
+  document.getElementById('aiLoading').style.display='flex';
+  document.getElementById('aiContent').style.display='none';
+  var s=scenarios[state.currentSc];
+  var prompt='You are a strict but fair biosafety officer evaluating a student response.\n\nSCENARIO ('+s.bsl+'): '+s.text.replace(/<[^>]+>/g,'')+'\n\nSTUDENT RESPONSE: "'+resp+'"\n\nReturn ONLY a JSON object (no markdown, no backticks, no explanation):\n{"score":<0-100>,"grade":"<Excellent|Good|Needs Improvement|Inadequate>","correct_steps":"<2-3 sentences what they got right>","missed_steps":"<2-3 sentences what they missed or got wrong, with correct protocol>","key_rule":"<1 key biosafety rule or guideline they must remember>","xp":<30 if score>=80, 20 if score>=60, 10 if score>=40, 5 otherwise>}';
+  try{
+    var r=await fetch('https://api.groq.com/openai/v1/chat/completions',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
+      body:JSON.stringify({model:'llama3-70b-8192',messages:[{role:'user',content:prompt}]})
+    });
+    var d=await r.json();
+    if(d.error){throw new Error(d.error.message);}
+    var txt=d.choices[0].message.content.replace(/```json|```/g,'').trim();
+    var res=JSON.parse(txt);
+    showAIResult(res);
+  }catch(e){
+    document.getElementById('aiLoading').innerHTML='<span style="color:var(--red)">Error: '+e.message+'. Check your API key in Settings.</span>';
+  }
+  btn.disabled=false;btn.innerHTML='🧠 Evaluate with AI';
+}
+
+function showAIResult(r){
+  document.getElementById('aiLoading').style.display='none';
+  document.getElementById('aiContent').style.display='block';
+  var ring=document.getElementById('aiScoreRing');
+  ring.textContent=r.score+'%';
+  var col=r.score>=80?'var(--green)':r.score>=60?'var(--amber)':'var(--red)';
+  ring.style.borderColor=col;ring.style.color=col;
+  document.getElementById('aiGrade').textContent=r.grade;
+  document.getElementById('aiFbBlocks').innerHTML=
+    '<div class="fb-block fb-green"><div class="fb-h">✓ What you did right</div><p>'+r.correct_steps+'</p></div>'+
+    '<div class="fb-block fb-amber"><div class="fb-h">⚠ What you missed</div><p>'+r.missed_steps+'</p></div>'+
+    '<div class="fb-block fb-blue"><div class="fb-h">📖 Key rule to remember</div><p>'+r.key_rule+'</p></div>';
+  var xp=r.xp||10;
+  addXP(xp);state.scenarios++;
+  document.getElementById('xpToast').style.display='flex';
+  document.getElementById('xpToastText').textContent='+'+xp+' XP earned — '+r.grade+'!';
+  updateDash();
+}
+</script>
+</body>
+</html>
