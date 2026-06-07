@@ -264,4 +264,10 @@ Registers verified credentials.
 ### 7. Teacher / Admin
 - `GET /api/admin/metrics`
   - Headers: `Authorization: Bearer <token>` (Must be Admin)
-  - Returns: Aggregated cohort statistics, activity logs, most missed questions, common mistakes.
+  - Returns: Aggregated cohort statistics, activity logs, most missed questions, and common mistakes.
+- `GET /api/admin/research-dataset`
+  - Headers: `Authorization: Bearer <token>` (Must be Admin)
+  - Returns: Pseudonymous dataset of all research logs (raw JSON/CSV export source).
+- `GET /api/admin/research-analytics`
+  - Headers: `Authorization: Bearer <token>` (Must be Admin)
+  - Returns: Statistical analysis (Pearson correlation coefficient, attempt progression curves, and score distributions).
